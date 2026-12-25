@@ -727,7 +727,7 @@ export default function App() {
                 <div className="counseling-cta-actions">
                   <button className="counseling-cta-btn" onClick={openAppointmentModal}>
                     <Calendar size={17} />
-                    ৩০ মিনিটের সাক্ষাৎকার বুক করুন
+                    ৩০ মিনিটের সোহবত বুক করুন
                   </button>
                   {currentChapter.kind === 'song' && (
                     <button
@@ -950,7 +950,7 @@ export default function App() {
           <div className="bottom-sheet-backdrop" onClick={() => setShowAppointmentModal(false)} />
           <div className="modal-sheet" role="dialog" aria-modal="true" aria-label="সাক্ষাৎকার বুকিং ফর্ম">
             <div className="sheet-header">
-              <div className="sheet-title">৩০ মিনিটের সাক্ষাৎকার</div>
+              <div className="sheet-title">৩০ মিনিটের সোহবত</div>
               <button
                 className="icon-btn"
                 onClick={() => setShowAppointmentModal(false)}
@@ -965,7 +965,7 @@ export default function App() {
                 <CheckCircle2 size={46} color="var(--accent)" />
                 <h3>আপনার অনুরোধটি পৌঁছেছে</h3>
                 <p>
-                  ধন্যবাদ। আপনার আবেদনটি সংরক্ষণ করা হয়েছে। আমি শীঘ্রই আপনার ইমেইল বা WhatsApp-এ যোগাযোগ করে ৩০ মিনিটের সাক্ষাৎকারের সময় নিশ্চিত করব।
+                  ধন্যবাদ। আপনার আবেদনটি সংরক্ষণ করা হয়েছে। আমি শীঘ্রই আপনার ইমেইল বা WhatsApp-এ যোগাযোগ করে ৩০ মিনিটের সোহবতের সময় নিশ্চিত করব।
                 </p>
                 <button
                   className="counseling-cta-btn"
