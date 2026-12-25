@@ -571,7 +571,18 @@ export default function App() {
                 প্রকাশনা তথ্য
               </div>
               <div style={{ fontSize: 13.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-                <div><strong>প্রকাশক:</strong> {bookData.publisher}</div>
+                <div>
+                  <strong>প্রকাশক:</strong> টেকনোলজি অফ দ্য হার্ট (
+                  <a
+                    href="https://techofheart.one"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}
+                  >
+                    techofheart.one
+                  </a>
+                  )
+                </div>
                 <div><strong>সংকলনকাল:</strong> ৯ আগস্ট ২০০৫ – ২৫ মে ২০২০</div>
                 <div><strong>অধ্যায়:</strong> ভূমিকা, {toBnNum(bookData.totalSongs)}টি গান, সূত্রপঞ্জি ও সোহবত ({toBnNum(chapters.length)}টি বিভাগ)</div>
               </div>
