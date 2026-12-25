@@ -464,7 +464,7 @@ export default function App() {
                     rel="noopener noreferrer"
                   >
                     <ExternalLink size={12} />
-                    {item.publishedDate || 'মূল সূত্র'}
+                    মূল সূত্র
                   </a>
                 )}
               </div>
