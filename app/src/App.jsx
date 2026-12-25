@@ -105,6 +105,7 @@ export default function App() {
   const [apptSubmitting, setApptSubmitting] = useState(false);
   const [apptError, setApptError] = useState('');
   const [apptSubmitted, setApptSubmitted] = useState(false);
+  const [showThankYouPopup, setShowThankYouPopup] = useState(false);
   const [preferredDateIso, setPreferredDateIso] = useState('');
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
@@ -262,6 +263,8 @@ export default function App() {
         throw new Error(err.error || 'আবেদন সংরক্ষণ ব্যর্থ হয়েছে।');
       }
       setApptSubmitted(true);
+      setShowAppointmentModal(false);
+      setShowThankYouPopup(true);
     } catch (err) {
       // Save locally as backup so the user never loses their request
       try {
@@ -1077,6 +1080,27 @@ export default function App() {
                 </button>
               </form>
             )}
+          </div>
+        </>
+      )}
+
+      {/* Thank You Confirmation Popup */}
+      {showThankYouPopup && (
+        <>
+          <div className="bottom-sheet-backdrop" onClick={() => setShowThankYouPopup(false)} />
+          <div className="thankyou-popup" role="alertdialog" aria-modal="true" aria-label="আবেদন সফল হয়েছে">
+            <CheckCircle2 size={52} color="var(--accent)" />
+            <h3>ধন্যবাদ!</h3>
+            <p>
+              আপনার ৩০ মিনিটের <strong>আধ্যাত্মিক সংলাপ (সোহবত)</strong>-এর আবেদন সফলভাবে <strong>hello@sadiqalam.com</strong>-এ পাঠানো হয়েছে। আপনার ইমেইলেও একটি নিশ্চিতকরণ বার্তা পাঠানো হয়েছে।
+            </p>
+            <button
+              type="button"
+              className="counseling-cta-btn"
+              onClick={() => setShowThankYouPopup(false)}
+            >
+              ধন্যবাদ, পাঠে ফিরে যান
+            </button>
           </div>
         </>
       )}

@@ -1088,6 +1088,38 @@ body {
   margin-bottom: 16px;
 }
 
+.thankyou-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 400px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 20px;
+  padding: 28px 22px 24px;
+  text-align: center;
+  z-index: 120;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.2s ease;
+}
+
+.thankyou-popup h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--text-primary);
+  margin: 12px 0 8px;
+}
+
+.thankyou-popup p {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
 /* FAQ Accordion */
 .faq-list {
   display: flex;
