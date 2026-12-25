@@ -997,6 +997,52 @@ body {
   border-color: var(--accent);
 }
 
+.appt-date-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.appt-date-wrap:focus-within {
+  border-color: var(--accent);
+}
+
+.appt-date-display {
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.appt-date-display.has-value {
+  color: var(--text-primary);
+}
+
+.appt-date-icon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.appt-date-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+
 .appt-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;

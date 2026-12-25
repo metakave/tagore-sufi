@@ -105,10 +105,12 @@ export default function App() {
   const [apptSubmitting, setApptSubmitting] = useState(false);
   const [apptError, setApptError] = useState('');
   const [apptSubmitted, setApptSubmitted] = useState(false);
+  const [preferredDateIso, setPreferredDateIso] = useState('');
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeAudioTrack, setActiveAudioTrack] = useState(0);
+  const dateInputRef = useRef(null);
   const audioRef = useRef(null);
 
   const chapters = bookData.chapters || [];
@@ -208,9 +210,15 @@ export default function App() {
     return `${yyyy}-${mm}-${dd}`;
   }, []);
 
+  const formatIsoToDmy = (iso) => {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+    return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+  };
+
   const openAppointmentModal = () => {
     setApptError('');
     setApptSubmitted(false);
+    setPreferredDateIso('');
     setShowAppointmentModal(true);
   };
 
@@ -1003,14 +1011,33 @@ export default function App() {
                 <div className="appt-row-2">
                   <div className="appt-field">
                     <label htmlFor="appt-date">পছন্দের তারিখ (dd/mm/yyyy)</label>
-                    <input
-                      id="appt-date"
-                      name="preferredDate"
-                      type="date"
-                      lang="en-GB"
-                      min={minFutureDate}
-                      placeholder="dd/mm/yyyy"
-                    />
+                    <div
+                      className="appt-date-wrap"
+                      onClick={() => {
+                        if (dateInputRef.current?.showPicker) {
+                          try {
+                            dateInputRef.current.showPicker();
+                          } catch {}
+                        }
+                        dateInputRef.current?.focus();
+                      }}
+                    >
+                      <span className={`appt-date-display ${preferredDateIso ? 'has-value' : ''}`}>
+                        {preferredDateIso ? formatIsoToDmy(preferredDateIso) : 'dd/mm/yyyy'}
+                      </span>
+                      <Calendar size={16} className="appt-date-icon" />
+                      <input
+                        ref={dateInputRef}
+                        id="appt-date"
+                        name="preferredDate"
+                        type="date"
+                        className="appt-date-native"
+                        min={minFutureDate}
+                        value={preferredDateIso}
+                        onChange={(e) => setPreferredDateIso(e.target.value)}
+                        aria-label="পছন্দের তারিখ (dd/mm/yyyy)"
+                      />
+                    </div>
                   </div>
                   <div className="appt-field">
                     <label htmlFor="appt-time">পছন্দের সময়</label>
