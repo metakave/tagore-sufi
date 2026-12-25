@@ -447,7 +447,7 @@ export default function App() {
           }}
           role="presentation"
         >
-          <img src="/robi-sufi.jpeg" alt="রবি ও সুফি — সাদিক মোহাম্মদ আলম" className="splash-image" />
+          <img src="/splash-screen.jpeg" alt="রবি ও সুফি — সাদিক মোহাম্মদ আলম" className="splash-image" />
         </div>
       )}
 
