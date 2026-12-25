@@ -146,6 +146,37 @@ body {
   transition: width 0.12s linear;
 }
 
+.header-home-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--accent-secondary);
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.header-home-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.header-home-btn:hover {
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.header-home-btn:active {
+  transform: scale(0.92);
+}
+
 .header-title {
   font-family: var(--font-sans);
   font-size: 16.5px;

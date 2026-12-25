@@ -403,6 +403,15 @@ export default function App() {
     <div className="app-shell">
       {/* Top Sticky Header */}
       <header className="top-header">
+        <button
+          type="button"
+          className="header-home-btn"
+          onClick={() => setActiveTab('home')}
+          aria-label="হোমে ফিরে যান"
+          title="হোমে ফিরে যান"
+        >
+          <img src="/cover_moon.jpg" alt={bookData.title} />
+        </button>
         <div className="header-title">
           {activeTab === 'home' && bookData.title}
           {activeTab === 'reader' && currentChapter.title}
