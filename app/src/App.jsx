@@ -436,7 +436,7 @@ export default function App() {
           aria-label="হোমে ফিরে যান"
           title="হোমে ফিরে যান"
         >
-          <img src="/cover_moon.jpg" alt={bookData.title} />
+          <img src="/fav.jpeg" alt={bookData.title} />
         </button>
         <div className="header-title">
           {activeTab === 'home' && bookData.title}
