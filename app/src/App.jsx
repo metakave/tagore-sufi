@@ -199,6 +199,15 @@ export default function App() {
     );
   };
 
+  const minFutureDate = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }, []);
+
   const openAppointmentModal = () => {
     setApptError('');
     setApptSubmitted(false);
@@ -211,16 +220,22 @@ export default function App() {
     setApptSubmitting(true);
 
     const formData = new FormData(e.target);
-    const payload = {
+    const rawDate = formData.get('preferredDate')?.toString().trim() || '';
+    const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+      ? `${rawDate.slice(8, 10)}/${rawDate.slice(5, 7)}/${rawDate.slice(0, 4)}`
+      : rawDate;
+
+    const formDataPayload = {
       chapter: `${currentChapter.badge} — ${currentChapter.title}`,
       name: formData.get('name')?.toString().trim() || '',
       contact: formData.get('contact')?.toString().trim() || '',
       email: formData.get('email')?.toString().trim() || '',
-      preferredDate: formData.get('preferredDate')?.toString().trim() || '',
+      preferredDate: formattedDate,
       preferredTime: formData.get('preferredTime')?.toString().trim() || '',
       topic: formData.get('topic')?.toString().trim() || '',
       message: formData.get('message')?.toString().trim() || '',
     };
+    const payload = formDataPayload;
 
     if (!payload.name || !payload.contact || !payload.email) {
       setApptError('অনুগ্রহ করে আপনার নাম, ফোন/WhatsApp নম্বর এবং ইমেইল দিন।');
@@ -976,13 +991,19 @@ export default function App() {
 
                 <div className="appt-row-2">
                   <div className="appt-field">
-                    <label htmlFor="appt-date">পছন্দের তারিখ</label>
-                    <input id="appt-date" name="preferredDate" type="date" />
+                    <label htmlFor="appt-date">পছন্দের তারিখ (dd/mm/yyyy)</label>
+                    <input
+                      id="appt-date"
+                      name="preferredDate"
+                      type="date"
+                      lang="en-GB"
+                      min={minFutureDate}
+                      placeholder="dd/mm/yyyy"
+                    />
                   </div>
                   <div className="appt-field">
                     <label htmlFor="appt-time">পছন্দের সময়</label>
                     <select id="appt-time" name="preferredTime" defaultValue="রাত ৮:০০ – ১০:০০">
-                      <option value="সকাল ১০:০০ – দুপুর ১২:০০">সকাল ১০:০০ – দুপুর ১২:০০</option>
                       <option value="বিকেল ৪:০০ – ৬:০০">বিকেল ৪:০০ – ৬:০০</option>
                       <option value="রাত ৮:০০ – ১০:০০">রাত ৮:০০ – ১০:০০</option>
                       <option value="যেকোনো সুবিধাজনক সময়">যেকোনো সুবিধাজনক সময়</option>
