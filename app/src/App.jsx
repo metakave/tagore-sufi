@@ -908,27 +908,6 @@ export default function App() {
           <section>
             <div className="surface-card">
               <div className="card-heading">
-                <Sparkles size={15} />
-                পাঠক পরিসংখ্যান
-              </div>
-              <div className="stats-grid" style={{ marginBottom: 4 }}>
-                <div className="stat-card" style={{ boxShadow: 'none', background: 'var(--bg-primary)' }}>
-                  <div className="stat-value">{toBnNum(trackerStats.totalSongViews.toLocaleString('en-US'))}</div>
-                  <div className="stat-label">মোট গান দেখা</div>
-                </div>
-                <div className="stat-card" style={{ boxShadow: 'none', background: 'var(--bg-primary)' }}>
-                  <div className="stat-value">{toBnNum(trackerStats.totalAudioPlays.toLocaleString('en-US'))}</div>
-                  <div className="stat-label">মোট অডিও প্লে</div>
-                </div>
-                <div className="stat-card" style={{ boxShadow: 'none', background: 'var(--bg-primary)' }}>
-                  <div className="stat-value">{toBnNum(trackerStats.totalUniqueVisitors.toLocaleString('en-US'))}</div>
-                  <div className="stat-label">অনন্য পাঠক</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="surface-card">
-              <div className="card-heading">
                 <BookOpen size={15} />
                 পাঠের অগ্রগতি
               </div>
@@ -1064,6 +1043,82 @@ export default function App() {
                     <ExternalLink size={13} />
                     techofheart.one
                   </a>
+                </div>
+              </div>
+            </div>
+
+            <section className="counseling-cta-card" style={{ marginTop: 0, marginBottom: 14 }} aria-label="আধ্যাত্মিক সংলাপ ও সাক্ষাৎকার">
+              <div className="counseling-cta-top">
+                <div className="author-avatar-frame">
+                  {!authorImgError ? (
+                    <img
+                      src="/sadiq-avatar.jpg"
+                      alt={bookData.author}
+                      onError={() => setAuthorImgError(true)}
+                    />
+                  ) : (
+                    <span>স</span>
+                  )}
+                </div>
+                <div>
+                  <div className="counseling-cta-badge">
+                    <HeartHandshake size={13} />
+                    <span>একান্ত আলাপ · আধ্যাত্মিক সংলাপ (সোহবত)</span>
+                  </div>
+                  <h2 className="counseling-cta-title">মন কি কোনো প্রশ্নে অস্থির?</h2>
+                  <div className="counseling-cta-name">{bookData.author}</div>
+                </div>
+              </div>
+              <p className="counseling-cta-text">
+                কোনো আধ্যাত্মিক সংকট, ধর্ম ও বিশ্বাস নিয়ে প্রশ্ন, কিংবা আপনার অন্তর ও স্রষ্টার সঙ্গে সম্পর্ক নিয়ে কথা বলতে চাইলে নির্দ্বিধায় আমার সঙ্গে যোগাযোগ করুন। ৩০ মিনিটের একটি একান্ত <strong>আধ্যাত্মিক সংলাপ (সোহবত)</strong>-এর জন্য সময় নিতে পারেন।
+              </p>
+              <div className="counseling-cta-actions">
+                <button className="counseling-cta-btn" onClick={openAppointmentModal}>
+                  <Calendar size={17} />
+                  ৩০ মিনিটের সোহবত বুক করুন
+                </button>
+                <button
+                  type="button"
+                  className="source-link"
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    cursor: 'pointer',
+                    justifyContent: 'center',
+                    fontSize: 13,
+                    fontFamily: 'var(--font-sans)',
+                    padding: '4px 0',
+                  }}
+                  onClick={() => {
+                    const sohbetIdx = chapters.findIndex((c) => c.id === 'sohbet');
+                    if (sohbetIdx >= 0) openChapter(sohbetIdx);
+                  }}
+                >
+                  সোহবত বা আধ্যাত্মিক সংলাপ সম্পর্কে আরও জানুন →
+                </button>
+                <div className="counseling-cta-note">
+                  এটি সম্পূর্ণ বিনামূল্যে (দাতব্য অনুদান উৎসাহিত) · সকল আলাপ সম্পূর্ণ গোপন থাকবে।
+                </div>
+              </div>
+            </section>
+
+            <div className="surface-card">
+              <div className="card-heading">
+                <Sparkles size={15} />
+                পাঠক পরিসংখ্যান
+              </div>
+              <div className="stats-grid" style={{ marginBottom: 4 }}>
+                <div className="stat-card" style={{ boxShadow: 'none', background: 'var(--bg-primary)' }}>
+                  <div className="stat-value">{toBnNum(trackerStats.totalSongViews.toLocaleString('en-US'))}</div>
+                  <div className="stat-label">মোট গান দেখা</div>
+                </div>
+                <div className="stat-card" style={{ boxShadow: 'none', background: 'var(--bg-primary)' }}>
+                  <div className="stat-value">{toBnNum(trackerStats.totalAudioPlays.toLocaleString('en-US'))}</div>
+                  <div className="stat-label">মোট অডিও প্লে</div>
+                </div>
+                <div className="stat-card" style={{ boxShadow: 'none', background: 'var(--bg-primary)' }}>
+                  <div className="stat-value">{toBnNum(trackerStats.totalUniqueVisitors.toLocaleString('en-US'))}</div>
+                  <div className="stat-label">অনন্য পাঠক</div>
                 </div>
               </div>
             </div>
