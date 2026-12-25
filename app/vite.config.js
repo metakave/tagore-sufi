@@ -60,7 +60,7 @@ function appointmentApiPlugin(env) {
   const smtpSecure = env.SMTP_SECURE ? env.SMTP_SECURE === 'true' : smtpPort === 465
   const smtpUser = env.SMTP_USER || ''
   const smtpPass = env.SMTP_PASS || ''
-  const smtpFrom = env.SMTP_FROM || '"রবীন্দ্রনাথ ও সুফি" <hello@sadiqalam.com>'
+  const smtpFrom = env.SMTP_FROM || '"রবি ও সুফি" <hello@sadiqalam.com>'
   const appointmentTo = env.APPOINTMENT_TO || 'hello@sadiqalam.com'
 
   const createTransporter = () =>
@@ -193,7 +193,7 @@ function appointmentApiPlugin(env) {
                 replyTo: email.trim(),
                 subject: `নতুন সোহবত সাক্ষাৎকারের আবেদন: ${name.trim()}`,
                 text: [
-                  '«রবীন্দ্রনাথ ও সুফি» বই থেকে একটি নতুন ৩০ মিনিটের আধ্যাত্মিক সংলাপ (সোহবত) আবেদন এসেছে।',
+                  '«রবি ও সুফি» বই থেকে একটি নতুন ৩০ মিনিটের আধ্যাত্মিক সংলাপ (সোহবত) আবেদন এসেছে।',
                   '',
                   `অধ্যায়: ${chapter || 'উল্লেখ নেই'}`,
                   `নাম: ${name}`,
@@ -207,7 +207,7 @@ function appointmentApiPlugin(env) {
                 html: `
 <div style="font-family: 'Hind Siliguri', sans-serif; color: #1a2e28; line-height: 1.7;">
   <h2 style="color: #144d3f; margin-bottom: 8px;">নতুন ৩০ মিনিটের সোহবত আবেদন</h2>
-  <p style="margin-top: 0; color: #555;">«রবীন্দ্রনাথ ও সুফি» রিডার অ্যাপ থেকে এই আবেদনটি পাঠানো হয়েছে।</p>
+  <p style="margin-top: 0; color: #555;">«রবি ও সুফি» রিডার অ্যাপ থেকে এই আবেদনটি পাঠানো হয়েছে।</p>
   <table style="border-collapse: collapse; width: 100%; max-width: 560px;">
     <tr><td style="padding: 6px 0; font-weight: bold; width: 150px;">অধ্যায়:</td><td style="padding: 6px 0;">${escapeHtml(chapter || 'উল্লেখ নেই')}</td></tr>
     <tr><td style="padding: 6px 0; font-weight: bold;">নাম:</td><td style="padding: 6px 0;">${escapeHtml(name)}</td></tr>
@@ -232,7 +232,7 @@ function appointmentApiPlugin(env) {
                   text: [
                     `প্রিয় ${name.trim()},`,
                     '',
-                    '«রবীন্দ্রনাথ ও সুফি» বই থেকে আপনার ৩০ মিনিটের আধ্যাত্মিক সংলাপ (সোহবত)-এর আবেদনটি আমরা পেয়েছি।',
+                    '«রবি ও সুফি» বই থেকে আপনার ৩০ মিনিটের আধ্যাত্মিক সংলাপ (সোহবত)-এর আবেদনটি আমরা পেয়েছি।',
                     'আমি শীঘ্রই আপনার ইমেইল বা WhatsApp-এ যোগাযোগ করে সাক্ষাৎকারের সময় নিশ্চিত করব।',
                     '',
                     'এটি সম্পূর্ণ বিনামূল্যে। তবে আপনার সামর্থ্য অনুযায়ী একটি দাতব্য অনুদান (সাদাকাহ) দিতে উৎসাহিত করা হয়—যার সম্পূর্ণ অর্থ জনকল্যাণমূলক কাজে ব্যয় করা হবে।',
@@ -245,7 +245,7 @@ function appointmentApiPlugin(env) {
                   html: `
 <div style="font-family: 'Hind Siliguri', sans-serif; color: #2b2419; line-height: 1.75; max-width: 560px;">
   <h2 style="color: #144d3f;">প্রিয় ${escapeHtml(name.trim())},</h2>
-  <p>«রবীন্দ্রনাথ ও সুফি» বই থেকে আপনার ৩০ মিনিটের <strong>আধ্যাত্মিক সংলাপ (সোহবত)</strong>-এর আবেদনটি আমরা পেয়েছি। আমি শীঘ্রই আপনার ইমেইল বা WhatsApp-এ যোগাযোগ করে সাক্ষাৎকারের সময় নিশ্চিত করব।</p>
+  <p>«রবি ও সুফি» বই থেকে আপনার ৩০ মিনিটের <strong>আধ্যাত্মিক সংলাপ (সোহবত)</strong>-এর আবেদনটি আমরা পেয়েছি। আমি শীঘ্রই আপনার ইমেইল বা WhatsApp-এ যোগাযোগ করে সাক্ষাৎকারের সময় নিশ্চিত করব।</p>
   <p style="background: #f4e8c1; padding: 12px 14px; border-left: 3px solid #144d3f; border-radius: 6px;">
     এটি সম্পূর্ণ বিনামূল্যে। তবে আপনার সামর্থ্য অনুযায়ী একটি দাতব্য অনুদান (সাদাকাহ) দিতে উৎসাহিত করা হয়—যার সম্পূর্ণ অর্থ জনকল্যাণমূলক কাজে ব্যয় করা হবে।
   </p>
