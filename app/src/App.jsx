@@ -648,35 +648,6 @@ export default function App() {
               </div>
             </header>
 
-            {currentChapter.youtube && (
-              <section className="song-embed-card" aria-label="গানটি শুনুন">
-                <div className="song-embed-head">
-                  <span className="song-embed-artist">
-                    <Music size={14} />
-                    <span>শিল্পী: {currentChapter.youtube.artist}</span>
-                  </span>
-                  <a
-                    className="song-embed-ext"
-                    href={currentChapter.youtube.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    YouTube <ExternalLink size={12} />
-                  </a>
-                </div>
-                <div className="song-embed-frame-wrap">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${currentChapter.youtube.videoId}?rel=0`}
-                    title={currentChapter.youtube.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                </div>
-              </section>
-            )}
-
             {currentChapter.audio && (
               <section className="song-audio-card" aria-label={currentChapter.audio.title}>
                 <div className="song-audio-head">
