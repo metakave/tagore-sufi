@@ -915,21 +915,93 @@ export default function App() {
             <div className="surface-card">
               <div className="card-heading">
                 <Feather size={15} />
-                লেখক ও প্রকাশনা
+                লেখকের আধ্যাত্মিক যাত্রা
               </div>
-              <div style={{ fontSize: 14, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
-                <p style={{ marginBottom: 8 }}>
-                  <strong>{bookData.author}</strong> ২০০৫ থেকে ২০২০ সাল পর্যন্ত <em>টেকনোলজি অফ দ্য হার্ট</em> ব্লগে রবীন্দ্রনাথ ঠাকুরের গানগুলোর ভাবানুবাদ ও আধ্যাত্মিক টীকা লিখেছেন। এই বই সেই পনেরো বছরের সংকলন।
+              <div className="counseling-cta-top" style={{ marginBottom: 12 }}>
+                <div className="author-avatar-frame" style={{ width: 60, height: 60 }}>
+                  {!authorImgError ? (
+                    <img
+                      src="/sadiq-avatar.jpg"
+                      alt={bookData.author}
+                      onError={() => setAuthorImgError(true)}
+                    />
+                  ) : (
+                    <span>স</span>
+                  )}
+                </div>
+                <div>
+                  <div style={{ fontFamily: 'var(--font-serif)', fontSize: 17, fontWeight: 700, color: 'var(--text-primary)' }}>
+                    {bookData.author}
+                  </div>
+                  <div style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
+                    ধর্ম, মরমিবাদ, সুফিবাদ ও কুরআন গবেষণা
+                  </div>
+                </div>
+              </div>
+              <div style={{ fontSize: 14, lineHeight: 1.8, color: 'var(--text-secondary)', textAlign: 'justify' }}>
+                <p style={{ marginBottom: 10 }}>
+                  সত্যের অনুসন্ধান আমার ভেতরে সব সময়ই ছিল। বাবার (শিল্পকলার ইতিহাসের অধ্যাপক, বেনারস হিন্দু বিশ্ববিদ্যালয় থেকে পিএইচডি) কারণে ছোটবেলা থেকেই হিন্দু, জৈন, যোগ, বেদ, বৌদ্ধ, সুফিবাদ ও তিব্বতি দর্শনসহ বিশ্বধর্মের বইপত্রের মাঝে বড় হওয়ার সৌভাগ্য হয়েছিল। সেখান থেকেই আমার ভেতরে এই বোধ জন্মায় যে, সত্য সব ধর্ম ও আধ্যাত্মিক পথেই খুঁজে পাওয়া সম্ভব।
                 </p>
-                <a
-                  className="source-link"
-                  href="https://www.techofheart.one/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <p style={{ marginBottom: 10 }}>
+                  কৈশোরে তুলনামূলক ধর্মতত্ত্ব ও পরবর্তীতে ইসলামের সুফিবাদ, হিন্দু বেদান্ত ও ইহুদি কাবালার মতো মরমী ঐতিহ্য আমাকে গভীরভাবে টানে। পরে জানতে পারি, আমার ছয় প্রজন্ম আগের পূর্বপুরুষ ছিলেন বিহারে ইসলাম প্রচারকারী সুফি—শাহ সুফি সরমস্ত, যাঁর নামে সরমস্তপুর শহর পরিচিত। নানার (একজন সুফি সাধক) রাতের যিকিরের স্মৃতি এবং হযরত ইনায়েত খান, শায়খ লিউয়েলিন ভন-লি, শায়খ কবির হেলমিনস্কি, বাওয়া মুহাইউদ্দিন ও শায়খা ফারিহা জেররাহির রচনা এই পথকে আরও দৃঢ় করে।
+                </p>
+                <p style={{ marginBottom: 10 }}>
+                  যুক্তরাষ্ট্রে অবস্থানকালে ২০০৮–২০০৯ সালে শাজিলিয়া তরিকার <strong>শায়খ মুহাম্মদ আল-জামালের</strong> হাতে বাইয়াত গ্রহণ করি এবং শায়খ নুরুদ্দিন ডার্কির জাওইয়া ও শায়খ হিশাম কাব্বানিসহ নানা আধ্যাত্মিক সম্প্রদায়ের সান্নিধ্য লাভ করি। পরবর্তীতে ইসলামি এসকাটোলজি (শায়খ ইমরান নজর হোসেন) থেকে শুরু করে সিস্টেম মিনিং ও ফার্স্ট প্রিন্সিপাল পদ্ধতিতে <em>«কুরআন দিয়ে কুরআন অধ্যয়ন»</em>-এর পথে আসি। এরই ধারাবাহিকতায় প্রতিষ্ঠা করি <strong>The Institute for Quranic Research and Application (The IQRA)</strong>—যেখান থেকে প্রায় ১৫টি অলাভজনক ও উন্মুক্ত গবেষণাধর্মী বই প্রকাশিত হয়েছে।
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, margin: '10px 0 12px' }}>
+                  {['তুলনামূলক ধর্মতত্ত্ব', 'মরমিবাদ', 'সুফিবাদ', 'কুরআন গবেষণা'].map((tag) => (
+                    <span
+                      key={tag}
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 600,
+                        padding: '3px 10px',
+                        borderRadius: 999,
+                        background: 'var(--accent-light)',
+                        color: 'var(--accent)',
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <blockquote
+                  style={{
+                    fontFamily: 'var(--font-ui)',
+                    fontSize: 13,
+                    fontStyle: 'italic',
+                    color: 'var(--text-primary)',
+                    borderLeft: '3px solid var(--accent-secondary)',
+                    padding: '6px 12px',
+                    margin: '8px 0 14px',
+                    background: 'var(--orig-bg)',
+                    borderRadius: '0 8px 8px 0',
+                  }}
                 >
-                  <ExternalLink size={13} />
-                  www.techofheart.one
-                </a>
+                  “We are not human beings having a spiritual experience. We are spiritual beings having a human experience.”
+                </blockquote>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
+                  <a
+                    className="source-link"
+                    href="https://www.sadiqalam.com/religion"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ marginTop: 0 }}
+                  >
+                    <ExternalLink size={13} />
+                    sadiqalam.com/religion (সম্পূর্ণ পড়ুন)
+                  </a>
+                  <a
+                    className="source-link"
+                    href="https://www.techofheart.one/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ marginTop: 0 }}
+                  >
+                    <ExternalLink size={13} />
+                    techofheart.one
+                  </a>
+                </div>
               </div>
             </div>
           </section>
