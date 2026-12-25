@@ -100,6 +100,8 @@ export default function App() {
     }
   });
   const [showSettingsSheet, setShowSettingsSheet] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
+  const [splashFading, setSplashFading] = useState(false);
   const [showAppointmentModal, setShowAppointmentModal] = useState(false);
   const [authorImgError, setAuthorImgError] = useState(false);
   const [apptSubmitting, setApptSubmitting] = useState(false);
@@ -132,6 +134,15 @@ export default function App() {
         return hay.includes(q);
       });
   }, [chapters, searchQuery]);
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setSplashFading(true), 2200);
+    const removeTimer = setTimeout(() => setShowSplash(false), 3000);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -427,6 +438,19 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      {showSplash && (
+        <div
+          className={`splash-screen ${splashFading ? 'fade-out' : ''}`}
+          onClick={() => {
+            setSplashFading(true);
+            setTimeout(() => setShowSplash(false), 350);
+          }}
+          role="presentation"
+        >
+          <img src="/robi-sufi.jpeg" alt="রবি ও সুফি — সাদিক মোহাম্মদ আলম" className="splash-image" />
+        </div>
+      )}
+
       {/* Top Sticky Header */}
       <header className="top-header">
         <button

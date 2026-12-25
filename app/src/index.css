@@ -108,6 +108,44 @@ body {
   touch-action: manipulation;
 }
 
+/* Splash Screen Overlay */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #243656 0%, #0e1726 100%);
+  opacity: 1;
+  transition: opacity 0.8s ease-out;
+  cursor: pointer;
+}
+
+.splash-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-image {
+  width: 100%;
+  height: 100%;
+  max-width: 640px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+  animation: splashZoom 3s ease-out forwards;
+}
+
+@keyframes splashZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+
 /* Native App Container */
 .app-shell {
   display: flex;
