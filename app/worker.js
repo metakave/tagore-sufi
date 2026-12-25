@@ -127,9 +127,99 @@ async function sendSmtpEmail({ host, port, user, pass, from, to, replyTo, subjec
   }
 }
 
+const STATS_KEY = '_stats/tracker.json'
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str))
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 24)
+}
+
+async function readStats(bucket) {
+  if (!bucket) return { totalSongViews: 0, totalAudioPlays: 0, uniqueIpHashes: [], updatedAt: null }
+  const obj = await bucket.get(STATS_KEY)
+  if (!obj) return { totalSongViews: 0, totalAudioPlays: 0, uniqueIpHashes: [], updatedAt: null }
+  try {
+    const parsed = await obj.json()
+    return {
+      totalSongViews: Number(parsed.totalSongViews) || 0,
+      totalAudioPlays: Number(parsed.totalAudioPlays) || 0,
+      uniqueIpHashes: Array.isArray(parsed.uniqueIpHashes) ? parsed.uniqueIpHashes : [],
+      updatedAt: parsed.updatedAt || null,
+    }
+  } catch {
+    return { totalSongViews: 0, totalAudioPlays: 0, uniqueIpHashes: [], updatedAt: null }
+  }
+}
+
+function publicStats(stats) {
+  return {
+    totalSongViews: stats.totalSongViews,
+    totalAudioPlays: stats.totalAudioPlays,
+    totalUniqueVisitors: stats.uniqueIpHashes.length,
+    updatedAt: stats.updatedAt,
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+
+    // Analytics endpoints backed by R2 (_stats/tracker.json)
+    if (url.pathname === '/api/stats' && request.method === 'GET') {
+      try {
+        const stats = await readStats(env.AUDIO_BUCKET)
+        return Response.json(publicStats(stats), {
+          headers: { 'Cache-Control': 'no-store' },
+        })
+      } catch (err) {
+        return Response.json({ error: err?.message || 'Failed to read stats' }, { status: 500 })
+      }
+    }
+
+    if (url.pathname === '/api/track' && request.method === 'POST') {
+      try {
+        const body = await request.json().catch(() => ({}))
+        const type = String(body.type || '')
+        if (!['visit', 'song_view', 'audio_play'].includes(type)) {
+          return Response.json({ error: 'Invalid tracking type' }, { status: 400 })
+        }
+
+        const stats = await readStats(env.AUDIO_BUCKET)
+        const ip =
+          request.headers.get('CF-Connecting-IP') ||
+          request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+          'unknown'
+        const ipHash = await sha256Hex(`tagore-sufi:${ip}`)
+
+        if (!stats.uniqueIpHashes.includes(ipHash)) {
+          stats.uniqueIpHashes.push(ipHash)
+          // Keep hash list bounded for safety
+          if (stats.uniqueIpHashes.length > 50000) {
+            stats.uniqueIpHashes = stats.uniqueIpHashes.slice(-50000)
+          }
+        }
+
+        if (type === 'song_view') {
+          stats.totalSongViews += 1
+        } else if (type === 'audio_play') {
+          stats.totalAudioPlays += 1
+        }
+        stats.updatedAt = new Date().toISOString()
+
+        if (env.AUDIO_BUCKET) {
+          await env.AUDIO_BUCKET.put(STATS_KEY, JSON.stringify(stats), {
+            httpMetadata: { contentType: 'application/json' },
+          })
+        }
+
+        return Response.json(publicStats(stats), {
+          headers: { 'Cache-Control': 'no-store' },
+        })
+      } catch (err) {
+        console.error('Track API Error:', err?.message)
+        return Response.json({ error: 'Tracking failed' }, { status: 500 })
+      }
+    }
 
     // Serve audio files directly from R2 bucket (tagore-sufi) with HTTP Range support
     if (url.pathname.startsWith('/audio/')) {

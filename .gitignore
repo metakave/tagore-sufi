@@ -11,6 +11,7 @@ app/.env
 app/.env.*
 *.csv
 app/appointments.csv
+app/tracker.json
 
 # Duplicate raw audio (app/public/audio/ is the canonical served copy)
 app/audio/

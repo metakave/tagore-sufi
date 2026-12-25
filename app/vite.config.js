@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import nodemailer from 'nodemailer'
+import crypto from 'crypto'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -9,6 +10,33 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 const appointmentsCsvPath = path.resolve(__dirname, 'appointments.csv')
+const trackerJsonPath = path.resolve(__dirname, 'tracker.json')
+
+function readLocalStats() {
+  try {
+    if (!fs.existsSync(trackerJsonPath)) {
+      return { totalSongViews: 0, totalAudioPlays: 0, uniqueIpHashes: [], updatedAt: null }
+    }
+    const parsed = JSON.parse(fs.readFileSync(trackerJsonPath, 'utf-8'))
+    return {
+      totalSongViews: Number(parsed.totalSongViews) || 0,
+      totalAudioPlays: Number(parsed.totalAudioPlays) || 0,
+      uniqueIpHashes: Array.isArray(parsed.uniqueIpHashes) ? parsed.uniqueIpHashes : [],
+      updatedAt: parsed.updatedAt || null,
+    }
+  } catch {
+    return { totalSongViews: 0, totalAudioPlays: 0, uniqueIpHashes: [], updatedAt: null }
+  }
+}
+
+function publicLocalStats(stats) {
+  return {
+    totalSongViews: stats.totalSongViews,
+    totalAudioPlays: stats.totalAudioPlays,
+    totalUniqueVisitors: stats.uniqueIpHashes.length,
+    updatedAt: stats.updatedAt,
+  }
+}
 
 if (!fs.existsSync(appointmentsCsvPath)) {
   fs.writeFileSync(
@@ -49,6 +77,60 @@ function appointmentApiPlugin(env) {
   return {
     name: 'appointment-api',
     configureServer(server) {
+      server.middlewares.use('/api/stats', (req, res) => {
+        if (req.method !== 'GET') {
+          res.statusCode = 405
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ error: 'Method Not Allowed' }))
+          return
+        }
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'application/json')
+        res.setHeader('Cache-Control', 'no-store')
+        res.end(JSON.stringify(publicLocalStats(readLocalStats())))
+      })
+
+      server.middlewares.use('/api/track', (req, res) => {
+        if (req.method !== 'POST') {
+          res.statusCode = 405
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ error: 'Method Not Allowed' }))
+          return
+        }
+        let body = ''
+        req.on('data', (chunk) => { body += chunk })
+        req.on('end', () => {
+          try {
+            const data = JSON.parse(body || '{}')
+            const type = String(data.type || '')
+            if (!['visit', 'song_view', 'audio_play'].includes(type)) {
+              res.statusCode = 400
+              res.setHeader('Content-Type', 'application/json')
+              res.end(JSON.stringify({ error: 'Invalid tracking type' }))
+              return
+            }
+            const stats = readLocalStats()
+            const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'local'
+            const ipHash = crypto.createHash('sha256').update(`tagore-sufi:${ip}`).digest('hex').slice(0, 24)
+            if (!stats.uniqueIpHashes.includes(ipHash)) {
+              stats.uniqueIpHashes.push(ipHash)
+            }
+            if (type === 'song_view') stats.totalSongViews += 1
+            else if (type === 'audio_play') stats.totalAudioPlays += 1
+            stats.updatedAt = new Date().toISOString()
+            fs.writeFileSync(trackerJsonPath, JSON.stringify(stats, null, 2), 'utf-8')
+            res.statusCode = 200
+            res.setHeader('Content-Type', 'application/json')
+            res.setHeader('Cache-Control', 'no-store')
+            res.end(JSON.stringify(publicLocalStats(stats)))
+          } catch {
+            res.statusCode = 500
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ error: 'Tracking failed' }))
+          }
+        })
+      })
+
       server.middlewares.use('/api/appointment', (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405

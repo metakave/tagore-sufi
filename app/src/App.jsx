@@ -113,8 +113,15 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeAudioTrack, setActiveAudioTrack] = useState(0);
+  const [trackerStats, setTrackerStats] = useState({
+    totalSongViews: 0,
+    totalAudioPlays: 0,
+    totalUniqueVisitors: 0,
+  });
   const dateInputRef = useRef(null);
   const audioRef = useRef(null);
+  const trackedAudioRef = useRef('');
+  const trackedViewRef = useRef('');
 
   const chapters = bookData.chapters || [];
   const currentChapter = chapters[currentChapterIndex] || chapters[0];
@@ -134,6 +141,63 @@ export default function App() {
         return hay.includes(q);
       });
   }, [chapters, searchQuery]);
+
+  const trackEvent = async (type, chapterId = '') => {
+    try {
+      const res = await fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type, chapterId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setTrackerStats({
+          totalSongViews: Number(data.totalSongViews) || 0,
+          totalAudioPlays: Number(data.totalAudioPlays) || 0,
+          totalUniqueVisitors: Number(data.totalUniqueVisitors) || 0,
+        });
+      }
+    } catch {}
+  };
+
+  const fetchStats = async () => {
+    try {
+      const res = await fetch('/api/stats', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        setTrackerStats({
+          totalSongViews: Number(data.totalSongViews) || 0,
+          totalAudioPlays: Number(data.totalAudioPlays) || 0,
+          totalUniqueVisitors: Number(data.totalUniqueVisitors) || 0,
+        });
+      }
+    } catch {}
+  };
+
+  // Track unique visitor on app load
+  useEffect(() => {
+    trackEvent('visit');
+  }, []);
+
+  // Track song view when reader opens a song chapter
+  useEffect(() => {
+    if (activeTab === 'reader' && currentChapter?.kind === 'song') {
+      const key = `${currentChapter.id}`;
+      if (trackedViewRef.current !== key) {
+        trackedViewRef.current = key;
+        trackEvent('song_view', currentChapter.id);
+      }
+    } else if (activeTab !== 'reader') {
+      trackedViewRef.current = '';
+    }
+  }, [activeTab, currentChapter?.id, currentChapter?.kind]);
+
+  // Refresh stats when visiting Profile tab
+  useEffect(() => {
+    if (activeTab === 'profile') {
+      fetchStats();
+    }
+  }, [activeTab]);
 
   useEffect(() => {
     const fadeTimer = setTimeout(() => setSplashFading(true), 2200);
@@ -677,6 +741,13 @@ export default function App() {
                   autoPlay={autoPlayAudio}
                   preload={autoPlayAudio ? 'auto' : 'metadata'}
                   src={currentAudioSrc}
+                  onPlay={() => {
+                    const key = `${currentChapter.id}:${currentAudioSrc}`;
+                    if (trackedAudioRef.current !== key) {
+                      trackedAudioRef.current = key;
+                      trackEvent('audio_play', currentChapter.id);
+                    }
+                  }}
                 >
                   আপনার ব্রাউজার অডিও প্লেব্যাক সমর্থন করে না।
                 </audio>
@@ -835,6 +906,27 @@ export default function App() {
         {/* PROFILE TAB */}
         {activeTab === 'profile' && (
           <section>
+            <div className="surface-card">
+              <div className="card-heading">
+                <Sparkles size={15} />
+                পাঠক পরিসংখ্যান
+              </div>
+              <div className="stats-grid" style={{ marginBottom: 4 }}>
+                <div className="stat-card" style={{ boxShadow: 'none', background: 'var(--bg-primary)' }}>
+                  <div className="stat-value">{toBnNum(trackerStats.totalSongViews.toLocaleString('en-US'))}</div>
+                  <div className="stat-label">মোট গান দেখা</div>
+                </div>
+                <div className="stat-card" style={{ boxShadow: 'none', background: 'var(--bg-primary)' }}>
+                  <div className="stat-value">{toBnNum(trackerStats.totalAudioPlays.toLocaleString('en-US'))}</div>
+                  <div className="stat-label">মোট অডিও প্লে</div>
+                </div>
+                <div className="stat-card" style={{ boxShadow: 'none', background: 'var(--bg-primary)' }}>
+                  <div className="stat-value">{toBnNum(trackerStats.totalUniqueVisitors.toLocaleString('en-US'))}</div>
+                  <div className="stat-label">অনন্য পাঠক</div>
+                </div>
+              </div>
+            </div>
+
             <div className="surface-card">
               <div className="card-heading">
                 <BookOpen size={15} />
