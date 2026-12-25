@@ -1,0 +1,1108 @@
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import {
+  BookOpen,
+  List,
+  User,
+  Home as HomeIcon,
+  Type,
+  Bookmark,
+  ChevronRight,
+  ChevronLeft,
+  ChevronDown,
+  Search,
+  Clock,
+  Sparkles,
+  ExternalLink,
+  X,
+  Music,
+  Feather,
+  ScrollText,
+  Calendar,
+  HeartHandshake,
+  CheckCircle2,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import bookData from './book_data.json';
+
+const toBnNum = (n) => {
+  if (n === null || n === undefined) return '';
+  const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  return String(n).replace(/[0-9]/g, (d) => bnDigits[Number(d)]);
+};
+
+const getStorage = (key, fallback) => {
+  try {
+    const val = localStorage.getItem(key);
+    return val !== null ? val : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const setStorage = (key, val) => {
+  try {
+    localStorage.setItem(key, val);
+  } catch {}
+};
+
+// Render inline **bold** markers cleanly
+function renderRichInline(text) {
+  if (!text) return null;
+  const parts = String(text).split(/\*\*(.+?)\*\*/g);
+  return parts.map((chunk, idx) =>
+    idx % 2 === 1 ? <strong key={idx}>{chunk}</strong> : <React.Fragment key={idx}>{chunk}</React.Fragment>
+  );
+}
+
+// Render multi-line string with <br />
+function renderLines(lines) {
+  return lines.map((line, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && <br />}
+      {line ? renderRichInline(line) : '\u00A0'}
+    </React.Fragment>
+  ));
+}
+
+function getLabelIcon(label) {
+  const s = label || '';
+  if (s.includes('মূল গান') || s.includes('মূল পঙক্তি')) return <Music size={13} />;
+  if (s.includes('ভাবানুবাদ')) return <Feather size={13} />;
+  if (s.includes('টীকা')) return <ScrollText size={13} />;
+  return null;
+}
+
+const THEMES = [
+  { id: 'sepia', label: 'সেপিয়া', bg: '#fbf0d9', fg: '#3b2e1e' },
+  { id: 'light', label: 'আলো', bg: '#ffffff', fg: '#11221d' },
+  { id: 'midnight', label: 'মধ্যরাত', bg: '#091318', fg: '#e4ecef' },
+  { id: 'dark', label: 'ডার্ক', bg: '#000000', fg: '#eff2f1' },
+];
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('home'); // home | reader | toc | profile
+  const [theme, setTheme] = useState(() => getStorage('ts-reader-theme', 'sepia'));
+  const [fontSize, setFontSize] = useState(() => Number(getStorage('ts-reader-font-size', 19)) || 19);
+  const [fontFamily, setFontFamily] = useState(() => getStorage('ts-reader-font-family', 'serif'));
+  const [autoPlayAudio, setAutoPlayAudio] = useState(() => getStorage('ts-reader-autoplay', 'true') !== 'false');
+  const [currentChapterIndex, setCurrentChapterIndex] = useState(() => {
+    const saved = Number(getStorage('ts-reader-last-chapter', 0));
+    return Number.isNaN(saved) ? 0 : Math.min(saved, bookData.chapters.length - 1);
+  });
+  const [bookmarks, setBookmarks] = useState(() => {
+    try {
+      const raw = getStorage('ts-reader-bookmarks', '[]');
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+  const [showSettingsSheet, setShowSettingsSheet] = useState(false);
+  const [showAppointmentModal, setShowAppointmentModal] = useState(false);
+  const [authorImgError, setAuthorImgError] = useState(false);
+  const [apptSubmitting, setApptSubmitting] = useState(false);
+  const [apptError, setApptError] = useState('');
+  const [apptSubmitted, setApptSubmitted] = useState(false);
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeAudioTrack, setActiveAudioTrack] = useState(0);
+  const audioRef = useRef(null);
+
+  const chapters = bookData.chapters || [];
+  const currentChapter = chapters[currentChapterIndex] || chapters[0];
+
+  const totalWordCount = useMemo(
+    () => chapters.reduce((acc, ch) => acc + (ch.wordCount || 0), 0),
+    [chapters]
+  );
+
+  const filteredChapters = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return chapters.map((ch, idx) => ({ ch, idx }));
+    return chapters
+      .map((ch, idx) => ({ ch, idx }))
+      .filter(({ ch }) => {
+        const hay = `${ch.title} ${ch.englishTitle || ''} ${ch.transliteration || ''} ${ch.badge || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+  }, [chapters, searchQuery]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    setStorage('ts-reader-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    setStorage('ts-reader-font-size', String(fontSize));
+  }, [fontSize]);
+
+  useEffect(() => {
+    setStorage('ts-reader-font-family', fontFamily);
+  }, [fontFamily]);
+
+  useEffect(() => {
+    setStorage('ts-reader-autoplay', String(autoPlayAudio));
+  }, [autoPlayAudio]);
+
+  useEffect(() => {
+    setStorage('ts-reader-last-chapter', String(currentChapterIndex));
+    setScrollProgress(0);
+    setActiveAudioTrack(0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentChapterIndex]);
+
+  useEffect(() => {
+    setStorage('ts-reader-bookmarks', JSON.stringify(bookmarks));
+  }, [bookmarks]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (activeTab !== 'reader') return;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(100, Math.round((window.scrollY / total) * 100)));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [activeTab, currentChapterIndex]);
+
+  const currentAudioSrc = currentChapter?.audio?.tracks?.length
+    ? (currentChapter.audio.tracks[activeAudioTrack] || currentChapter.audio.tracks[0]).src
+    : currentChapter?.audio?.src || '';
+
+  useEffect(() => {
+    if (!autoPlayAudio || activeTab !== 'reader' || !currentAudioSrc || !audioRef.current) return;
+    const el = audioRef.current;
+    el.currentTime = 0;
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Browser may block autoplay before first user gesture
+      });
+    }
+  }, [autoPlayAudio, activeTab, currentChapter?.id, currentAudioSrc]);
+
+  const openChapter = (idx) => {
+    setCurrentChapterIndex(idx);
+    setActiveTab('reader');
+  };
+
+  const toggleBookmark = (chapterId) => {
+    setBookmarks((prev) =>
+      prev.includes(chapterId) ? prev.filter((id) => id !== chapterId) : [...prev, chapterId]
+    );
+  };
+
+  const openAppointmentModal = () => {
+    setApptError('');
+    setApptSubmitted(false);
+    setShowAppointmentModal(true);
+  };
+
+  const handleAppointmentSubmit = async (e) => {
+    e.preventDefault();
+    setApptError('');
+    setApptSubmitting(true);
+
+    const formData = new FormData(e.target);
+    const payload = {
+      chapter: `${currentChapter.badge} — ${currentChapter.title}`,
+      name: formData.get('name')?.toString().trim() || '',
+      contact: formData.get('contact')?.toString().trim() || '',
+      email: formData.get('email')?.toString().trim() || '',
+      preferredDate: formData.get('preferredDate')?.toString().trim() || '',
+      preferredTime: formData.get('preferredTime')?.toString().trim() || '',
+      topic: formData.get('topic')?.toString().trim() || '',
+      message: formData.get('message')?.toString().trim() || '',
+    };
+
+    if (!payload.name || !payload.contact || !payload.email) {
+      setApptError('অনুগ্রহ করে আপনার নাম, ফোন/WhatsApp নম্বর এবং ইমেইল দিন।');
+      setApptSubmitting(false);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/appointment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || 'আবেদন সংরক্ষণ ব্যর্থ হয়েছে।');
+      }
+      setApptSubmitted(true);
+    } catch (err) {
+      // Save locally as backup so the user never loses their request
+      try {
+        const existing = JSON.parse(getStorage('ts-reader-appointments', '[]'));
+        existing.push({ ...payload, submittedAt: new Date().toISOString() });
+        setStorage('ts-reader-appointments', JSON.stringify(existing));
+      } catch {}
+      setApptError(err.message || 'সার্ভারে পাঠানো যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।');
+    } finally {
+      setApptSubmitting(false);
+    }
+  };
+
+  const isCurrentBookmarked = currentChapter && bookmarks.includes(currentChapter.id);
+  const overallProgress = Math.round(((currentChapterIndex + 1) / Math.max(1, chapters.length)) * 100);
+
+  const renderBlock = (block, idx) => {
+    switch (block.kind) {
+      case 'label':
+        return (
+          <div key={idx} className="section-label-pill">
+            {getLabelIcon(block.text)}
+            <span>{block.text}</span>
+          </div>
+        );
+
+      case 'orig':
+        return (
+          <div key={idx} className="song-orig-card">
+            {renderLines(block.lines || [])}
+          </div>
+        );
+
+      case 'verse':
+        return (
+          <div key={idx} className="song-verse-card">
+            {renderLines(block.lines || [])}
+          </div>
+        );
+
+      case 'roman':
+        return (
+          <div key={idx} className="song-roman-block">
+            {renderLines(block.lines || [])}
+          </div>
+        );
+
+      case 'arabic':
+        return (
+          <div key={idx} className="arabic-verse-card" lang="ar">
+            {renderLines(block.lines || [])}
+          </div>
+        );
+
+      case 'prose': {
+        const text = (block.text || '').trim();
+        if (!text) return null;
+
+        // Standalone bold subheading line
+        const boldOnlyMatch = text.match(/^\*\*(.+?)\*\*$/s);
+        if (boldOnlyMatch && !boldOnlyMatch[1].includes('\n')) {
+          return (
+            <h3 key={idx} className="reader-subheading">
+              {boldOnlyMatch[1]}
+            </h3>
+          );
+        }
+
+        // Signature / citation line starting with em-dash
+        if (text.startsWith('—')) {
+          return (
+            <p key={idx} className="reader-prose signature">
+              {renderLines(text.split('\n'))}
+            </p>
+          );
+        }
+
+        return (
+          <p key={idx} className="reader-prose">
+            {renderLines(text.split('\n'))}
+          </p>
+        );
+      }
+
+      case 'source':
+        return (
+          <div key={idx} className="source-citation-note">
+            <div>{renderRichInline(block.text)}</div>
+            {currentChapter.sourceUrl && (
+              <a
+                className="source-link"
+                href={currentChapter.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <ExternalLink size={13} />
+                মূল ব্লগ পোস্ট দেখুন
+              </a>
+            )}
+          </div>
+        );
+
+      case 'sources_list':
+        return (
+          <div key={idx} className="sources-list">
+            {(block.items || []).map((item) => (
+              <div key={item.number} className="sources-item">
+                <div className="sources-item-title">
+                  {toBnNum(item.number)}. {item.title}
+                </div>
+                {item.englishTitle && (
+                  <div className="sources-item-en">{item.englishTitle}</div>
+                )}
+                {item.source && (
+                  <div className="sources-item-meta">{item.source}</div>
+                )}
+                {item.url && (
+                  <a
+                    className="source-link"
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink size={12} />
+                    {item.publishedDate || 'মূল সূত্র'}
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        );
+
+      case 'faq':
+        return (
+          <div key={idx} className="faq-list">
+            {(block.items || []).map((item, fi) => {
+              const isOpen = openFaqIndex === fi;
+              return (
+                <div key={fi} className={`faq-item ${isOpen ? 'open' : ''}`}>
+                  <button
+                    type="button"
+                    className="faq-q"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIndex(isOpen ? -1 : fi)}
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown size={18} />
+                  </button>
+                  {isOpen && <div className="faq-a">{item.a}</div>}
+                </div>
+              );
+            })}
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="app-shell">
+      {/* Top Sticky Header */}
+      <header className="top-header">
+        <div className="header-title">
+          {activeTab === 'home' && bookData.title}
+          {activeTab === 'reader' && currentChapter.title}
+          {activeTab === 'toc' && 'সূচিপত্র'}
+          {activeTab === 'profile' && 'পাঠকের পাতা ও সেটিংস'}
+        </div>
+        <div className="header-actions">
+          {activeTab === 'reader' && (
+            <button
+              className={`icon-btn ${isCurrentBookmarked ? 'active' : ''}`}
+              onClick={() => toggleBookmark(currentChapter.id)}
+              aria-label="বুকমার্ক করুন"
+              title="বুকমার্ক করুন"
+            >
+              <Bookmark size={17} fill={isCurrentBookmarked ? 'currentColor' : 'none'} />
+            </button>
+          )}
+          <button
+            className={`icon-btn ${autoPlayAudio ? 'active' : ''}`}
+            onClick={() => setAutoPlayAudio((v) => !v)}
+            aria-pressed={autoPlayAudio}
+            aria-label={autoPlayAudio ? 'অডিও অটোপ্লে চালু (বন্ধ করতে ট্যাপ করুন)' : 'অডিও অটোপ্লে বন্ধ (চালু করতে ট্যাপ করুন)'}
+            title={autoPlayAudio ? 'অডিও অটোপ্লে চালু' : 'অডিও অটোপ্লে বন্ধ'}
+          >
+            {autoPlayAudio ? <Volume2 size={17} /> : <VolumeX size={17} />}
+          </button>
+          <button
+            className="icon-btn"
+            onClick={() => setShowSettingsSheet(true)}
+            aria-label="পড়ার সেটিংস"
+            title="পড়ার সেটিংস"
+          >
+            <Type size={17} />
+          </button>
+        </div>
+        {activeTab === 'reader' && (
+          <div className="header-progress-bar" style={{ width: `${scrollProgress}%` }} />
+        )}
+      </header>
+
+      {/* Main Content */}
+      <main className="main-content">
+        {/* HOME TAB */}
+        {activeTab === 'home' && (
+          <>
+            <section className="cover-card">
+              <div className="cover-card-inner">
+                <div className="cover-art-wrap">
+                  <img src="/cover_moon.jpg" alt={bookData.title} />
+                </div>
+                <div className="cover-meta">
+                  <div className="cover-badge">
+                    <Sparkles size={12} />
+                    <span>{bookData.span} · সংস্করণ {bookData.publicationDate}</span>
+                  </div>
+                  <h1 className="cover-title">{bookData.title}</h1>
+                  <div className="cover-en">{bookData.englishTitle}</div>
+                  <div className="cover-author">
+                    ভাবানুবাদ ও টীকা: <strong>{bookData.author}</strong>
+                    <br />
+                    মূল গান: {bookData.originalPoet}
+                  </div>
+                </div>
+              </div>
+              <div className="cover-actions">
+                <button className="cover-cta" onClick={() => setActiveTab('reader')}>
+                  <BookOpen size={18} />
+                  পড়া শুরু করুন
+                </button>
+                <button className="cover-cta-secondary" onClick={() => setActiveTab('toc')}>
+                  <List size={17} />
+                  সূচিপত্র
+                </button>
+              </div>
+            </section>
+
+            {/* 3-Card Stats Grid */}
+            <section className="stats-grid">
+              <div className="stat-card">
+                <div className="stat-value">{toBnNum(bookData.totalSongs)}</div>
+                <div className="stat-label">টি রবীন্দ্রসংগীত</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-value">{toBnNum(totalWordCount.toLocaleString('en-US'))}</div>
+                <div className="stat-label">মোট শব্দ</div>
+              </div>
+              <div className="stat-card">
+                <div className="stat-value">{toBnNum(bookData.totalPages)}</div>
+                <div className="stat-label">মোট পৃষ্ঠা</div>
+              </div>
+            </section>
+
+            {/* Resume Last Read */}
+            <button className="resume-card" onClick={() => setActiveTab('reader')}>
+              <div>
+                <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginBottom: 3 }}>
+                  সর্বশেষ পঠিত অধ্যায় · {currentChapter.badge}
+                </div>
+                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 17, fontWeight: 700 }}>
+                  {currentChapter.title}
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>
+                  আনুমানিক {toBnNum(currentChapter.readTimeMinutes)} মিনিট পাঠ
+                </div>
+              </div>
+              <ChevronRight size={20} color="var(--accent)" />
+            </button>
+
+            {/* Book Blurb */}
+            <section className="surface-card">
+              <div className="card-heading">
+                <Feather size={15} />
+                বইটি সম্পর্কে
+              </div>
+              <p
+                style={{
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: 15.5,
+                  lineHeight: 1.8,
+                  color: 'var(--text-primary)',
+                  textAlign: 'justify',
+                }}
+              >
+                {bookData.description}
+              </p>
+              <p
+                style={{
+                  fontSize: 13,
+                  color: 'var(--text-secondary)',
+                  marginTop: 10,
+                  lineHeight: 1.6,
+                }}
+              >
+                প্রতিটি অধ্যায়ে তিনটি স্তর: <strong>মূল গান</strong>, <strong>ভাবানুবাদ</strong> এবং কুরআন-হাদিস ও সুফি সাধকদের উদ্ধৃতিতে সমৃদ্ধ <strong>টীকা</strong>।
+              </p>
+            </section>
+
+            {/* Quick Start Note */}
+            <section className="surface-card">
+              <div className="card-heading">
+                <BookOpen size={15} />
+                প্রকাশনা তথ্য
+              </div>
+              <div style={{ fontSize: 13.5, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                <div><strong>প্রকাশক:</strong> {bookData.publisher}</div>
+                <div><strong>সংকলনকাল:</strong> ৯ আগস্ট ২০০৫ – ২৫ মে ২০২০</div>
+                <div><strong>অধ্যায়:</strong> ভূমিকা, {toBnNum(bookData.totalSongs)}টি গান, সূত্রপঞ্জি ও সোহবত ({toBnNum(chapters.length)}টি বিভাগ)</div>
+              </div>
+            </section>
+          </>
+        )}
+
+        {/* READER TAB */}
+        {activeTab === 'reader' && (
+          <article>
+            <header className="reader-chapter-header">
+              <span className="reader-chapter-badge">{currentChapter.badge}</span>
+              <h1 className="reader-chapter-title">{currentChapter.title}</h1>
+              {currentChapter.subtitle && (
+                <div className="reader-chapter-subtitle">{currentChapter.subtitle}</div>
+              )}
+              <div className="reader-chapter-meta">
+                <span>
+                  <Clock size={13} />
+                  আনুমানিক {toBnNum(currentChapter.readTimeMinutes)} মিনিট পাঠ
+                </span>
+                <span>
+                  পৃষ্ঠা {toBnNum(currentChapter.startPage)}–{toBnNum(currentChapter.endPage)}
+                </span>
+                {currentChapter.publishedDate && (
+                  <span>প্রকাশ: {currentChapter.publishedDate}</span>
+                )}
+              </div>
+            </header>
+
+            {currentChapter.youtube && (
+              <section className="song-embed-card" aria-label="গানটি শুনুন">
+                <div className="song-embed-head">
+                  <span className="song-embed-artist">
+                    <Music size={14} />
+                    <span>শিল্পী: {currentChapter.youtube.artist}</span>
+                  </span>
+                  <a
+                    className="song-embed-ext"
+                    href={currentChapter.youtube.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    YouTube <ExternalLink size={12} />
+                  </a>
+                </div>
+                <div className="song-embed-frame-wrap">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${currentChapter.youtube.videoId}?rel=0`}
+                    title={currentChapter.youtube.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+              </section>
+            )}
+
+            {currentChapter.audio && (
+              <section className="song-audio-card" aria-label={currentChapter.audio.title}>
+                <div className="song-audio-head">
+                  <Music size={14} />
+                  <span>{currentChapter.audio.label || currentChapter.audio.title}</span>
+                </div>
+                {currentChapter.audio.tracks?.length > 1 && (
+                  <div className="audio-track-pills" role="tablist" aria-label="রেকর্ডিং নির্বাচন">
+                    {currentChapter.audio.tracks.map((tr, ti) => (
+                      <button
+                        key={tr.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeAudioTrack === ti}
+                        className={`audio-track-pill ${activeAudioTrack === ti ? 'active' : ''}`}
+                        onClick={() => setActiveAudioTrack(ti)}
+                      >
+                        {tr.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <audio
+                  key={currentAudioSrc}
+                  ref={audioRef}
+                  controls
+                  autoPlay={autoPlayAudio}
+                  preload={autoPlayAudio ? 'auto' : 'metadata'}
+                  src={currentAudioSrc}
+                >
+                  আপনার ব্রাউজার অডিও প্লেব্যাক সমর্থন করে না।
+                </audio>
+              </section>
+            )}
+
+            <div
+              className={`reader-text font-${fontFamily}`}
+              style={{
+                '--reader-font-size': `${fontSize}px`,
+                '--line-height': '1.85',
+              }}
+            >
+              {(currentChapter.blocks || []).map((block, idx) => renderBlock(block, idx))}
+            </div>
+
+            {(currentChapter.kind === 'song' || currentChapter.kind === 'dialogue') && (
+              <section className="counseling-cta-card" aria-label="আধ্যাত্মিক সংলাপ ও সাক্ষাৎকার">
+                <div className="counseling-cta-top">
+                  <div className="author-avatar-frame">
+                    {!authorImgError ? (
+                      <img
+                        src="/sadiq-avatar.jpg"
+                        alt={bookData.author}
+                        onError={() => setAuthorImgError(true)}
+                      />
+                    ) : (
+                      <span>স</span>
+                    )}
+                  </div>
+                  <div>
+                    <div className="counseling-cta-badge">
+                      <HeartHandshake size={13} />
+                      <span>একান্ত আলাপ · আধ্যাত্মিক সংলাপ (সোহবত)</span>
+                    </div>
+                    <h2 className="counseling-cta-title">মন কি কোনো প্রশ্নে অস্থির?</h2>
+                    <div className="counseling-cta-name">{bookData.author}</div>
+                  </div>
+                </div>
+                <p className="counseling-cta-text">
+                  কোনো আধ্যাত্মিক সংকট, ধর্ম ও বিশ্বাস নিয়ে প্রশ্ন, কিংবা আপনার অন্তর ও স্রষ্টার সঙ্গে সম্পর্ক নিয়ে কথা বলতে চাইলে নির্দ্বিধায় আমার সঙ্গে যোগাযোগ করুন। ৩০ মিনিটের একটি একান্ত <strong>আধ্যাত্মিক সংলাপ (সোহবত)</strong>-এর জন্য সময় নিতে পারেন।
+                </p>
+                <div className="counseling-cta-actions">
+                  <button className="counseling-cta-btn" onClick={openAppointmentModal}>
+                    <Calendar size={17} />
+                    ৩০ মিনিটের সাক্ষাৎকার বুক করুন
+                  </button>
+                  {currentChapter.kind === 'song' && (
+                    <button
+                      type="button"
+                      className="source-link"
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        cursor: 'pointer',
+                        justifyContent: 'center',
+                        fontSize: 13,
+                        fontFamily: 'var(--font-sans)',
+                        padding: '4px 0',
+                      }}
+                      onClick={() => {
+                        const sohbetIdx = chapters.findIndex((c) => c.id === 'sohbet');
+                        if (sohbetIdx >= 0) openChapter(sohbetIdx);
+                      }}
+                    >
+                      সোহবত বা আধ্যাত্মিক সংলাপ সম্পর্কে আরও জানুন →
+                    </button>
+                  )}
+                  <div className="counseling-cta-note">
+                    এটি সম্পূর্ণ বিনামূল্যে (দাতব্য অনুদান উৎসাহিত) · সকল আলাপ সম্পূর্ণ গোপন থাকবে।
+                  </div>
+                </div>
+              </section>
+            )}
+
+            <nav className="chapter-nav-row" aria-label="অধ্যায় পরিবর্তন">
+              <button
+                className="chapter-nav-btn"
+                disabled={currentChapterIndex === 0}
+                onClick={() => openChapter(currentChapterIndex - 1)}
+              >
+                <ChevronLeft size={18} />
+                <div>
+                  <span className="nav-btn-sub">পূর্ববর্তী</span>
+                  <span className="nav-btn-title">
+                    {currentChapterIndex > 0 ? chapters[currentChapterIndex - 1].title : 'শুরু'}
+                  </span>
+                </div>
+              </button>
+              <button
+                className="chapter-nav-btn next"
+                disabled={currentChapterIndex >= chapters.length - 1}
+                onClick={() => openChapter(currentChapterIndex + 1)}
+              >
+                <div>
+                  <span className="nav-btn-sub">পরবর্তী</span>
+                  <span className="nav-btn-title">
+                    {currentChapterIndex < chapters.length - 1
+                      ? chapters[currentChapterIndex + 1].title
+                      : 'সমাপ্ত'}
+                  </span>
+                </div>
+                <ChevronRight size={18} />
+              </button>
+            </nav>
+          </article>
+        )}
+
+        {/* TOC TAB */}
+        {activeTab === 'toc' && (
+          <section>
+            <div className="search-box">
+              <Search size={17} className="search-icon" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="গান বা অধ্যায় খুঁজুন..."
+                aria-label="গান বা অধ্যায় খুঁজুন"
+              />
+            </div>
+
+            <div className="toc-list">
+              {filteredChapters.map(({ ch, idx }) => (
+                <button
+                  key={ch.id}
+                  className={`toc-item ${idx === currentChapterIndex ? 'active' : ''}`}
+                  onClick={() => openChapter(idx)}
+                >
+                  <div className="toc-num">
+                    {ch.kind === 'preface' ? 'ভূ' : ch.kind === 'appendix' ? 'প' : ch.kind === 'dialogue' ? 'সো' : toBnNum(ch.number)}
+                  </div>
+                  <div className="toc-body">
+                    <div className="toc-title">{ch.title}</div>
+                    <div className="toc-sub">
+                      <span>পৃষ্ঠা {toBnNum(ch.startPage)}–{toBnNum(ch.endPage)}</span>
+                      <span>· {toBnNum(ch.readTimeMinutes)} মিনিট</span>
+                      {ch.publishedDate && <span>· {ch.publishedDate}</span>}
+                    </div>
+                  </div>
+                  {bookmarks.includes(ch.id) && (
+                    <Bookmark size={15} color="var(--accent)" fill="var(--accent)" />
+                  )}
+                  <ChevronRight size={17} color="var(--text-muted)" />
+                </button>
+              ))}
+              {filteredChapters.length === 0 && (
+                <div className="surface-card" style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
+                  কোনো অধ্যায় পাওয়া যায়নি।
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* PROFILE TAB */}
+        {activeTab === 'profile' && (
+          <section>
+            <div className="surface-card">
+              <div className="card-heading">
+                <BookOpen size={15} />
+                পাঠের অগ্রগতি
+              </div>
+              <div style={{ fontSize: 14, color: 'var(--text-secondary)' }}>
+                বর্তমান অবস্থান: <strong>{currentChapter.badge} — {currentChapter.title}</strong>
+              </div>
+              <div className="progress-track">
+                <div className="progress-fill" style={{ width: `${overallProgress}%` }} />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                <span>{toBnNum(currentChapterIndex + 1)} / {toBnNum(chapters.length)} অধ্যায়</span>
+                <span>{toBnNum(overallProgress)}% সম্পন্ন</span>
+              </div>
+            </div>
+
+            <div className="surface-card">
+              <div className="card-heading">
+                <Bookmark size={15} />
+                বুকমার্ক করা অধ্যায় ({toBnNum(bookmarks.length)})
+              </div>
+              {bookmarks.length === 0 ? (
+                <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
+                  রিডার থেকে যেকোনো অধ্যায়ের ওপরের বুকমার্ক আইকনে ট্যাপ করে এখানে সংরক্ষণ করুন।
+                </p>
+              ) : (
+                <div className="toc-list">
+                  {bookmarks.map((id) => {
+                    const idx = chapters.findIndex((c) => c.id === id);
+                    if (idx === -1) return null;
+                    const ch = chapters[idx];
+                    return (
+                      <button key={id} className="toc-item" onClick={() => openChapter(idx)}>
+                        <div className="toc-num">
+                          {ch.kind === 'preface' ? 'ভূ' : ch.kind === 'appendix' ? 'প' : ch.kind === 'dialogue' ? 'সো' : toBnNum(ch.number)}
+                        </div>
+                        <div className="toc-body">
+                          <div className="toc-title">{ch.title}</div>
+                        </div>
+                        <ChevronRight size={16} color="var(--text-muted)" />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <div className="surface-card">
+              <div className="card-heading">
+                <Feather size={15} />
+                লেখক ও প্রকাশনা
+              </div>
+              <div style={{ fontSize: 14, lineHeight: 1.75, color: 'var(--text-secondary)' }}>
+                <p style={{ marginBottom: 8 }}>
+                  <strong>{bookData.author}</strong> ২০০৫ থেকে ২০২০ সাল পর্যন্ত <em>টেকনোলজি অফ দ্য হার্ট</em> ব্লগে রবীন্দ্রনাথ ঠাকুরের গানগুলোর ভাবানুবাদ ও আধ্যাত্মিক টীকা লিখেছেন। এই বই সেই পনেরো বছরের সংকলন।
+                </p>
+                <a
+                  className="source-link"
+                  href="https://www.techofheart.one/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink size={13} />
+                  www.techofheart.one
+                </a>
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+
+      {/* Bottom Navigation */}
+      <nav className="bottom-nav" aria-label="প্রধান নেভিগেশন">
+        <button
+          className={`nav-item ${activeTab === 'home' ? 'active' : ''}`}
+          onClick={() => setActiveTab('home')}
+        >
+          <HomeIcon />
+          <span>হোম</span>
+        </button>
+        <button
+          className={`nav-item ${activeTab === 'reader' ? 'active' : ''}`}
+          onClick={() => setActiveTab('reader')}
+        >
+          <BookOpen />
+          <span>পড়ুন</span>
+        </button>
+        <button
+          className={`nav-item ${activeTab === 'toc' ? 'active' : ''}`}
+          onClick={() => setActiveTab('toc')}
+        >
+          <List />
+          <span>সূচিপত্র</span>
+        </button>
+        <button
+          className={`nav-item ${activeTab === 'profile' ? 'active' : ''}`}
+          onClick={() => setActiveTab('profile')}
+        >
+          <User />
+          <span>প্রোফাইল</span>
+        </button>
+      </nav>
+
+      {/* Appointment Booking Modal */}
+      {showAppointmentModal && (
+        <>
+          <div className="bottom-sheet-backdrop" onClick={() => setShowAppointmentModal(false)} />
+          <div className="modal-sheet" role="dialog" aria-modal="true" aria-label="সাক্ষাৎকার বুকিং ফর্ম">
+            <div className="sheet-header">
+              <div className="sheet-title">৩০ মিনিটের সাক্ষাৎকার</div>
+              <button
+                className="icon-btn"
+                onClick={() => setShowAppointmentModal(false)}
+                aria-label="বন্ধ করুন"
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            {apptSubmitted ? (
+              <div className="appt-success">
+                <CheckCircle2 size={46} color="var(--accent)" />
+                <h3>আপনার অনুরোধটি পৌঁছেছে</h3>
+                <p>
+                  ধন্যবাদ। আপনার আবেদনটি সংরক্ষণ করা হয়েছে। আমি শীঘ্রই আপনার ইমেইল বা WhatsApp-এ যোগাযোগ করে ৩০ মিনিটের সাক্ষাৎকারের সময় নিশ্চিত করব।
+                </p>
+                <button
+                  className="counseling-cta-btn"
+                  onClick={() => setShowAppointmentModal(false)}
+                >
+                  পাঠে ফিরে যান
+                </button>
+              </div>
+            ) : (
+              <form className="appt-form" onSubmit={handleAppointmentSubmit}>
+                <div className="counseling-cta-top" style={{ marginBottom: 4 }}>
+                  <div className="author-avatar-frame" style={{ width: 52, height: 52, fontSize: 21 }}>
+                    {!authorImgError ? (
+                      <img
+                        src="/sadiq-avatar.jpg"
+                        alt={bookData.author}
+                        onError={() => setAuthorImgError(true)}
+                      />
+                    ) : (
+                      <span>স</span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+                    <strong style={{ color: 'var(--text-primary)', fontSize: 14.5 }}>{bookData.author}</strong>
+                    <br />
+                    একান্ত আধ্যাত্মিক সংলাপ (সোহবত) · ৩০ মিনিট
+                  </div>
+                </div>
+
+                <div className="appt-field">
+                  <label htmlFor="appt-name">আপনার নাম *</label>
+                  <input id="appt-name" name="name" type="text" required placeholder="পূর্ণ নাম লিখুন" />
+                </div>
+
+                <div className="appt-row-2">
+                  <div className="appt-field">
+                    <label htmlFor="appt-contact">ফোন / WhatsApp *</label>
+                    <input id="appt-contact" name="contact" type="tel" required placeholder="+880 1..." />
+                  </div>
+                  <div className="appt-field">
+                    <label htmlFor="appt-email">ইমেইল *</label>
+                    <input id="appt-email" name="email" type="email" required placeholder="name@example.com" />
+                  </div>
+                </div>
+
+                <div className="appt-row-2">
+                  <div className="appt-field">
+                    <label htmlFor="appt-date">পছন্দের তারিখ</label>
+                    <input id="appt-date" name="preferredDate" type="date" />
+                  </div>
+                  <div className="appt-field">
+                    <label htmlFor="appt-time">পছন্দের সময়</label>
+                    <select id="appt-time" name="preferredTime" defaultValue="রাত ৮:০০ – ১০:০০">
+                      <option value="সকাল ১০:০০ – দুপুর ১২:০০">সকাল ১০:০০ – দুপুর ১২:০০</option>
+                      <option value="বিকেল ৪:০০ – ৬:০০">বিকেল ৪:০০ – ৬:০০</option>
+                      <option value="রাত ৮:০০ – ১০:০০">রাত ৮:০০ – ১০:০০</option>
+                      <option value="যেকোনো সুবিধাজনক সময়">যেকোনো সুবিধাজনক সময়</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="appt-field">
+                  <label htmlFor="appt-topic">আলোচনার বিষয়</label>
+                  <select id="appt-topic" name="topic" defaultValue="আধ্যাত্মিক সংকট ও মনঃশান্তি">
+                    <option value="আধ্যাত্মিক সংকট ও মনঃশান্তি">আধ্যাত্মিক সংকট ও মনঃশান্তি</option>
+                    <option value="ধর্ম ও বিশ্বাসের প্রশ্ন">ধর্ম ও বিশ্বাসের প্রশ্ন</option>
+                    <option value="অন্তর ও স্রষ্টার সঙ্গে সম্পর্ক">অন্তর ও স্রষ্টার সঙ্গে সম্পর্ক</option>
+                    <option value="রবীন্দ্রনাথ, সুফিবাদ ও অন্যান্য">রবীন্দ্রনাথ, সুফিবাদ ও অন্যান্য</option>
+                  </select>
+                </div>
+
+                <div className="appt-field">
+                  <label htmlFor="appt-message">সংক্ষিপ্ত বার্তা (ঐচ্ছিক)</label>
+                  <textarea
+                    id="appt-message"
+                    name="message"
+                    rows={3}
+                    placeholder="আপনি কী নিয়ে কথা বলতে চান, সংক্ষেপে লিখতে পারেন..."
+                  />
+                </div>
+
+                {apptError && <div className="appt-error">{apptError}</div>}
+
+                <button className="counseling-cta-btn" type="submit" disabled={apptSubmitting}>
+                  <Calendar size={17} />
+                  {apptSubmitting ? 'পাঠানো হচ্ছে...' : 'সাক্ষাৎকারের আবেদন পাঠান'}
+                </button>
+              </form>
+            )}
+          </div>
+        </>
+      )}
+
+      {/* Settings Bottom Sheet */}
+      {showSettingsSheet && (
+        <>
+          <div className="bottom-sheet-backdrop" onClick={() => setShowSettingsSheet(false)} />
+          <div className="bottom-sheet" role="dialog" aria-modal="true" aria-label="পড়ার সেটিংস">
+            <div className="sheet-header">
+              <div className="sheet-title">পড়ার সেটিংস</div>
+              <button className="icon-btn" onClick={() => setShowSettingsSheet(false)} aria-label="বন্ধ করুন">
+                <X size={17} />
+              </button>
+            </div>
+
+            <div className="setting-group">
+              <span className="setting-label">থিম নির্বাচন</span>
+              <div className="theme-grid">
+                {THEMES.map((t) => (
+                  <button
+                    key={t.id}
+                    className={`theme-btn ${theme === t.id ? 'active' : ''}`}
+                    style={{ background: t.bg, color: t.fg }}
+                    onClick={() => setTheme(t.id)}
+                  >
+                    <span>Aa</span>
+                    <span>{t.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="setting-group">
+              <span className="setting-label">অক্ষরের আকার</span>
+              <div className="font-size-row">
+                <button
+                  className="seg-btn"
+                  onClick={() => setFontSize((s) => Math.max(15, s - 1))}
+                >
+                  A-
+                </button>
+                <div className="font-size-val">{toBnNum(fontSize)}px</div>
+                <button
+                  className="seg-btn"
+                  onClick={() => setFontSize((s) => Math.min(28, s + 1))}
+                >
+                  A+
+                </button>
+              </div>
+            </div>
+
+            <div className="setting-group">
+              <span className="setting-label">অডিও অটোপ্লে</span>
+              <div className="seg-row">
+                <button
+                  type="button"
+                  className={`seg-btn ${autoPlayAudio ? 'active' : ''}`}
+                  onClick={() => setAutoPlayAudio(true)}
+                >
+                  চালু (Auto)
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${!autoPlayAudio ? 'active' : ''}`}
+                  onClick={() => setAutoPlayAudio(false)}
+                >
+                  বন্ধ (Manual)
+                </button>
+              </div>
+            </div>
+
+            <div className="setting-group" style={{ marginBottom: 4 }}>
+              <span className="setting-label">বাংলা ফন্ট</span>
+              <div className="seg-row">
+                <button
+                  className={`seg-btn ${fontFamily === 'serif' ? 'active' : ''}`}
+                  style={{ fontFamily: 'var(--font-serif)' }}
+                  onClick={() => setFontFamily('serif')}
+                >
+                  সেরিফ (Noto Serif)
+                </button>
+                <button
+                  className={`seg-btn ${fontFamily === 'sans' ? 'active' : ''}`}
+                  style={{ fontFamily: 'var(--font-sans)' }}
+                  onClick={() => setFontFamily('sans')}
+                >
+                  স্যান্স (Hind Siliguri)
+                </button>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

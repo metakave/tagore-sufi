@@ -1,0 +1,20 @@
+# Dependencies & builds
+node_modules/
+app/node_modules/
+app/dist/
+dist/
+
+# Secrets & local data
+.env
+.env.*
+app/.env
+app/.env.*
+*.csv
+app/appointments.csv
+
+# Duplicate raw audio (app/public/audio/ is the canonical served copy)
+app/audio/
+
+# OS files
+.DS_Store
+**/.DS_Store
