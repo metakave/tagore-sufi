@@ -131,6 +131,60 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url)
 
+    // Serve audio files directly from R2 bucket (tagore-sufi) with HTTP Range support
+    if (url.pathname.startsWith('/audio/')) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response('Method Not Allowed', { status: 405 })
+      }
+
+      const key = decodeURIComponent(url.pathname.slice('/audio/'.length))
+      if (!key || key.includes('..')) {
+        return new Response('Invalid audio path', { status: 400 })
+      }
+
+      if (!env.AUDIO_BUCKET) {
+        // Fallback to static assets if R2 binding is not attached
+        return env.ASSETS.fetch(request)
+      }
+
+      const rangeHeader = request.headers.get('Range')
+      const object = await env.AUDIO_BUCKET.get(
+        key,
+        rangeHeader ? { range: request.headers } : undefined
+      )
+
+      if (!object) {
+        // Fallback to static assets if the object isn't in R2 yet
+        return env.ASSETS.fetch(request)
+      }
+
+      const headers = new Headers()
+      object.writeHttpMetadata(headers)
+      if (!headers.has('Content-Type')) {
+        headers.set('Content-Type', 'audio/mpeg')
+      }
+      headers.set('Accept-Ranges', 'bytes')
+      headers.set('Cache-Control', 'public, max-age=31536000, immutable')
+      headers.set('ETag', object.httpEtag)
+
+      if (rangeHeader && object.range) {
+        const start = object.range.offset
+        const end = start + object.range.length - 1
+        headers.set('Content-Range', `bytes ${start}-${end}/${object.size}`)
+        headers.set('Content-Length', String(object.range.length))
+        return new Response(request.method === 'HEAD' ? null : object.body, {
+          status: 206,
+          headers,
+        })
+      }
+
+      headers.set('Content-Length', String(object.size))
+      return new Response(request.method === 'HEAD' ? null : object.body, {
+        status: 200,
+        headers,
+      })
+    }
+
     if (url.pathname === '/api/appointment') {
       if (request.method !== 'POST') {
         return Response.json({ error: 'Method Not Allowed' }, { status: 405 })

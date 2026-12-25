@@ -2,6 +2,12 @@
   "name": "tagore-sufi",
   "main": "./worker.js",
   "compatibility_date": "2026-12-25",
+  "r2_buckets": [
+    {
+      "binding": "AUDIO_BUCKET",
+      "bucket_name": "tagore-sufi"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
