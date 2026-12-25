@@ -770,7 +770,7 @@ export default function App() {
                   <div className="author-avatar-frame">
                     {!authorImgError ? (
                       <img
-                        src="/sadiq-avatar.jpg"
+                        src="/sadiq-profile.jpg"
                         alt={bookData.author}
                         onError={() => setAuthorImgError(true)}
                       />
@@ -963,7 +963,7 @@ export default function App() {
                 <div className="author-avatar-frame" style={{ width: 60, height: 60 }}>
                   {!authorImgError ? (
                     <img
-                      src="/sadiq-avatar.jpg"
+                      src="/sadiq-profile.jpg"
                       alt={bookData.author}
                       onError={() => setAuthorImgError(true)}
                     />
@@ -1052,7 +1052,7 @@ export default function App() {
                 <div className="author-avatar-frame">
                   {!authorImgError ? (
                     <img
-                      src="/sadiq-avatar.jpg"
+                      src="/sadiq-profile.jpg"
                       alt={bookData.author}
                       onError={() => setAuthorImgError(true)}
                     />
@@ -1194,7 +1194,7 @@ export default function App() {
                   <div className="author-avatar-frame" style={{ width: 52, height: 52, fontSize: 21 }}>
                     {!authorImgError ? (
                       <img
-                        src="/sadiq-avatar.jpg"
+                        src="/sadiq-profile.jpg"
                         alt={bookData.author}
                         onError={() => setAuthorImgError(true)}
                       />
