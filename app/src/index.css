@@ -770,8 +770,9 @@ body {
 }
 
 .chapter-image-card {
-  margin: 0.4em auto 1.2em;
-  max-width: 240px;
+  margin: 0.8em auto 1.4em;
+  width: 70%;
+  max-width: 70%;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--border);
