@@ -277,5 +277,13 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, '')
   return {
     plugins: [react(), appointmentApiPlugin(env)],
+    server: {
+      proxy: {
+        '/audio': {
+          target: 'https://tagore-meets-sufi.metamorphosis-odoo.workers.dev',
+          changeOrigin: true,
+        },
+      },
+    },
   }
 })
