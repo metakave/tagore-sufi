@@ -98,14 +98,24 @@ function renderRichInline(text) {
   });
 }
 
-// Render multi-line string with <br />
-function renderLines(lines) {
-  return lines.map((line, i) => (
-    <React.Fragment key={i}>
-      {i > 0 && <br />}
-      {line ? renderRichInline(line) : '\u00A0'}
-    </React.Fragment>
-  ));
+// Render multi-line string with <br /> and italicize quote attributions (lines starting with — or –)
+function renderLines(lines, italicizeAttribution = false) {
+  return lines.map((line, i) => {
+    const trimmed = (line || '').trim();
+    const isAttr = italicizeAttribution && /^[—–]/.test(trimmed);
+    return (
+      <React.Fragment key={i}>
+        {i > 0 && <br />}
+        {isAttr ? (
+          <cite className="quote-attribution">{renderRichInline(line)}</cite>
+        ) : line ? (
+          renderRichInline(line)
+        ) : (
+          '\u00A0'
+        )}
+      </React.Fragment>
+    );
+  });
 }
 
 function getLabelIcon(label) {
@@ -427,7 +437,7 @@ export default function App() {
       case 'verse':
         return (
           <div key={idx} className="song-verse-card">
-            {renderLines(block.lines || [])}
+            {renderLines(block.lines || [], true)}
           </div>
         );
 
