@@ -9,7 +9,7 @@
   "publicationDate": "২০২৬",
   "span": "২০০৫–২০২০",
   "totalSongs": 24,
-  "totalPages": 128,
+  "totalPages": 132,
   "totalWords": 22012,
   "totalChapters": 28,
   "description": "২০০৫ থেকে ২০২০ পর্যন্ত পনেরো বছরে সংকলিত রবীন্দ্রনাথ ঠাকুরের চব্বিশটি গান, তার ভাবানুবাদ এবং কুরআন, হাদিস ও সুফি ঐতিহ্যের আলোকে সাদিক মোহাম্মদ আলমের অন্তরঙ্গ পাঠ।",
@@ -345,289 +345,18 @@
       ]
     },
     {
-      "id": "chapter_1",
+      "id": "chapter_2",
       "number": 1,
       "kind": "song",
       "badge": "অধ্যায় ১",
-      "title": "আমার নিশীথ রাতের বাদল ধারা",
-      "subtitle": "My Midnight Rain-Cloud",
-      "transliteration": "Amar Nishith Rater Badal Dhara",
-      "englishTitle": "My Midnight Rain-Cloud",
-      "publishedDate": "2005-08-09",
-      "sourceUrl": "http://www.techofheart.one/2005/08/blog-post.html",
-      "startPage": 10,
-      "endPage": 12,
-      "wordCount": 843,
-      "readTimeMinutes": 5,
-      "blocks": [
-        {
-          "kind": "label",
-          "text": "মূল গান · রবীন্দ্রনাথ ঠাকুর"
-        },
-        {
-          "kind": "orig",
-          "lines": [
-            "আমার নিশীথ রাতের বাদল ধারা,",
-            " এসো হে গোপনে",
-            " স্বপনলোকের দিশাহারা ৷",
-            "ওগো অন্ধকারের অন্তরধন,",
-            " দাও ঢেকে মোর পরান মন -",
-            " আমি চাই নে তপন চাই নে তারা ৷",
-            "যখন সবাই মগন ঘুমের ঘোরে",
-            " নিয়ো গো, নিয়ো গো,",
-            " আমার ঘুম নিও গো হরন করে ৷",
-            " একলা ঘরে চুপে চুপে এসো কেবল সুরের রূপে -",
-            " দিও গো, দিও গো আমার চোখের জলে দিও সাড়া ৷",
-            "আমার নিশীথ রাতের বাদল ধারা, এসো হে গোপনে",
-            " স্বপনলোকের দিশাহারা ৷"
-          ]
-        },
-        {
-          "kind": "label",
-          "text": "English Translation · ইংরেজি ভাবানুবাদ"
-        },
-        {
-          "kind": "roman",
-          "lines": [
-            "Just like the sweet rain of a quite night,",
-            "Come, come in secret,",
-            "O my Wanderer of Neverland."
-          ]
-        },
-        {
-          "kind": "roman",
-          "lines": [
-            "O my dearest Hidden One,",
-            "Come and cover my heart and soul."
-          ]
-        },
-        {
-          "kind": "roman",
-          "lines": [
-            "Sun, moon or starts somehow lost meaning to me.",
-            "No treasure I want, but Thee."
-          ]
-        },
-        {
-          "kind": "roman",
-          "lines": [
-            "When all are asleep, O Dear",
-            "Take away my slumber.",
-            "And be my guest in my solitude,",
-            "Coming as inspirations in my soul."
-          ]
-        },
-        {
-          "kind": "roman",
-          "lines": [
-            "And deny me not Your answers",
-            "for every drop of my tears."
-          ]
-        },
-        {
-          "kind": "roman",
-          "lines": [
-            "Just like the sweet rain of a quite night,",
-            "come in secret and cover my heart and soul.",
-            "O my Wanderer of Neverland."
-          ]
-        },
-        {
-          "kind": "label",
-          "text": "সুফি পাঠ · নিশীথরাতের বাদলধারা: অন্ধকারে গোপন অভিসার"
-        },
-        {
-          "kind": "prose",
-          "text": "মাঝরাতে বৃষ্টি নামলে শহরটা অন্যরকম হয়ে যায়। রাস্তা ফাঁকা, জানালার কাচে টুপটাপ শব্দ, আর জেগে আছে হয়তো একজনই। এ গান সেই একজনের। সে কাউকে ডাকছে, কিন্তু গলা তুলে নয়। এমনভাবে, যেন পাশের ঘরের কেউ শুনে না ফেলে।"
-        },
-        {
-          "kind": "prose",
-          "text": "সুফির কাছে এই গোপন ডাক খুব চেনা। দিনের ইবাদত সবাই দেখে। রাতের কান্না দেখেন শুধু একজন।"
-        },
-        {
-          "kind": "prose",
-          "text": "**বাদলধারা**"
-        },
-        {
-          "kind": "prose",
-          "text": "মাশুককে কবি এখানে ডেকেছেন বৃষ্টি বলে। বৃষ্টিকে জোর করে নামানো যায় না। শুকনো মাটি শুধু মুখ তুলে অপেক্ষা করতে পারে। আর বৃষ্টি অনেক সময় নামে ঠিক তখনই, যখন অপেক্ষাও প্রায় ফুরিয়ে এসেছে:"
-        },
-        {
-          "kind": "verse",
-          "lines": [
-            "\"মানুষ নিরাশ হয়ে যাওয়ার পর তিনিই বৃষ্টি নামান, আর ছড়িয়ে দেন তাঁর রহমত।\"",
-            "— কোরআন ৪২:২৮"
-          ]
-        },
-        {
-          "kind": "prose",
-          "text": "বুকের ভেতরেও এমন খরা আসে। নামাজে মন বসে না, চোখে জল আসে না, সব শুকনো লাগে। কবির ডাক সেই খরা থেকেই উঠে আসে: এসো হে গোপনে।"
-        },
-        {
-          "kind": "prose",
-          "text": "**অন্ধকারের অন্তরধন**"
-        },
-        {
-          "kind": "prose",
-          "text": "তারপর আসে এক আশ্চর্য কথা। মানুষ খোদার কাছে আলো চায়। কবি বলেন, সূর্য চাই না, তারাও চাই না। আমাকে বরং ঢেকে দাও।"
-        },
-        {
-          "kind": "prose",
-          "text": "আলোয় আমরা অনেক কিছু দেখি, আর দেখতে দেখতে ছড়িয়ে যাই। অন্ধকার সব মুছে দিয়ে আমাদের এক জায়গায় জড়ো করে আনে। গুলশানে রাজের কবি মাহমুদ শাবিস্তারি এই অন্ধকারের খবর রাখতেন:"
-        },
-        {
-          "kind": "verse",
-          "lines": [
-            "\"যদি বোঝো, এই কালো আসলে সত্তারই আলো।",
-            "অন্ধকারের ভেতরেই আছে জীবনের জল।\"",
-            "— মাহমুদ শাবিস্তারি"
-          ]
-        },
-        {
-          "kind": "prose",
-          "text": "বেশি আলোয় চোখ ধাঁধিয়ে গেলে আমরা অন্ধকার দেখি। শাবিস্তারির কাছে সেই অন্ধকার আলোর অভাব নয়, আমাদের চোখের সীমা। কবি তাই অন্ধকারকে তাড়াতে বলেন না। তার অন্তরে যে ধন লুকিয়ে আছে, তাঁকেই ডাকেন।"
-        },
-        {
-          "kind": "prose",
-          "text": "**ঘুম নিয়ো গো হরণ করে**"
-        },
-        {
-          "kind": "prose",
-          "text": "সবাই যখন ঘুমায়, কবি তখন একটি অদ্ভুত চুরির আবদার করেন। আমার ঘুমটুকু নিয়ে যাও। যার ঘুম প্রিয়তম চুরি করেছেন, সে কি আর তা ফেরত চায়?"
-        },
-        {
-          "kind": "prose",
-          "text": "হযরত রাবেয়া বসরি রাত গভীর হলে এভাবেই কথা বলতেন বলে বর্ণনা আছে:"
-        },
-        {
-          "kind": "verse",
-          "lines": [
-            "\"হে আমার প্রভু, তারারা জ্বলছে, মানুষের চোখ বুজে এসেছে।",
-            "রাজারা তাঁদের দরজা বন্ধ করেছেন।",
-            "প্রত্যেক প্রেমিক এখন তার প্রিয়জনের সঙ্গে একা,",
-            "আর আমি এখানে একা, তোমার সঙ্গে।\"",
-            "— হযরত রাবেয়া বসরি"
-          ]
-        },
-        {
-          "kind": "prose",
-          "text": "রাজার দরজা রাতে বন্ধ হয়, তাঁর দরজা রাতেই সবচেয়ে বেশি খোলা। কোরআনও এই প্রহরের কথা আলাদা করে বলেছে:"
-        },
-        {
-          "kind": "verse",
-          "lines": [
-            "\"রাতের জাগরণ মনকে গভীরভাবে ছোঁয়, আর তখনকার কথা হয় সবচেয়ে সত্য।\"",
-            "— কোরআন ৭৩:৬"
-          ]
-        },
-        {
-          "kind": "prose",
-          "text": "কোন রাতে তিনি আসবেন, তা অবশ্য আগে থেকে জানা যায় না। মাওলানা রুমি বলেন:"
-        },
-        {
-          "kind": "verse",
-          "lines": [
-            "\"সত্য হলো শবে কদর, অন্য রাতের ভিড়ে লুকানো,",
-            "যাতে প্রাণ প্রতিটি রাতকে পরখ করে দেখে।\"",
-            "— মাওলানা রুমি"
-          ]
-        },
-        {
-          "kind": "prose",
-          "text": "তাই প্রেমিক কোনো রাতকেই সাধারণ ভাবে না। আজও হতে পারে।"
-        },
-        {
-          "kind": "prose",
-          "text": "**এসো কেবল সুরের রূপে**"
-        },
-        {
-          "kind": "prose",
-          "text": "কবি কোনো মূর্তি চান না, দৃশ্যও চান না। চান শুধু সুর। সুরকে ধরা যায় না, দেখানোও যায় না, তবু সে বুকের ভেতর পর্যন্ত চলে আসে। অরূপের আসার জন্য এর চেয়ে সুন্দর পথ আর কী আছে?"
-        },
-        {
-          "kind": "prose",
-          "text": "মিসরের সুফি জুননুন মিসরি এই শোনাকে বলেছিলেন এক দিব্য অতিথির আগমন:"
-        },
-        {
-          "kind": "verse",
-          "lines": [
-            "\"সামা হলো সত্যের দিক থেকে আসা এক প্রবাহ, যা হৃদয়কে সত্যের দিকেই জাগিয়ে তোলে।\"",
-            "— জুননুন মিসরি"
-          ]
-        },
-        {
-          "kind": "prose",
-          "text": "তবে তিনি সাবধানও করেছিলেন, শুনতে হবে হৃদয় দিয়ে, প্রবৃত্তি দিয়ে নয়। নিশীথরাতের বৃষ্টির শব্দও তখন আর শুধু বৃষ্টি থাকে না।"
-        },
-        {
-          "kind": "prose",
-          "text": "**চোখের জলের দিয়ো সাড়া**"
-        },
-        {
-          "kind": "prose",
-          "text": "গানের শেষ চাওয়াটি সবচেয়ে ছোট। দুঃখ দূর করে দাও, এ কথা নয়। শুধু সাড়া দাও। একলা ঘরে যে কাঁদে, তার সবচেয়ে বড় ভয়, এই কান্না কেউ শুনছে না। কোরআন তাকে প্রশ্নের আকারে একটি আশ্বাস দেয়:"
-        },
-        {
-          "kind": "verse",
-          "lines": [
-            "\"কে সাড়া দেন অসহায়ের ডাকে, যখন সে তাঁকে ডাকে, আর দূর করেন তার কষ্ট?\"",
-            "— কোরআন ২৭:৬২"
-          ]
-        },
-        {
-          "kind": "prose",
-          "text": "বাইরে বৃষ্টি, ভেতরে চোখের জল। গানটি শেষ হতে হতে এ দুটোকে আর আলাদা করা যায় না। কে জানে, কবি যাকে নিজের কান্না ভেবেছেন, সেটিই হয়তো ছিল সেই বাদলধারা, যাকে তিনি এতক্ষণ ডাকছিলেন।"
-        },
-        {
-          "kind": "prose",
-          "text": "আজ রাতে বৃষ্টি না নামলেও ক্ষতি নেই। আলোটা নিভিয়ে একটু চুপ করে বসুন। দেখুন, অন্ধকার কতটা ভরা।"
-        },
-        {
-          "kind": "label",
-          "text": "সুফি দৃষ্টিপাত"
-        },
-        {
-          "kind": "prose",
-          "text": "রবীন্দ্রনাথ ঠাকুর তাঁর মননে ও রচনায় অনেকখানিই একজন সুফি—অর্থাৎ স্রষ্টার প্রতি প্রণয়মগ্ন সাধক। তাঁর বহু ভক্তিগীত সুফি হৃদয়ের জন্য অত্যন্ত প্রেরণাদায়ী হতে পারে। এই গানটিও সেই স্রষ্টার প্রেমের এক উদাহরণ। মূল রচনা বাংলায়। অতি সামান্য চেষ্টায় আমি তাকে ইংরেজিতে রূপ দিতে চেয়েছি। বাংলায় গানটি সত্যিই মধুর। প্রথম শুনে মনে হতে পারে এটি কেবল প্রণয়ীর প্রতি প্রেমের গান; কিন্তু এর গভীরতর অর্থে আরও কিছু রহস্যময়তা আছে।"
-        },
-        {
-          "kind": "source",
-          "text": "সূত্র: টেকনোলজি অফ দ্য হার্ট · ৯ আগস্ট ২০০৫ · ভাবানুবাদ: সাদিক মোহাম্মদ আলম, সিঙ্গাপুর"
-        }
-      ],
-      "paragraphs": [
-        "মূল গান · রবীন্দ্রনাথ ঠাকুর",
-        "আমার নিশীথ রাতের বাদল ধারা,\n এসো হে গোপনে\n স্বপনলোকের দিশাহারা ৷\nওগো অন্ধকারের অন্তরধন,\n দাও ঢেকে মোর পরান মন -\n আমি চাই নে তপন চাই নে তারা ৷\nযখন সবাই মগন ঘুমের ঘোরে\n নিয়ো গো, নিয়ো গো,\n আমার ঘুম নিও গো হরন করে ৷\n একলা ঘরে চুপে চুপে এসো কেবল সুরের রূপে -\n দিও গো, দিও গো আমার চোখের জলে দিও সাড়া ৷\nআমার নিশীথ রাতের বাদল ধারা, এসো হে গোপনে\n স্বপনলোকের দিশাহারা ৷",
-        "ভাবানুবাদ",
-        "নিঝুম রাতের মধুর বৃষ্টির মতো,\nএসো, এসো গোপনে,\nহে আমার স্বপনলোকের পথহারা।",
-        "ওগো আমার পরম প্রিয় গুপ্তধন,\nএসে ঢেকে দাও আমার হৃদয় ও প্রাণ।",
-        "সূর্য, চাঁদ আর তারা—সবই যেন অর্থহীন হয়ে গেল আমার কাছে।\nকোনো ধন চাই না, চাই কেবল তোমাকে।",
-        "যখন সবাই ঘুমের ঘোরে, হে প্রিয়তম,\nনিয়ে যাও আমার ঘুম।\nআর আমার নিঃসঙ্গতায় অতিথি হয়ে এসো,\nআমার প্রাণে ভাবাবেশ হয়ে নেমে এসো।",
-        "আমার চোখের প্রতিটি অশ্রুবিন্দুর বিনিময়ে\nতোমার উত্তর দিতে অস্বীকার করো না।",
-        "নিঝুম রাতের মধুর বৃষ্টির মতো,\nগোপনে এসো, ঢেকে দাও আমার হৃদয় ও প্রাণ।\nহে আমার স্বপনলোকের পথহারা।",
-        "টীকা",
-        "রবীন্দ্রনাথ ঠাকুর তাঁর মননে ও রচনায় অনেকখানিই একজন সুফি—অর্থাৎ স্রষ্টার প্রতি প্রণয়মগ্ন সাধক। তাঁর বহু ভক্তিগীত সুফি হৃদয়ের জন্য অত্যন্ত প্রেরণাদায়ী হতে পারে। এই গানটিও সেই স্রষ্টার প্রেমের এক উদাহরণ। মূল রচনা বাংলায়। অতি সামান্য চেষ্টায় আমি তাকে ইংরেজিতে রূপ দিতে চেয়েছি। বাংলায় গানটি সত্যিই মধুর। প্রথম শুনে মনে হতে পারে এটি কেবল প্রণয়ীর প্রতি প্রেমের গান; কিন্তু এর গভীরতর অর্থে আরও কিছু রহস্যময়তা আছে।",
-        "সূত্র: টেকনোলজি অফ দ্য হার্ট · ৯ আগস্ট ২০০৫ · ভাবানুবাদ: সাদিক মোহাম্মদ আলম, সিঙ্গাপুর"
-      ],
-      "audio": {
-        "src": "/audio/amar-nisithorater-badaldhara.mp3",
-        "title": "আমার নিশীথ রাতের বাদল ধারা",
-        "label": "অডিও শুনুন · আমার নিশীথ রাতের বাদল ধারা"
-      }
-    },
-    {
-      "id": "chapter_2",
-      "number": 2,
-      "kind": "song",
-      "badge": "অধ্যায় ২",
       "title": "তোমারেই করিয়াছি জীবনের ধ্রুবতারা",
       "subtitle": "My Polar Star",
       "transliteration": "Tomarei Koriachi Jiboner Dhrubotara",
       "englishTitle": "My Polar Star",
       "publishedDate": "2008-02-02",
       "sourceUrl": "http://www.techofheart.one/2008/02/my-polar-star-tagore.html",
-      "startPage": 13,
-      "endPage": 14,
+      "startPage": 14,
+      "endPage": 15,
       "wordCount": 884,
       "readTimeMinutes": 5,
       "blocks": [
@@ -854,17 +583,17 @@
     },
     {
       "id": "chapter_3",
-      "number": 3,
+      "number": 2,
       "kind": "song",
-      "badge": "অধ্যায় ৩",
+      "badge": "অধ্যায় ২",
       "title": "দূরে কোথায়, দূরে, দূরে",
       "subtitle": "To What Enchanted Lands",
       "transliteration": "Dure Kothai, Dure, Dure",
       "englishTitle": "To What Enchanted Lands",
       "publishedDate": "2010-01-21",
       "sourceUrl": "http://www.techofheart.one/2010/01/dure-kothai-dure-dure-to-what-enchanted.html",
-      "startPage": 15,
-      "endPage": 16,
+      "startPage": 16,
+      "endPage": 17,
       "wordCount": 700,
       "readTimeMinutes": 4,
       "blocks": [
@@ -1097,17 +826,17 @@
     },
     {
       "id": "chapter_4",
-      "number": 4,
+      "number": 3,
       "kind": "song",
-      "badge": "অধ্যায় ৪",
+      "badge": "অধ্যায় ৩",
       "title": "আনন্দধারা বহিছে ভুবনে",
       "subtitle": "A Stream of Divine Bliss Flows Through the World",
       "transliteration": "Ananda Dhara Bohiche Bhubone",
       "englishTitle": "A Stream of Divine Bliss Flows Through the World",
       "publishedDate": "2011-03-31",
       "sourceUrl": "http://www.techofheart.one/2011/03/ananda-dhara-bohiche-bhubone-song-of.html",
-      "startPage": 17,
-      "endPage": 20,
+      "startPage": 18,
+      "endPage": 21,
       "wordCount": 1125,
       "readTimeMinutes": 6,
       "blocks": [
@@ -1398,17 +1127,17 @@
     },
     {
       "id": "chapter_5",
-      "number": 5,
+      "number": 4,
       "kind": "song",
-      "badge": "অধ্যায় ৫",
+      "badge": "অধ্যায় ৪",
       "title": "যদি এ আমার হৃদয়দুয়ার",
       "subtitle": "If This Door of My Heart Stays Shut",
       "transliteration": "Jodi E Amaro Hridaya Duaro",
       "englishTitle": "If This Door of My Heart Stays Shut",
       "publishedDate": "2012-06-09",
       "sourceUrl": "http://www.techofheart.one/2012/06/prayerful-song-rabindranath-tagore-jodi.html",
-      "startPage": 21,
-      "endPage": 24,
+      "startPage": 22,
+      "endPage": 25,
       "wordCount": 877,
       "readTimeMinutes": 5,
       "blocks": [
@@ -1679,17 +1408,17 @@
     },
     {
       "id": "chapter_6",
-      "number": 6,
+      "number": 5,
       "kind": "song",
-      "badge": "অধ্যায় ৬",
+      "badge": "অধ্যায় ৫",
       "title": "ধায় যেন মোর সকল ভালোবাসা",
       "subtitle": "May All My Love Flow Towards You",
       "transliteration": "Dhay Jeno Mor Shokol Bhalobasha",
       "englishTitle": "May All My Love Flow Towards You",
       "publishedDate": "2012-10-02",
       "sourceUrl": "http://www.techofheart.one/2012/10/shokol-bhalobasha-song-of-tagore-in.html",
-      "startPage": 25,
-      "endPage": 27,
+      "startPage": 26,
+      "endPage": 28,
       "wordCount": 798,
       "readTimeMinutes": 4,
       "blocks": [
@@ -1964,17 +1693,17 @@
     },
     {
       "id": "chapter_7",
-      "number": 7,
+      "number": 6,
       "kind": "song",
-      "badge": "অধ্যায় ৭",
+      "badge": "অধ্যায় ৬",
       "title": "রূপসাগরে ডুব দিয়েছি",
       "subtitle": "I've Dived Into the Infinite Ocean of Immense Beauty",
       "transliteration": "Rupsagare Doob Diyechi",
       "englishTitle": "I've Dived Into the Infinite Ocean of Immense Beauty",
       "publishedDate": "2012-10-29",
       "sourceUrl": "http://www.techofheart.one/2012/10/rupsagare-dub-diyechhi-doob-inside.html",
-      "startPage": 28,
-      "endPage": 34,
+      "startPage": 29,
+      "endPage": 35,
       "wordCount": 987,
       "readTimeMinutes": 5,
       "blocks": [
@@ -2186,17 +1915,17 @@
     },
     {
       "id": "chapter_8",
-      "number": 8,
+      "number": 7,
       "kind": "song",
-      "badge": "অধ্যায় ৮",
+      "badge": "অধ্যায় ৭",
       "title": "তুমি যে আমারে চাও",
       "subtitle": "That You Desire Me, I Know",
       "transliteration": "Tumi Je Amarey Chao",
       "englishTitle": "That You Desire Me, I Know",
       "publishedDate": "2012-11-27",
       "sourceUrl": "http://www.techofheart.one/2012/11/tumi-je-amarey-chao-tagore-song-lyrics-english-translation.html",
-      "startPage": 35,
-      "endPage": 44,
+      "startPage": 36,
+      "endPage": 45,
       "wordCount": 1181,
       "readTimeMinutes": 7,
       "blocks": [
@@ -2506,17 +2235,17 @@
     },
     {
       "id": "chapter_9",
-      "number": 9,
+      "number": 8,
       "kind": "song",
-      "badge": "অধ্যায় ৯",
+      "badge": "অধ্যায় ৮",
       "title": "আমার যে সব দিতে হবে",
       "subtitle": "I Must Give All, Give I Must",
       "transliteration": "Amar Je Shob Ditey Hobe",
       "englishTitle": "I Must Give All, Give I Must",
       "publishedDate": "2013-02-10",
       "sourceUrl": "http://www.techofheart.one/2013/02/amar-je-shob-dite-hobe-tagore-song-of-surrender.html",
-      "startPage": 45,
-      "endPage": 53,
+      "startPage": 46,
+      "endPage": 54,
       "wordCount": 1041,
       "readTimeMinutes": 6,
       "blocks": [
@@ -2757,17 +2486,17 @@
     },
     {
       "id": "chapter_10",
-      "number": 10,
+      "number": 9,
       "kind": "song",
-      "badge": "অধ্যায় ১০",
+      "badge": "অধ্যায় ৯",
       "title": "তোমায় নতুন করেই পাব বলে",
       "subtitle": "Only to Find You Again and Again",
       "transliteration": "Tomae Notun Korey Pabo Boley",
       "englishTitle": "Only to Find You Again and Again",
       "publishedDate": "2014-10-10",
       "sourceUrl": "http://www.techofheart.one/2014/10/tomae-notun-kore-pabo-bole-only-to-find-tagore-song-rabindra.html",
-      "startPage": 54,
-      "endPage": 62,
+      "startPage": 55,
+      "endPage": 63,
       "wordCount": 1390,
       "readTimeMinutes": 8,
       "blocks": [
@@ -3014,17 +2743,17 @@
     },
     {
       "id": "chapter_11",
-      "number": 11,
+      "number": 10,
       "kind": "song",
-      "badge": "অধ্যায় ১১",
+      "badge": "অধ্যায় ১০",
       "title": "তোমার কথা হেথা কেহ তো বলে না",
       "subtitle": "Alas, No One Remembers You Here, O Beloved",
       "transliteration": "Tomar Kotha Hetha Kehoto Bolena",
       "englishTitle": "Alas, No One Remembers You Here, O Beloved",
       "publishedDate": "2015-03-20",
       "sourceUrl": "http://www.techofheart.one/2015/03/tomar-kotha-hetha-kehoto-bolena-alas-none-remeber-you-here-o-beloved.html",
-      "startPage": 63,
-      "endPage": 67,
+      "startPage": 64,
+      "endPage": 68,
       "wordCount": 520,
       "readTimeMinutes": 3,
       "blocks": [
@@ -3170,17 +2899,17 @@
     },
     {
       "id": "chapter_12",
-      "number": 12,
+      "number": 11,
       "kind": "song",
-      "badge": "অধ্যায় ১২",
+      "badge": "অধ্যায় ১১",
       "title": "আমার যা আছে আমি সকল দিতে পারি নি তোমারে নাথ",
       "subtitle": "O Lord, I Am Yet to Give My All to You",
       "transliteration": "Amar Ja Ache Ami Shokol Ditey Pari Ni Nath",
       "englishTitle": "O Lord, I Am Yet to Give My All to You",
       "publishedDate": "2015-07-03",
       "sourceUrl": "http://www.techofheart.one/2015/07/amar-ja-ache-ami-shokol-ditey-pari-ni.html",
-      "startPage": 68,
-      "endPage": 71,
+      "startPage": 69,
+      "endPage": 72,
       "wordCount": 943,
       "readTimeMinutes": 5,
       "blocks": [
@@ -3458,17 +3187,17 @@
     },
     {
       "id": "chapter_13",
-      "number": 13,
+      "number": 12,
       "kind": "song",
-      "badge": "অধ্যায় ১৩",
+      "badge": "অধ্যায় ১২",
       "title": "আমি বহু বাসনায়",
       "subtitle": "The Illusion of Desires of Many",
       "transliteration": "Aami Bohu Basonay",
       "englishTitle": "The Illusion of Desires of Many",
       "publishedDate": "2016-12-10",
       "sourceUrl": "http://www.techofheart.one/2016/12/aami-bohu-basonay-illusion-of-desires-of-many-techofheart.html",
-      "startPage": 72,
-      "endPage": 79,
+      "startPage": 73,
+      "endPage": 80,
       "wordCount": 1084,
       "readTimeMinutes": 6,
       "blocks": [
@@ -3712,17 +3441,17 @@
     },
     {
       "id": "chapter_14",
-      "number": 14,
+      "number": 13,
       "kind": "song",
-      "badge": "অধ্যায় ১৪",
+      "badge": "অধ্যায় ১৩",
       "title": "ভুবনজোড়া আসনখানি",
       "subtitle": "Heart of the Faithful is the Seat of God",
       "transliteration": "Bhubana Jora Ashonkhani",
       "englishTitle": "Heart of the Faithful is the Seat of God",
       "publishedDate": "2017-05-25",
       "sourceUrl": "http://www.techofheart.one/2017/05/heart-of-faithful-is-seat-of-god.html",
-      "startPage": 80,
-      "endPage": 84,
+      "startPage": 81,
+      "endPage": 85,
       "wordCount": 626,
       "readTimeMinutes": 3,
       "blocks": [
@@ -3884,6 +3613,277 @@
       }
     },
     {
+      "id": "chapter_1",
+      "number": 14,
+      "kind": "song",
+      "badge": "অধ্যায় ১৪",
+      "title": "আমার নিশীথ রাতের বাদল ধারা",
+      "subtitle": "My Midnight Rain-Cloud",
+      "transliteration": "Amar Nishith Rater Badal Dhara",
+      "englishTitle": "My Midnight Rain-Cloud",
+      "publishedDate": "2005-08-09",
+      "sourceUrl": "http://www.techofheart.one/2005/08/blog-post.html",
+      "startPage": 86,
+      "endPage": 88,
+      "wordCount": 843,
+      "readTimeMinutes": 5,
+      "blocks": [
+        {
+          "kind": "label",
+          "text": "মূল গান · রবীন্দ্রনাথ ঠাকুর"
+        },
+        {
+          "kind": "orig",
+          "lines": [
+            "আমার নিশীথ রাতের বাদল ধারা,",
+            " এসো হে গোপনে",
+            " স্বপনলোকের দিশাহারা ৷",
+            "ওগো অন্ধকারের অন্তরধন,",
+            " দাও ঢেকে মোর পরান মন -",
+            " আমি চাই নে তপন চাই নে তারা ৷",
+            "যখন সবাই মগন ঘুমের ঘোরে",
+            " নিয়ো গো, নিয়ো গো,",
+            " আমার ঘুম নিও গো হরন করে ৷",
+            " একলা ঘরে চুপে চুপে এসো কেবল সুরের রূপে -",
+            " দিও গো, দিও গো আমার চোখের জলে দিও সাড়া ৷",
+            "আমার নিশীথ রাতের বাদল ধারা, এসো হে গোপনে",
+            " স্বপনলোকের দিশাহারা ৷"
+          ]
+        },
+        {
+          "kind": "label",
+          "text": "English Translation · ইংরেজি ভাবানুবাদ"
+        },
+        {
+          "kind": "roman",
+          "lines": [
+            "Just like the sweet rain of a quite night,",
+            "Come, come in secret,",
+            "O my Wanderer of Neverland."
+          ]
+        },
+        {
+          "kind": "roman",
+          "lines": [
+            "O my dearest Hidden One,",
+            "Come and cover my heart and soul."
+          ]
+        },
+        {
+          "kind": "roman",
+          "lines": [
+            "Sun, moon or starts somehow lost meaning to me.",
+            "No treasure I want, but Thee."
+          ]
+        },
+        {
+          "kind": "roman",
+          "lines": [
+            "When all are asleep, O Dear",
+            "Take away my slumber.",
+            "And be my guest in my solitude,",
+            "Coming as inspirations in my soul."
+          ]
+        },
+        {
+          "kind": "roman",
+          "lines": [
+            "And deny me not Your answers",
+            "for every drop of my tears."
+          ]
+        },
+        {
+          "kind": "roman",
+          "lines": [
+            "Just like the sweet rain of a quite night,",
+            "come in secret and cover my heart and soul.",
+            "O my Wanderer of Neverland."
+          ]
+        },
+        {
+          "kind": "label",
+          "text": "সুফি পাঠ · নিশীথরাতের বাদলধারা: অন্ধকারে গোপন অভিসার"
+        },
+        {
+          "kind": "prose",
+          "text": "মাঝরাতে বৃষ্টি নামলে শহরটা অন্যরকম হয়ে যায়। রাস্তা ফাঁকা, জানালার কাচে টুপটাপ শব্দ, আর জেগে আছে হয়তো একজনই। এ গান সেই একজনের। সে কাউকে ডাকছে, কিন্তু গলা তুলে নয়। এমনভাবে, যেন পাশের ঘরের কেউ শুনে না ফেলে।"
+        },
+        {
+          "kind": "prose",
+          "text": "সুফির কাছে এই গোপন ডাক খুব চেনা। দিনের ইবাদত সবাই দেখে। রাতের কান্না দেখেন শুধু একজন।"
+        },
+        {
+          "kind": "prose",
+          "text": "**বাদলধারা**"
+        },
+        {
+          "kind": "prose",
+          "text": "মাশুককে কবি এখানে ডেকেছেন বৃষ্টি বলে। বৃষ্টিকে জোর করে নামানো যায় না। শুকনো মাটি শুধু মুখ তুলে অপেক্ষা করতে পারে। আর বৃষ্টি অনেক সময় নামে ঠিক তখনই, যখন অপেক্ষাও প্রায় ফুরিয়ে এসেছে:"
+        },
+        {
+          "kind": "verse",
+          "lines": [
+            "\"মানুষ নিরাশ হয়ে যাওয়ার পর তিনিই বৃষ্টি নামান, আর ছড়িয়ে দেন তাঁর রহমত।\"",
+            "— কোরআন ৪২:২৮"
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "বুকের ভেতরেও এমন খরা আসে। নামাজে মন বসে না, চোখে জল আসে না, সব শুকনো লাগে। কবির ডাক সেই খরা থেকেই উঠে আসে: এসো হে গোপনে।"
+        },
+        {
+          "kind": "prose",
+          "text": "**অন্ধকারের অন্তরধন**"
+        },
+        {
+          "kind": "prose",
+          "text": "তারপর আসে এক আশ্চর্য কথা। মানুষ খোদার কাছে আলো চায়। কবি বলেন, সূর্য চাই না, তারাও চাই না। আমাকে বরং ঢেকে দাও।"
+        },
+        {
+          "kind": "prose",
+          "text": "আলোয় আমরা অনেক কিছু দেখি, আর দেখতে দেখতে ছড়িয়ে যাই। অন্ধকার সব মুছে দিয়ে আমাদের এক জায়গায় জড়ো করে আনে। গুলশানে রাজের কবি মাহমুদ শাবিস্তারি এই অন্ধকারের খবর রাখতেন:"
+        },
+        {
+          "kind": "verse",
+          "lines": [
+            "\"যদি বোঝো, এই কালো আসলে সত্তারই আলো।",
+            "অন্ধকারের ভেতরেই আছে জীবনের জল।\"",
+            "— মাহমুদ শাবিস্তারি"
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "বেশি আলোয় চোখ ধাঁধিয়ে গেলে আমরা অন্ধকার দেখি। শাবিস্তারির কাছে সেই অন্ধকার আলোর অভাব নয়, আমাদের চোখের সীমা। কবি তাই অন্ধকারকে তাড়াতে বলেন না। তার অন্তরে যে ধন লুকিয়ে আছে, তাঁকেই ডাকেন।"
+        },
+        {
+          "kind": "prose",
+          "text": "**ঘুম নিয়ো গো হরণ করে**"
+        },
+        {
+          "kind": "prose",
+          "text": "সবাই যখন ঘুমায়, কবি তখন একটি অদ্ভুত চুরির আবদার করেন। আমার ঘুমটুকু নিয়ে যাও। যার ঘুম প্রিয়তম চুরি করেছেন, সে কি আর তা ফেরত চায়?"
+        },
+        {
+          "kind": "prose",
+          "text": "হযরত রাবেয়া বসরি রাত গভীর হলে এভাবেই কথা বলতেন বলে বর্ণনা আছে:"
+        },
+        {
+          "kind": "verse",
+          "lines": [
+            "\"হে আমার প্রভু, তারারা জ্বলছে, মানুষের চোখ বুজে এসেছে।",
+            "রাজারা তাঁদের দরজা বন্ধ করেছেন।",
+            "প্রত্যেক প্রেমিক এখন তার প্রিয়জনের সঙ্গে একা,",
+            "আর আমি এখানে একা, তোমার সঙ্গে।\"",
+            "— হযরত রাবেয়া বসরি"
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "রাজার দরজা রাতে বন্ধ হয়, তাঁর দরজা রাতেই সবচেয়ে বেশি খোলা। কোরআনও এই প্রহরের কথা আলাদা করে বলেছে:"
+        },
+        {
+          "kind": "verse",
+          "lines": [
+            "\"রাতের জাগরণ মনকে গভীরভাবে ছোঁয়, আর তখনকার কথা হয় সবচেয়ে সত্য।\"",
+            "— কোরআন ৭৩:৬"
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "কোন রাতে তিনি আসবেন, তা অবশ্য আগে থেকে জানা যায় না। মাওলানা রুমি বলেন:"
+        },
+        {
+          "kind": "verse",
+          "lines": [
+            "\"সত্য হলো শবে কদর, অন্য রাতের ভিড়ে লুকানো,",
+            "যাতে প্রাণ প্রতিটি রাতকে পরখ করে দেখে।\"",
+            "— মাওলানা রুমি"
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "তাই প্রেমিক কোনো রাতকেই সাধারণ ভাবে না। আজও হতে পারে।"
+        },
+        {
+          "kind": "prose",
+          "text": "**এসো কেবল সুরের রূপে**"
+        },
+        {
+          "kind": "prose",
+          "text": "কবি কোনো মূর্তি চান না, দৃশ্যও চান না। চান শুধু সুর। সুরকে ধরা যায় না, দেখানোও যায় না, তবু সে বুকের ভেতর পর্যন্ত চলে আসে। অরূপের আসার জন্য এর চেয়ে সুন্দর পথ আর কী আছে?"
+        },
+        {
+          "kind": "prose",
+          "text": "মিসরের সুফি জুননুন মিসরি এই শোনাকে বলেছিলেন এক দিব্য অতিথির আগমন:"
+        },
+        {
+          "kind": "verse",
+          "lines": [
+            "\"সামা হলো সত্যের দিক থেকে আসা এক প্রবাহ, যা হৃদয়কে সত্যের দিকেই জাগিয়ে তোলে।\"",
+            "— জুননুন মিসরি"
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "তবে তিনি সাবধানও করেছিলেন, শুনতে হবে হৃদয় দিয়ে, প্রবৃত্তি দিয়ে নয়। নিশীথরাতের বৃষ্টির শব্দও তখন আর শুধু বৃষ্টি থাকে না।"
+        },
+        {
+          "kind": "prose",
+          "text": "**চোখের জলের দিয়ো সাড়া**"
+        },
+        {
+          "kind": "prose",
+          "text": "গানের শেষ চাওয়াটি সবচেয়ে ছোট। দুঃখ দূর করে দাও, এ কথা নয়। শুধু সাড়া দাও। একলা ঘরে যে কাঁদে, তার সবচেয়ে বড় ভয়, এই কান্না কেউ শুনছে না। কোরআন তাকে প্রশ্নের আকারে একটি আশ্বাস দেয়:"
+        },
+        {
+          "kind": "verse",
+          "lines": [
+            "\"কে সাড়া দেন অসহায়ের ডাকে, যখন সে তাঁকে ডাকে, আর দূর করেন তার কষ্ট?\"",
+            "— কোরআন ২৭:৬২"
+          ]
+        },
+        {
+          "kind": "prose",
+          "text": "বাইরে বৃষ্টি, ভেতরে চোখের জল। গানটি শেষ হতে হতে এ দুটোকে আর আলাদা করা যায় না। কে জানে, কবি যাকে নিজের কান্না ভেবেছেন, সেটিই হয়তো ছিল সেই বাদলধারা, যাকে তিনি এতক্ষণ ডাকছিলেন।"
+        },
+        {
+          "kind": "prose",
+          "text": "আজ রাতে বৃষ্টি না নামলেও ক্ষতি নেই। আলোটা নিভিয়ে একটু চুপ করে বসুন। দেখুন, অন্ধকার কতটা ভরা।"
+        },
+        {
+          "kind": "label",
+          "text": "সুফি দৃষ্টিপাত"
+        },
+        {
+          "kind": "prose",
+          "text": "রবীন্দ্রনাথ ঠাকুর তাঁর মননে ও রচনায় অনেকখানিই একজন সুফি—অর্থাৎ স্রষ্টার প্রতি প্রণয়মগ্ন সাধক। তাঁর বহু ভক্তিগীত সুফি হৃদয়ের জন্য অত্যন্ত প্রেরণাদায়ী হতে পারে। এই গানটিও সেই স্রষ্টার প্রেমের এক উদাহরণ। মূল রচনা বাংলায়। অতি সামান্য চেষ্টায় আমি তাকে ইংরেজিতে রূপ দিতে চেয়েছি। বাংলায় গানটি সত্যিই মধুর। প্রথম শুনে মনে হতে পারে এটি কেবল প্রণয়ীর প্রতি প্রেমের গান; কিন্তু এর গভীরতর অর্থে আরও কিছু রহস্যময়তা আছে।"
+        },
+        {
+          "kind": "source",
+          "text": "সূত্র: টেকনোলজি অফ দ্য হার্ট · ৯ আগস্ট ২০০৫ · ভাবানুবাদ: সাদিক মোহাম্মদ আলম, সিঙ্গাপুর"
+        }
+      ],
+      "paragraphs": [
+        "মূল গান · রবীন্দ্রনাথ ঠাকুর",
+        "আমার নিশীথ রাতের বাদল ধারা,\n এসো হে গোপনে\n স্বপনলোকের দিশাহারা ৷\nওগো অন্ধকারের অন্তরধন,\n দাও ঢেকে মোর পরান মন -\n আমি চাই নে তপন চাই নে তারা ৷\nযখন সবাই মগন ঘুমের ঘোরে\n নিয়ো গো, নিয়ো গো,\n আমার ঘুম নিও গো হরন করে ৷\n একলা ঘরে চুপে চুপে এসো কেবল সুরের রূপে -\n দিও গো, দিও গো আমার চোখের জলে দিও সাড়া ৷\nআমার নিশীথ রাতের বাদল ধারা, এসো হে গোপনে\n স্বপনলোকের দিশাহারা ৷",
+        "ভাবানুবাদ",
+        "নিঝুম রাতের মধুর বৃষ্টির মতো,\nএসো, এসো গোপনে,\nহে আমার স্বপনলোকের পথহারা।",
+        "ওগো আমার পরম প্রিয় গুপ্তধন,\nএসে ঢেকে দাও আমার হৃদয় ও প্রাণ।",
+        "সূর্য, চাঁদ আর তারা—সবই যেন অর্থহীন হয়ে গেল আমার কাছে।\nকোনো ধন চাই না, চাই কেবল তোমাকে।",
+        "যখন সবাই ঘুমের ঘোরে, হে প্রিয়তম,\nনিয়ে যাও আমার ঘুম।\nআর আমার নিঃসঙ্গতায় অতিথি হয়ে এসো,\nআমার প্রাণে ভাবাবেশ হয়ে নেমে এসো।",
+        "আমার চোখের প্রতিটি অশ্রুবিন্দুর বিনিময়ে\nতোমার উত্তর দিতে অস্বীকার করো না।",
+        "নিঝুম রাতের মধুর বৃষ্টির মতো,\nগোপনে এসো, ঢেকে দাও আমার হৃদয় ও প্রাণ।\nহে আমার স্বপনলোকের পথহারা।",
+        "টীকা",
+        "রবীন্দ্রনাথ ঠাকুর তাঁর মননে ও রচনায় অনেকখানিই একজন সুফি—অর্থাৎ স্রষ্টার প্রতি প্রণয়মগ্ন সাধক। তাঁর বহু ভক্তিগীত সুফি হৃদয়ের জন্য অত্যন্ত প্রেরণাদায়ী হতে পারে। এই গানটিও সেই স্রষ্টার প্রেমের এক উদাহরণ। মূল রচনা বাংলায়। অতি সামান্য চেষ্টায় আমি তাকে ইংরেজিতে রূপ দিতে চেয়েছি। বাংলায় গানটি সত্যিই মধুর। প্রথম শুনে মনে হতে পারে এটি কেবল প্রণয়ীর প্রতি প্রেমের গান; কিন্তু এর গভীরতর অর্থে আরও কিছু রহস্যময়তা আছে।",
+        "সূত্র: টেকনোলজি অফ দ্য হার্ট · ৯ আগস্ট ২০০৫ · ভাবানুবাদ: সাদিক মোহাম্মদ আলম, সিঙ্গাপুর"
+      ],
+      "audio": {
+        "src": "/audio/amar-nisithorater-badaldhara.mp3",
+        "title": "আমার নিশীথ রাতের বাদল ধারা",
+        "label": "অডিও শুনুন · আমার নিশীথ রাতের বাদল ধারা"
+      }
+    },
+    {
       "id": "chapter_15",
       "number": 15,
       "kind": "song",
@@ -3894,8 +3894,8 @@
       "englishTitle": "Beyond Vision is You, Encompassing All Visions",
       "publishedDate": "2017-06-08",
       "sourceUrl": "http://www.techofheart.one/2017/06/nayan-chhere-gele-chole-lyrics-english-translation-tagore.html",
-      "startPage": 85,
-      "endPage": 88,
+      "startPage": 89,
+      "endPage": 92,
       "wordCount": 409,
       "readTimeMinutes": 2,
       "blocks": [
@@ -4015,8 +4015,8 @@
       "englishTitle": "Into the Divine Vastness",
       "publishedDate": "2017-11-30",
       "sourceUrl": "http://www.techofheart.one/2017/11/in-your-infinite-vastness-tomaro-ashimey-prano-english-translation.html",
-      "startPage": 89,
-      "endPage": 92,
+      "startPage": 93,
+      "endPage": 96,
       "wordCount": 597,
       "readTimeMinutes": 3,
       "blocks": [
@@ -4169,8 +4169,8 @@
       "englishTitle": "Knocking at the Closed Door",
       "publishedDate": "2018-01-23",
       "sourceUrl": "http://www.techofheart.one/2018/01/knocking-at-closed-door.html",
-      "startPage": 93,
-      "endPage": 94,
+      "startPage": 97,
+      "endPage": 98,
       "wordCount": 761,
       "readTimeMinutes": 4,
       "blocks": [
@@ -4390,8 +4390,8 @@
       "englishTitle": "Now Receive and Embrace Me in You",
       "publishedDate": "2018-11-25",
       "sourceUrl": "http://www.techofheart.one/2018/11/lyrics-tumi-ebar-amay-laho-hey-nath-laho-english-translation.html",
-      "startPage": 95,
-      "endPage": 97,
+      "startPage": 99,
+      "endPage": 101,
       "wordCount": 777,
       "readTimeMinutes": 4,
       "blocks": [
@@ -4632,8 +4632,8 @@
       "englishTitle": "New Birth",
       "publishedDate": "2020-05-25",
       "sourceUrl": "http://www.techofheart.one/2020/05/bhay-hotey-tobo-abhaya-majhe-english-translation.html",
-      "startPage": 98,
-      "endPage": 101,
+      "startPage": 102,
+      "endPage": 105,
       "wordCount": 358,
       "readTimeMinutes": 2,
       "blocks": [
@@ -4779,8 +4779,8 @@
       "englishTitle": "Rain Down Peace, O Lord",
       "publishedDate": "2026-12-25",
       "sourceUrl": "",
-      "startPage": 102,
-      "endPage": 105,
+      "startPage": 106,
+      "endPage": 109,
       "wordCount": 738,
       "readTimeMinutes": 4,
       "blocks": [
@@ -5035,8 +5035,8 @@
         "title": "দুঃখরাতে, হে নাথ, কে ডাকিলে",
         "label": "অডিও শুনুন · দুঃখরাতে, হে নাথ, কে ডাকিলে (সুবিনয় রায়)"
       },
-      "startPage": 106,
-      "endPage": 109,
+      "startPage": 110,
+      "endPage": 113,
       "wordCount": 714,
       "readTimeMinutes": 4,
       "blocks": [
@@ -5294,8 +5294,8 @@
         "title": "চিরসখা, ছেড়ো না মোরে ছেড়ো না",
         "label": "অডিও শুনুন · চিরসখা, ছেড়ো না (সুবিনয় রায়)"
       },
-      "startPage": 110,
-      "endPage": 113,
+      "startPage": 114,
+      "endPage": 117,
       "wordCount": 687,
       "readTimeMinutes": 4,
       "blocks": [
@@ -5577,8 +5577,8 @@
         "title": "অল্প লইয়া থাকি",
         "label": "অডিও শুনুন · অল্প লইয়া থাকি (সুবিনয় রায়)"
       },
-      "startPage": 114,
-      "endPage": 117,
+      "startPage": 118,
+      "endPage": 121,
       "wordCount": 661,
       "readTimeMinutes": 4,
       "blocks": [
@@ -5812,8 +5812,8 @@
         "title": "তুমি যে আমারে চাও",
         "label": "অডিও শুনুন · তুমি যে আমারে চাও (দেবব্রত বিশ্বাস)"
       },
-      "startPage": 118,
-      "endPage": 121,
+      "startPage": 122,
+      "endPage": 125,
       "wordCount": 692,
       "readTimeMinutes": 4,
       "blocks": [
@@ -6011,8 +6011,8 @@
       "title": "সূত্রপঞ্জি",
       "subtitle": "Sources & Archive Index (2005–2020)",
       "englishTitle": "Sources & Archive Index",
-      "startPage": 122,
-      "endPage": 125,
+      "startPage": 126,
+      "endPage": 129,
       "wordCount": 528,
       "readTimeMinutes": 3,
       "blocks": [
@@ -6213,8 +6213,8 @@
       "title": "আধ্যাত্মিক সংলাপ (সোহবত)",
       "subtitle": "Spiritual Dialogue — Sohbet",
       "englishTitle": "Spiritual Dialogue — Sohbet",
-      "startPage": 126,
-      "endPage": 128,
+      "startPage": 130,
+      "endPage": 132,
       "wordCount": 674,
       "readTimeMinutes": 4,
       "blocks": [
