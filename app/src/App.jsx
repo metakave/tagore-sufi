@@ -1268,13 +1268,13 @@ export default function App() {
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
                   <a
                     className="source-link"
-                    href="https://www.sadiqalam.com/religion"
+                    href="https://www.sadiqalam.com/bn/religion"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ marginTop: 0 }}
                   >
                     <ExternalLink size={13} />
-                    sadiqalam.com/religion (সম্পূর্ণ পড়ুন)
+                    sadiqalam.com/bn/religion (সম্পূর্ণ পড়ুন)
                   </a>
                   <a
                     className="source-link"
