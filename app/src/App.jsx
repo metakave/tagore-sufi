@@ -98,11 +98,11 @@ function renderRichInline(text) {
   });
 }
 
-// Render multi-line string with <br /> and italicize quote attributions (lines starting with — or –)
-function renderLines(lines, italicizeAttribution = false) {
+// Render multi-line string with <br /> and italicize quote attributions (lines starting with —, –, or ~)
+function renderLines(lines, italicizeAttribution = true) {
   return lines.map((line, i) => {
     const trimmed = (line || '').trim();
-    const isAttr = italicizeAttribution && /^[—–]/.test(trimmed);
+    const isAttr = italicizeAttribution && /^[—–~]/.test(trimmed);
     return (
       <React.Fragment key={i}>
         {i > 0 && <br />}
@@ -430,7 +430,7 @@ export default function App() {
       case 'orig':
         return (
           <div key={idx} className="song-orig-card">
-            {renderLines(block.lines || [])}
+            {renderLines(block.lines || [], false)}
           </div>
         );
 
@@ -469,11 +469,11 @@ export default function App() {
           );
         }
 
-        // Signature / citation line starting with em-dash
-        if (text.startsWith('—')) {
+        // Signature / citation line starting with em-dash, en-dash, or tilde
+        if (/^[—–~]/.test(text)) {
           return (
             <p key={idx} className="reader-prose signature">
-              {renderLines(text.split('\n'))}
+              <cite className="quote-attribution">{renderLines(text.split('\n'), false)}</cite>
             </p>
           );
         }
