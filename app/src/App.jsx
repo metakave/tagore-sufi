@@ -1033,15 +1033,15 @@ export default function App() {
                   )}
                 </div>
                 <div>
-                  <div style={{ fontFamily: 'var(--font-serif)', fontSize: 17, fontWeight: 700, color: 'var(--text-primary)' }}>
+                  <div style={{ fontFamily: 'var(--font-serif)', fontSize: 18, fontWeight: 700, color: 'var(--text-primary)' }}>
                     {bookData.author}
                   </div>
-                  <div style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
+                  <div style={{ fontSize: 13.5, color: 'var(--text-secondary)' }}>
                     ধর্ম, মরমিবাদ, সুফিবাদ ও কুরআন গবেষণা
                   </div>
                 </div>
               </div>
-              <div style={{ fontSize: 14, lineHeight: 1.8, color: 'var(--text-secondary)', textAlign: 'justify' }}>
+              <div style={{ fontSize: 15, lineHeight: 1.82, color: 'var(--text-secondary)', textAlign: 'justify' }}>
                 <p style={{ marginBottom: 10 }}>
                   সত্যের অনুসন্ধান আমার ভেতরে সব সময়ই ছিল। বাবার (শিল্পকলার ইতিহাসের অধ্যাপক, বেনারস হিন্দু বিশ্ববিদ্যালয় থেকে পিএইচডি) কারণে ছোটবেলা থেকেই হিন্দু, জৈন, যোগ, বেদ, বৌদ্ধ, সুফিবাদ ও তিব্বতি দর্শনসহ বিশ্বধর্মের বইপত্রের মাঝে বড় হওয়ার সৌভাগ্য হয়েছিল। সেখান থেকেই আমার ভেতরে এই বোধ জন্মায় যে, সত্য সব ধর্ম ও আধ্যাত্মিক পথেই খুঁজে পাওয়া সম্ভব।
                 </p>
@@ -1056,7 +1056,7 @@ export default function App() {
                     <span
                       key={tag}
                       style={{
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: 600,
                         padding: '3px 10px',
                         borderRadius: 999,
@@ -1071,7 +1071,7 @@ export default function App() {
                 <blockquote
                   style={{
                     fontFamily: 'var(--font-ui)',
-                    fontSize: 13,
+                    fontSize: 14,
                     fontStyle: 'italic',
                     color: 'var(--text-primary)',
                     borderLeft: '3px solid var(--accent-secondary)',
