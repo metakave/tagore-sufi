@@ -13,8 +13,9 @@ app/.env.*
 app/appointments.csv
 app/tracker.json
 
-# Duplicate raw audio (app/public/audio/ is the canonical served copy)
+# Local audio (all MP3s are served directly from Cloudflare R2 bucket tagore-sufi)
 app/audio/
+app/public/audio/
 
 # OS files
 .DS_Store
