@@ -69,7 +69,7 @@ function getLabelIcon(label) {
   const s = label || '';
   if (s.includes('মূল গান') || s.includes('মূল পঙক্তি')) return <Music size={13} />;
   if (s.includes('ভাবানুবাদ')) return <Feather size={13} />;
-  if (s.includes('টীকা')) return <ScrollText size={13} />;
+  if (s.includes('টীকা') || s.includes('সুফি দৃষ্টিপাত') || s.includes('সুফি পাঠ')) return <ScrollText size={13} />;
   return null;
 }
 
