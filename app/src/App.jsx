@@ -806,6 +806,37 @@ export default function App() {
               {(currentChapter.blocks || []).map((block, idx) => renderBlock(block, idx))}
             </div>
 
+            <nav className="chapter-nav-row" aria-label="অধ্যায় পরিবর্তন">
+              <button
+                className="chapter-nav-btn"
+                disabled={currentChapterIndex === 0}
+                onClick={() => openChapter(currentChapterIndex - 1)}
+              >
+                <ChevronLeft size={18} />
+                <div>
+                  <span className="nav-btn-sub">পূর্ববর্তী</span>
+                  <span className="nav-btn-title">
+                    {currentChapterIndex > 0 ? chapters[currentChapterIndex - 1].title : 'শুরু'}
+                  </span>
+                </div>
+              </button>
+              <button
+                className="chapter-nav-btn next"
+                disabled={currentChapterIndex >= chapters.length - 1}
+                onClick={() => openChapter(currentChapterIndex + 1)}
+              >
+                <div>
+                  <span className="nav-btn-sub">পরবর্তী</span>
+                  <span className="nav-btn-title">
+                    {currentChapterIndex < chapters.length - 1
+                      ? chapters[currentChapterIndex + 1].title
+                      : 'সমাপ্ত'}
+                  </span>
+                </div>
+                <ChevronRight size={18} />
+              </button>
+            </nav>
+
             {(currentChapter.kind === 'song' || currentChapter.kind === 'dialogue') && (
               <section className="counseling-cta-card" aria-label="আধ্যাত্মিক সংলাপ ও সাক্ষাৎকার">
                 <div className="counseling-cta-top">
@@ -864,37 +895,6 @@ export default function App() {
                 </div>
               </section>
             )}
-
-            <nav className="chapter-nav-row" aria-label="অধ্যায় পরিবর্তন">
-              <button
-                className="chapter-nav-btn"
-                disabled={currentChapterIndex === 0}
-                onClick={() => openChapter(currentChapterIndex - 1)}
-              >
-                <ChevronLeft size={18} />
-                <div>
-                  <span className="nav-btn-sub">পূর্ববর্তী</span>
-                  <span className="nav-btn-title">
-                    {currentChapterIndex > 0 ? chapters[currentChapterIndex - 1].title : 'শুরু'}
-                  </span>
-                </div>
-              </button>
-              <button
-                className="chapter-nav-btn next"
-                disabled={currentChapterIndex >= chapters.length - 1}
-                onClick={() => openChapter(currentChapterIndex + 1)}
-              >
-                <div>
-                  <span className="nav-btn-sub">পরবর্তী</span>
-                  <span className="nav-btn-title">
-                    {currentChapterIndex < chapters.length - 1
-                      ? chapters[currentChapterIndex + 1].title
-                      : 'সমাপ্ত'}
-                  </span>
-                </div>
-                <ChevronRight size={18} />
-              </button>
-            </nav>
           </article>
         )}
 
