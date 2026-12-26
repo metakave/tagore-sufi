@@ -232,8 +232,8 @@ export default {
         return new Response('Method Not Allowed', { status: 405 })
       }
 
-      const key = decodeURIComponent(url.pathname.slice('/audio/'.length))
-      if (!key || key.includes('..')) {
+      const rawPath = decodeURIComponent(url.pathname.slice('/audio/'.length))
+      if (!rawPath || rawPath.includes('..')) {
         return new Response('Invalid audio path', { status: 400 })
       }
 
@@ -244,14 +244,26 @@ export default {
 
       const rangeHeader = request.headers.get('Range')
       const ifNoneMatch = request.headers.get('If-None-Match')
-      const object = await env.AUDIO_BUCKET.get(
-        key,
-        rangeHeader ? { range: request.headers } : undefined
-      )
+      const getOpts = rangeHeader ? { range: request.headers } : undefined
+
+      // Primary lookup under `audio/<file>` (current R2 bucket layout),
+      // with fallback to root `<file>` in case files are uploaded without the prefix.
+      const r2Key = `audio/${rawPath}`
+      let object = await env.AUDIO_BUCKET.get(r2Key, getOpts)
+      if (!object) {
+        object = await env.AUDIO_BUCKET.get(rawPath, getOpts)
+      }
 
       if (!object) {
         // Fallback to static assets if the object isn't in R2 yet
-        return env.ASSETS.fetch(request)
+        const assetResp = await env.ASSETS.fetch(request)
+        const fallbackHeaders = new Headers(assetResp.headers)
+        fallbackHeaders.set('X-Audio-Source', 'assets')
+        return new Response(assetResp.body, {
+          status: assetResp.status,
+          statusText: assetResp.statusText,
+          headers: fallbackHeaders,
+        })
       }
 
       if (!rangeHeader && ifNoneMatch && ifNoneMatch === object.httpEtag) {
@@ -260,6 +272,7 @@ export default {
           headers: {
             ETag: object.httpEtag,
             'Cache-Control': 'public, max-age=31536000, immutable',
+            'X-Audio-Source': 'r2',
           },
         })
       }
@@ -272,12 +285,22 @@ export default {
       headers.set('Accept-Ranges', 'bytes')
       headers.set('Cache-Control', 'public, max-age=31536000, immutable')
       headers.set('ETag', object.httpEtag)
+      headers.set('X-Audio-Source', 'r2')
 
       if (rangeHeader && object.range) {
-        const start = object.range.offset
-        const end = start + object.range.length - 1
+        const rangeLength =
+          typeof object.range.length === 'number'
+            ? object.range.length
+            : typeof object.range.suffix === 'number'
+              ? Math.min(object.range.suffix, object.size)
+              : object.size - (object.range.offset || 0)
+        const start =
+          typeof object.range.offset === 'number'
+            ? object.range.offset
+            : object.size - rangeLength
+        const end = start + rangeLength - 1
         headers.set('Content-Range', `bytes ${start}-${end}/${object.size}`)
-        headers.set('Content-Length', String(object.range.length))
+        headers.set('Content-Length', String(rangeLength))
         return new Response(request.method === 'HEAD' ? null : object.body, {
           status: 206,
           headers,
