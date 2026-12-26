@@ -31,6 +31,22 @@ const toBnNum = (n) => {
   return String(n).replace(/[0-9]/g, (d) => bnDigits[Number(d)]);
 };
 
+const BN_MONTHS = [
+  'জানুয়ারী', 'ফেব্রুয়ারী', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+  'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর',
+];
+
+const formatDateBn = (dateStr) => {
+  if (!dateStr) return '';
+  const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return dateStr;
+  const year = toBnNum(m[1]);
+  const monthIdx = Number(m[2]) - 1;
+  const day = toBnNum(Number(m[3]));
+  const month = BN_MONTHS[monthIdx] || m[2];
+  return `${day} ${month} ${year}`;
+};
+
 const getStorage = (key, fallback) => {
   try {
     const val = localStorage.getItem(key);
@@ -733,7 +749,7 @@ export default function App() {
                   পৃষ্ঠা {toBnNum(currentChapter.startPage)}–{toBnNum(currentChapter.endPage)}
                 </span>
                 {currentChapter.publishedDate && (
-                  <span>প্রকাশ: {currentChapter.publishedDate}</span>
+                  <span>প্রকাশ: {formatDateBn(currentChapter.publishedDate)}</span>
                 )}
               </div>
             </header>
@@ -911,7 +927,7 @@ export default function App() {
                     <div className="toc-sub">
                       <span>পৃষ্ঠা {toBnNum(ch.startPage)}–{toBnNum(ch.endPage)}</span>
                       <span>· {toBnNum(ch.readTimeMinutes)} মিনিট</span>
-                      {ch.publishedDate && <span>· {ch.publishedDate}</span>}
+                      {ch.publishedDate && <span>· {formatDateBn(ch.publishedDate)}</span>}
                     </div>
                   </div>
                   {bookmarks.includes(ch.id) && (
