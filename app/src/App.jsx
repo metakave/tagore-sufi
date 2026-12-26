@@ -46,13 +46,39 @@ const setStorage = (key, val) => {
   } catch {}
 };
 
-// Render inline **bold** markers cleanly
+// Render inline **bold** markers and clickable URLs cleanly
 function renderRichInline(text) {
   if (!text) return null;
   const parts = String(text).split(/\*\*(.+?)\*\*/g);
-  return parts.map((chunk, idx) =>
-    idx % 2 === 1 ? <strong key={idx}>{chunk}</strong> : <React.Fragment key={idx}>{chunk}</React.Fragment>
-  );
+  return parts.map((chunk, idx) => {
+    if (idx % 2 === 1) return <strong key={idx}>{chunk}</strong>;
+    const urlParts = chunk.split(/(https?:\/\/[^\s]+)/g);
+    return (
+      <React.Fragment key={idx}>
+        {urlParts.map((seg, ui) =>
+          /^https?:\/\//.test(seg) ? (
+            <a
+              key={ui}
+              href={seg}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: 'var(--accent)',
+                fontSize: 'calc(1em - 2px)',
+                fontFamily: 'var(--font-ui)',
+                textDecoration: 'none',
+                fontWeight: 600,
+              }}
+            >
+              {seg}
+            </a>
+          ) : (
+            <React.Fragment key={ui}>{seg}</React.Fragment>
+          )
+        )}
+      </React.Fragment>
+    );
+  });
 }
 
 // Render multi-line string with <br />
