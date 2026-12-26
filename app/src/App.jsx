@@ -24,7 +24,7 @@ import {
   VolumeX,
   Headphones,
 } from 'lucide-react';
-import bookData from './book_data.json';
+import bookData from './book_index.json';
 
 const toBnNum = (n) => {
   if (n === null || n === undefined) return '';
@@ -47,6 +47,31 @@ const formatDateBn = (dateStr) => {
   const month = BN_MONTHS[monthIdx] || m[2];
   return `${day} ${month} ${year}`;
 };
+
+// Cache for on-demand loaded chapters so switching back is instantaneous
+const chapterMemoryCache = new Map();
+
+// Network-aware audio preload hint for slower/metered connections
+function shouldPreloadAudioAuto(autoPlayEnabled) {
+  if (!autoPlayEnabled) return false;
+  try {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn?.saveData) return false;
+    if (conn?.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) return false;
+  } catch {}
+  return true;
+}
+
+// Lazy-load Arabic font (Amiri) only when opening a chapter with Arabic script
+let amiriLoaded = false;
+function ensureArabicFont() {
+  if (amiriLoaded || typeof document === 'undefined') return;
+  amiriLoaded = true;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap';
+  document.head.appendChild(link);
+}
 
 const getStorage = (key, fallback) => {
   try {
@@ -153,8 +178,17 @@ export default function App() {
     }
   });
   const [showSettingsSheet, setShowSettingsSheet] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(() => {
+    try {
+      return sessionStorage.getItem('ts-splash-shown') !== '1';
+    } catch {
+      return true;
+    }
+  });
   const [splashFading, setSplashFading] = useState(false);
+  const [currentBlocks, setCurrentBlocks] = useState(() => chapterMemoryCache.get(bookData.chapters[0]?.id) || null);
+  const [chapterLoading, setChapterLoading] = useState(false);
+  const [chapterLoadError, setChapterLoadError] = useState('');
   const [showAppointmentModal, setShowAppointmentModal] = useState(false);
   const [authorImgError, setAuthorImgError] = useState(false);
   const [apptSubmitting, setApptSubmitting] = useState(false);
@@ -227,10 +261,79 @@ export default function App() {
     } catch {}
   };
 
-  // Track unique visitor on app load
+  // Track unique visitor on idle so analytics never block first paint
   useEffect(() => {
-    trackEvent('visit');
+    const run = () => trackEvent('visit');
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(run, { timeout: 3000 });
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const timer = setTimeout(run, 2500);
+    return () => clearTimeout(timer);
   }, []);
+
+  // Load current chapter JSON on demand (+ prefetch next chapter quietly)
+  useEffect(() => {
+    const ch = currentChapter;
+    if (!ch?.id) return;
+
+    if (ch.hasArabic) {
+      ensureArabicFont();
+    }
+
+    const cached = chapterMemoryCache.get(ch.id);
+    if (cached) {
+      setCurrentBlocks(cached);
+      setChapterLoading(false);
+      setChapterLoadError('');
+    } else if (activeTab === 'reader') {
+      let cancelled = false;
+      setCurrentBlocks(null);
+      setChapterLoading(true);
+      setChapterLoadError('');
+      fetch(`/chapters/${encodeURIComponent(ch.id)}.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error('অধ্যায় লোড করা যায়নি।');
+          return res.json();
+        })
+        .then((data) => {
+          const blocks = Array.isArray(data.blocks) ? data.blocks : [];
+          chapterMemoryCache.set(ch.id, blocks);
+          if (!cancelled) {
+            setCurrentBlocks(blocks);
+            setChapterLoading(false);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setChapterLoadError('ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');
+            setChapterLoading(false);
+          }
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    // Idle prefetch next chapter so tapping পরবর্তী feels instant
+    const nextCh = chapters[currentChapterIndex + 1];
+    if (activeTab === 'reader' && nextCh?.id && !chapterMemoryCache.has(nextCh.id)) {
+      const prefetch = () => {
+        fetch(`/chapters/${encodeURIComponent(nextCh.id)}.json`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d?.blocks) chapterMemoryCache.set(nextCh.id, d.blocks);
+          })
+          .catch(() => {});
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        const pid = window.requestIdleCallback(prefetch, { timeout: 4000 });
+        return () => window.cancelIdleCallback?.(pid);
+      }
+      const ptimer = setTimeout(prefetch, 1200);
+      return () => clearTimeout(ptimer);
+    }
+  }, [activeTab, currentChapter?.id, currentChapterIndex, chapters]);
 
   // Track song view when reader opens a song chapter
   useEffect(() => {
@@ -253,13 +356,17 @@ export default function App() {
   }, [activeTab]);
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setSplashFading(true), 2200);
-    const removeTimer = setTimeout(() => setShowSplash(false), 3000);
+    if (!showSplash) return;
+    try {
+      sessionStorage.setItem('ts-splash-shown', '1');
+    } catch {}
+    const fadeTimer = setTimeout(() => setSplashFading(true), 2000);
+    const removeTimer = setTimeout(() => setShowSplash(false), 2700);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(removeTimer);
     };
-  }, []);
+  }, [showSplash]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -290,14 +397,19 @@ export default function App() {
   }, [bookmarks]);
 
   useEffect(() => {
+    let ticking = false;
     const onScroll = () => {
-      if (activeTab !== 'reader') return;
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total <= 0) {
-        setScrollProgress(0);
-        return;
-      }
-      setScrollProgress(Math.min(100, Math.round((window.scrollY / total) * 100)));
+      if (activeTab !== 'reader' || ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        if (total <= 0) {
+          setScrollProgress(0);
+        } else {
+          setScrollProgress(Math.min(100, Math.round((window.scrollY / total) * 100)));
+        }
+        ticking = false;
+      });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -561,6 +673,13 @@ export default function App() {
     }
   };
 
+  const renderedBlocks = useMemo(() => {
+    if (!currentBlocks) return null;
+    return currentBlocks.map((block, idx) => renderBlock(block, idx));
+  }, [currentBlocks, openFaqIndex, currentChapter?.sourceUrl]);
+
+  const audioPreloadMode = shouldPreloadAudioAuto(autoPlayAudio) ? 'auto' : 'metadata';
+
   return (
     <div className="app-shell">
       {showSplash && (
@@ -572,7 +691,15 @@ export default function App() {
           }}
           role="presentation"
         >
-          <img src="/splash-screen.jpeg" alt="রবি ও সুফি — সাদিক মোহাম্মদ আলম" className="splash-image" />
+          <img
+            src="/splash-screen.webp"
+            alt="রবি ও সুফি — সাদিক মোহাম্মদ আলম"
+            width="900"
+            height="1200"
+            decoding="async"
+            fetchPriority="high"
+            className="splash-image"
+          />
         </div>
       )}
 
@@ -585,7 +712,7 @@ export default function App() {
           aria-label="হোমে ফিরে যান"
           title="হোমে ফিরে যান"
         >
-          <img src="/fav.jpeg" alt={bookData.title} />
+          <img src="/fav.webp" alt={bookData.title} width="34" height="34" decoding="async" />
         </button>
         <div className="header-title">
           {activeTab === 'home' && bookData.title}
@@ -635,7 +762,14 @@ export default function App() {
             <section className="cover-card">
               <div className="cover-card-inner">
                 <div className="cover-art-wrap">
-                  <img src="/cover_moon.jpg" alt={bookData.title} />
+                  <img
+                    src="/cover_moon.webp"
+                    alt={bookData.title}
+                    width="420"
+                    height="388"
+                    decoding="async"
+                    fetchPriority="high"
+                  />
                 </div>
                 <div className="cover-meta">
                   <div className="cover-badge">
@@ -800,7 +934,7 @@ export default function App() {
                   ref={audioRef}
                   controls
                   autoPlay={autoPlayAudio}
-                  preload={autoPlayAudio ? 'auto' : 'metadata'}
+                  preload={audioPreloadMode}
                   src={currentAudioSrc}
                   onPlay={() => {
                     const key = `${currentChapter.id}:${currentAudioSrc}`;
@@ -822,7 +956,47 @@ export default function App() {
                 '--line-height': '1.85',
               }}
             >
-              {(currentChapter.blocks || []).map((block, idx) => renderBlock(block, idx))}
+              {chapterLoading && !currentBlocks ? (
+                <div className="chapter-skeleton" aria-busy="true" aria-label="অধ্যায় লোড হচ্ছে...">
+                  <div className="skel-line" style={{ width: '92%' }} />
+                  <div className="skel-line" style={{ width: '100%' }} />
+                  <div className="skel-line" style={{ width: '84%' }} />
+                  <div className="skel-line" style={{ width: '76%', marginTop: 18 }} />
+                  <div className="skel-line" style={{ width: '96%' }} />
+                  <div className="skel-line" style={{ width: '68%' }} />
+                </div>
+              ) : chapterLoadError && !currentBlocks ? (
+                <div className="surface-card" style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
+                  <p style={{ marginBottom: 10 }}>{chapterLoadError}</p>
+                  <button
+                    type="button"
+                    className="counseling-cta-btn"
+                    style={{ width: 'auto', padding: '8px 18px', fontSize: 14 }}
+                    onClick={() => {
+                      chapterMemoryCache.delete(currentChapter.id);
+                      setCurrentBlocks(null);
+                      setChapterLoadError('');
+                      setChapterLoading(true);
+                      fetch(`/chapters/${encodeURIComponent(currentChapter.id)}.json`)
+                        .then((r) => r.json())
+                        .then((d) => {
+                          const blocks = Array.isArray(d.blocks) ? d.blocks : [];
+                          chapterMemoryCache.set(currentChapter.id, blocks);
+                          setCurrentBlocks(blocks);
+                          setChapterLoading(false);
+                        })
+                        .catch(() => {
+                          setChapterLoadError('ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');
+                          setChapterLoading(false);
+                        });
+                    }}
+                  >
+                    আবার চেষ্টা করুন
+                  </button>
+                </div>
+              ) : (
+                renderedBlocks
+              )}
             </div>
 
             <nav className="chapter-nav-row" aria-label="অধ্যায় পরিবর্তন">
@@ -862,8 +1036,12 @@ export default function App() {
                   <div className="author-avatar-frame">
                     {!authorImgError ? (
                       <img
-                        src="/sadiq-profile.jpg"
+                        src="/sadiq-profile.webp"
                         alt={bookData.author}
+                        width="68"
+                        height="68"
+                        loading="lazy"
+                        decoding="async"
                         onError={() => setAuthorImgError(true)}
                       />
                     ) : (
@@ -1024,8 +1202,12 @@ export default function App() {
                 <div className="author-avatar-frame" style={{ width: 60, height: 60 }}>
                   {!authorImgError ? (
                     <img
-                      src="/sadiq-profile.jpg"
+                      src="/sadiq-profile.webp"
                       alt={bookData.author}
+                      width="68"
+                      height="68"
+                      loading="lazy"
+                      decoding="async"
                       onError={() => setAuthorImgError(true)}
                     />
                   ) : (
@@ -1113,8 +1295,12 @@ export default function App() {
                 <div className="author-avatar-frame">
                   {!authorImgError ? (
                     <img
-                      src="/sadiq-profile.jpg"
+                      src="/sadiq-profile.webp"
                       alt={bookData.author}
+                      width="68"
+                      height="68"
+                      loading="lazy"
+                      decoding="async"
                       onError={() => setAuthorImgError(true)}
                     />
                   ) : (
@@ -1265,8 +1451,12 @@ export default function App() {
                   <div className="author-avatar-frame" style={{ width: 52, height: 52, fontSize: 21 }}>
                     {!authorImgError ? (
                       <img
-                        src="/sadiq-profile.jpg"
+                        src="/sadiq-profile.webp"
                         alt={bookData.author}
+                        width="68"
+                        height="68"
+                        loading="lazy"
+                        decoding="async"
                         onError={() => setAuthorImgError(true)}
                       />
                     ) : (

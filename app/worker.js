@@ -161,7 +161,7 @@ function publicStats(stats) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
 
     // Analytics endpoints backed by R2 (_stats/tracker.json)
@@ -207,9 +207,14 @@ export default {
         stats.updatedAt = new Date().toISOString()
 
         if (env.AUDIO_BUCKET) {
-          await env.AUDIO_BUCKET.put(STATS_KEY, JSON.stringify(stats), {
+          const putPromise = env.AUDIO_BUCKET.put(STATS_KEY, JSON.stringify(stats), {
             httpMetadata: { contentType: 'application/json' },
           })
+          if (ctx?.waitUntil) {
+            ctx.waitUntil(putPromise)
+          } else {
+            await putPromise
+          }
         }
 
         return Response.json(publicStats(stats), {
@@ -238,6 +243,7 @@ export default {
       }
 
       const rangeHeader = request.headers.get('Range')
+      const ifNoneMatch = request.headers.get('If-None-Match')
       const object = await env.AUDIO_BUCKET.get(
         key,
         rangeHeader ? { range: request.headers } : undefined
@@ -246,6 +252,16 @@ export default {
       if (!object) {
         // Fallback to static assets if the object isn't in R2 yet
         return env.ASSETS.fetch(request)
+      }
+
+      if (!rangeHeader && ifNoneMatch && ifNoneMatch === object.httpEtag) {
+        return new Response(null, {
+          status: 304,
+          headers: {
+            ETag: object.httpEtag,
+            'Cache-Control': 'public, max-age=31536000, immutable',
+          },
+        })
       }
 
       const headers = new Headers()
