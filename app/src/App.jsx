@@ -22,6 +22,7 @@ import {
   CheckCircle2,
   Volume2,
   VolumeX,
+  Headphones,
 } from 'lucide-react';
 import bookData from './book_data.json';
 
@@ -920,7 +921,7 @@ export default function App() {
                   onClick={() => openChapter(idx)}
                 >
                   <div className="toc-num">
-                    {ch.kind === 'preface' ? 'ভূ' : ch.kind === 'appendix' ? 'প' : ch.kind === 'dialogue' ? 'সো' : toBnNum(ch.number)}
+                    {ch.kind === 'preface' ? 'ভূ' : ch.kind === 'essay' ? 'শ্র' : ch.kind === 'appendix' ? 'প' : ch.kind === 'dialogue' ? 'সো' : toBnNum(ch.number)}
                   </div>
                   <div className="toc-body">
                     <div className="toc-title">{ch.title}</div>
@@ -983,7 +984,7 @@ export default function App() {
                     return (
                       <button key={id} className="toc-item" onClick={() => openChapter(idx)}>
                         <div className="toc-num">
-                          {ch.kind === 'preface' ? 'ভূ' : ch.kind === 'appendix' ? 'প' : ch.kind === 'dialogue' ? 'সো' : toBnNum(ch.number)}
+                          {ch.kind === 'preface' ? 'ভূ' : ch.kind === 'essay' ? 'শ্র' : ch.kind === 'appendix' ? 'প' : ch.kind === 'dialogue' ? 'সো' : toBnNum(ch.number)}
                         </div>
                         <div className="toc-body">
                           <div className="toc-title">{ch.title}</div>
@@ -1178,11 +1179,21 @@ export default function App() {
           <span>হোম</span>
         </button>
         <button
-          className={`nav-item ${activeTab === 'reader' ? 'active' : ''}`}
+          className={`nav-item ${activeTab === 'reader' && currentChapter?.id !== 'gobhir_shrobon' ? 'active' : ''}`}
           onClick={() => setActiveTab('reader')}
         >
           <BookOpen />
           <span>পড়ুন</span>
+        </button>
+        <button
+          className={`nav-item ${activeTab === 'reader' && currentChapter?.id === 'gobhir_shrobon' ? 'active' : ''}`}
+          onClick={() => {
+            const idx = chapters.findIndex((c) => c.id === 'gobhir_shrobon');
+            if (idx >= 0) openChapter(idx);
+          }}
+        >
+          <Headphones />
+          <span>গভীর শ্রবণ</span>
         </button>
         <button
           className={`nav-item ${activeTab === 'toc' ? 'active' : ''}`}
