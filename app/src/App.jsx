@@ -401,6 +401,14 @@ export default function App() {
 
   const renderBlock = (block, idx) => {
     switch (block.kind) {
+      case 'image':
+        return (
+          <figure key={idx} className="chapter-image-card">
+            <img src={block.src} alt={block.alt || ''} loading="lazy" />
+            {block.caption && <figcaption>{block.caption}</figcaption>}
+          </figure>
+        );
+
       case 'label':
         return (
           <div key={idx} className="section-label-pill">

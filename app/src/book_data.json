@@ -150,6 +150,11 @@
       "readTimeMinutes": 4,
       "blocks": [
         {
+          "kind": "image",
+          "src": "/gobhir-shrobon.png",
+          "alt": "হৃদয়ের কান — গভীর শ্রবণ"
+        },
+        {
           "kind": "label",
           "text": "সুফি দৃষ্টিপাত · গভীর শ্রবণ, সোহবত আর সামা"
         },
