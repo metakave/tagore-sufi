@@ -88,39 +88,96 @@ const setStorage = (key, val) => {
   } catch {}
 };
 
-// Render inline **bold** markers and clickable URLs cleanly
-function renderRichInline(text) {
+// Render inline **bold**, *italic*, «guillemet» -> italic (without « »), and clickable URLs cleanly
+function renderInlineTokens(text, keyPrefix = '') {
   if (!text) return null;
   const parts = String(text).split(/\*\*(.+?)\*\*/g);
   return parts.map((chunk, idx) => {
-    if (idx % 2 === 1) return <strong key={idx}>{chunk}</strong>;
-    const urlParts = chunk.split(/(https?:\/\/[^\s]+)/g);
-    return (
-      <React.Fragment key={idx}>
-        {urlParts.map((seg, ui) =>
-          /^https?:\/\//.test(seg) ? (
-            <a
-              key={ui}
-              href={seg}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                color: 'var(--accent)',
-                fontSize: 'calc(1em - 2px)',
-                fontFamily: 'var(--font-ui)',
-                textDecoration: 'none',
-                fontWeight: 600,
-              }}
-            >
-              {seg}
-            </a>
-          ) : (
-            <React.Fragment key={ui}>{seg}</React.Fragment>
-          )
-        )}
-      </React.Fragment>
-    );
+    if (idx % 2 === 1) {
+      return <strong key={`${keyPrefix}b${idx}`}>{renderItalicAndUrls(chunk, `${keyPrefix}b${idx}-`)}</strong>;
+    }
+    return <React.Fragment key={`${keyPrefix}t${idx}`}>{renderItalicAndUrls(chunk, `${keyPrefix}t${idx}-`)}</React.Fragment>;
   });
+}
+
+function renderUrlsOnly(text, keyPrefix = '') {
+  const urlParts = String(text).split(/(https?:\/\/[^\s]+)/g);
+  return urlParts.map((seg, ui) =>
+    /^https?:\/\//.test(seg) ? (
+      <a
+        key={`${keyPrefix}u${ui}`}
+        href={seg}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          color: 'var(--accent)',
+          fontSize: 'calc(1em - 2px)',
+          fontFamily: 'var(--font-ui)',
+          textDecoration: 'none',
+          fontWeight: 600,
+        }}
+      >
+        {seg}
+      </a>
+    ) : (
+      <React.Fragment key={`${keyPrefix}s${ui}`}>{seg}</React.Fragment>
+    )
+  );
+}
+
+function renderItalicAndUrls(text, keyPrefix = '') {
+  if (!text) return null;
+  // Convert closed «...» and *...* into <em>...</em> (removing guillemets & asterisks)
+  const nodes = [];
+  const tokenRe = /«([^»]+)»|\*([^*\n]+?)\*/g;
+  let lastIndex = 0;
+  let match;
+  let tokenIdx = 0;
+  while ((match = tokenRe.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(renderPlainWithStrayGuillemets(text.slice(lastIndex, match.index), `${keyPrefix}p${tokenIdx}-`));
+    }
+    const inner = (match[1] ?? match[2] ?? '').replace(/[«»]/g, '');
+    nodes.push(<em key={`${keyPrefix}e${tokenIdx}`}>{renderUrlsOnly(inner, `${keyPrefix}e${tokenIdx}-`)}</em>);
+    lastIndex = tokenRe.lastIndex;
+    tokenIdx += 1;
+  }
+  if (lastIndex < text.length) {
+    nodes.push(renderPlainWithStrayGuillemets(text.slice(lastIndex), `${keyPrefix}tail-`));
+  }
+  return nodes;
+}
+
+// Handle multi-paragraph unmatched « or » cleanly: strip symbol and italicize the quoted portion
+function renderPlainWithStrayGuillemets(text, keyPrefix = '') {
+  if (!text.includes('«') && !text.includes('»')) {
+    return <React.Fragment key={keyPrefix}>{renderUrlsOnly(text, keyPrefix)}</React.Fragment>;
+  }
+  const nodes = [];
+  const openIdx = text.indexOf('«');
+  const closeIdx = text.indexOf('»');
+
+  if (openIdx !== -1 && (closeIdx === -1 || openIdx < closeIdx)) {
+    const before = text.slice(0, openIdx).replace(/[«»]/g, '');
+    const after = text.slice(openIdx + 1).replace(/[«»]/g, '');
+    if (before) nodes.push(<React.Fragment key={`${keyPrefix}ob`}>{renderUrlsOnly(before, `${keyPrefix}ob-`)}</React.Fragment>);
+    if (after) nodes.push(<em key={`${keyPrefix}oa`}>{renderUrlsOnly(after, `${keyPrefix}oa-`)}</em>);
+    return <React.Fragment key={keyPrefix}>{nodes}</React.Fragment>;
+  }
+
+  if (closeIdx !== -1) {
+    const before = text.slice(0, closeIdx).replace(/[«»]/g, '');
+    const after = text.slice(closeIdx + 1).replace(/[«»]/g, '');
+    if (before) nodes.push(<em key={`${keyPrefix}cb`}>{renderUrlsOnly(before, `${keyPrefix}cb-`)}</em>);
+    if (after) nodes.push(<React.Fragment key={`${keyPrefix}ca`}>{renderUrlsOnly(after, `${keyPrefix}ca-`)}</React.Fragment>);
+    return <React.Fragment key={keyPrefix}>{nodes}</React.Fragment>;
+  }
+
+  return <React.Fragment key={keyPrefix}>{renderUrlsOnly(text.replace(/[«»]/g, ''), keyPrefix)}</React.Fragment>;
+}
+
+function renderRichInline(text) {
+  return renderInlineTokens(text, '');
 }
 
 // Render multi-line string with <br /> and italicize quote attributions (lines starting with —, –, or ~)
