@@ -389,7 +389,7 @@ body {
 
 .cover-en {
   font-family: var(--font-ui);
-  font-size: 13.75px;
+  font-size: 14.75px;
   color: rgba(251, 240, 217, 0.8);
   letter-spacing: 0.04em;
   margin-bottom: 10px;
@@ -1688,7 +1688,7 @@ body {
   }
 
   .cover-en {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .cover-author {
