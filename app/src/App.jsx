@@ -1015,9 +1015,6 @@ export default function App() {
                   <Clock size={13} />
                   আনুমানিক {toBnNum(currentChapter.readTimeMinutes)} মিনিট পাঠ
                 </span>
-                <span>
-                  পৃষ্ঠা {toBnNum(currentChapter.startPage)}–{toBnNum(currentChapter.endPage)}
-                </span>
                 {currentChapter.publishedDate && (
                   <span>প্রকাশ: {formatDateBn(currentChapter.publishedDate)}</span>
                 )}
@@ -1239,8 +1236,7 @@ export default function App() {
                   <div className="toc-body">
                     <div className="toc-title">{ch.title}</div>
                     <div className="toc-sub">
-                      <span>পৃষ্ঠা {toBnNum(ch.startPage)}–{toBnNum(ch.endPage)}</span>
-                      <span>· {toBnNum(ch.readTimeMinutes)} মিনিট</span>
+                      <span>{toBnNum(ch.readTimeMinutes)} মিনিট</span>
                       {ch.publishedDate && <span>· {formatDateBn(ch.publishedDate)}</span>}
                     </div>
                   </div>
