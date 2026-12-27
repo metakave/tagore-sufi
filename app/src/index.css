@@ -1308,6 +1308,16 @@ body {
   text-align: left;
   font-family: var(--font-sans);
   transition: all 0.2s ease;
+  min-width: 0;
+}
+
+.chapter-nav-btn > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.chapter-nav-btn svg {
+  flex-shrink: 0;
 }
 
 .chapter-nav-btn.next {
@@ -1596,4 +1606,170 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 4px;
+}
+
+/* Tablet / iPad Portrait (and narrow landscape up to 1040px): full width & responsive */
+@media (min-width: 641px) and (max-width: 1040px),
+       (min-width: 641px) and (orientation: portrait) {
+  .app-shell {
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  .splash-image {
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  .top-header {
+    padding: calc(12px + var(--sat)) 28px 12px;
+    gap: 12px;
+  }
+
+  .header-home-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .header-title {
+    font-size: 20px;
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .main-content {
+    padding: 24px 28px calc(100px + var(--sab));
+  }
+
+  .bottom-nav {
+    max-width: 100%;
+    padding: 8px 28px calc(10px + var(--sab));
+  }
+
+  .nav-item {
+    font-size: 12.5px;
+    padding: 8px 18px;
+    gap: 4px;
+  }
+
+  .nav-item svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .modal-sheet,
+  .bottom-sheet {
+    max-width: 100%;
+    padding: 24px 32px calc(28px + var(--sab));
+  }
+
+  .cover-card {
+    padding: 26px 28px;
+    margin-bottom: 20px;
+  }
+
+  .cover-card-inner {
+    gap: 24px;
+  }
+
+  .cover-art-wrap {
+    width: 176px;
+  }
+
+  .cover-title {
+    font-size: 30px;
+  }
+
+  .cover-en {
+    font-size: 15px;
+  }
+
+  .cover-author {
+    font-size: 15px;
+  }
+
+  .stats-grid {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    padding: 16px 14px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+  }
+
+  .surface-card {
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+
+  .resume-card {
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+
+  .reader-chapter-header {
+    padding: 24px 26px 20px;
+    margin-bottom: 24px;
+  }
+
+  .reader-chapter-title {
+    font-size: 28px;
+  }
+
+  .reader-chapter-subtitle {
+    font-size: 17px;
+  }
+
+  .song-audio-card {
+    padding: 16px 20px 18px;
+    margin-bottom: 24px;
+  }
+
+  .song-orig-card {
+    padding: 20px 24px;
+  }
+
+  .song-verse-card {
+    padding: 18px 22px;
+  }
+
+  .arabic-verse-card {
+    padding: 18px 22px;
+  }
+
+  .chapter-image-card {
+    max-width: 560px;
+  }
+
+  .counseling-cta-card {
+    padding: 24px 26px;
+  }
+
+  .chapter-nav-btn {
+    padding: 14px 18px;
+  }
+
+  .nav-btn-title {
+    max-width: 100%;
+    font-size: 14.5px;
+  }
+
+  .toc-item {
+    padding: 14px 18px;
+  }
+
+  .toc-title {
+    font-size: 16.5px;
+  }
 }
