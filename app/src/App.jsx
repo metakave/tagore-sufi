@@ -1627,7 +1627,11 @@ export default function App() {
         </button>
         <button
           className={`nav-item ${activeTab === 'reader' && currentChapter?.id !== 'gobhir_shrobon' ? 'active' : ''}`}
-          onClick={() => setActiveTab('reader')}
+          onClick={() => {
+            const idx = chapters.findIndex((c) => c.id === 'chapter_2');
+            if (idx >= 0) openChapter(idx);
+            else setActiveTab('reader');
+          }}
         >
           <BookOpen />
           <span>পড়ুন</span>
