@@ -671,25 +671,60 @@ export default function App() {
 
       case 'faq':
         return (
-          <div key={idx} className="faq-list">
-            {(block.items || []).map((item, fi) => {
-              const isOpen = openFaqIndex === fi;
-              return (
-                <div key={fi} className={`faq-item ${isOpen ? 'open' : ''}`}>
-                  <button
-                    type="button"
-                    className="faq-q"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaqIndex(isOpen ? -1 : fi)}
-                  >
-                    <span>{item.q}</span>
-                    <ChevronDown size={18} />
-                  </button>
-                  {isOpen && <div className="faq-a">{item.a}</div>}
-                </div>
-              );
-            })}
-          </div>
+          <React.Fragment key={idx}>
+            <div className="faq-list">
+              {(block.items || []).map((item, fi) => {
+                const isOpen = openFaqIndex === fi;
+                return (
+                  <div key={fi} className={`faq-item ${isOpen ? 'open' : ''}`}>
+                    <button
+                      type="button"
+                      className="faq-q"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaqIndex(isOpen ? -1 : fi)}
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown size={18} />
+                    </button>
+                    {isOpen && <div className="faq-a">{item.a}</div>}
+                  </div>
+                );
+              })}
+            </div>
+            {currentChapter?.id === 'sohbet' && (
+              <div className="sohbet-promo-card">
+                <a
+                  href="#sohbet-book"
+                  className="sohbet-promo-cover-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.location.hash = '#sohbet-book';
+                    setActiveTab('sohbetBook');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  aria-label="Sohbet: Conversation with Contemporary Sufis"
+                >
+                  <img
+                    src="/sohbet-book-cover.webp"
+                    alt="Sohbet: Conversation with Contemporary Sufis"
+                    width="800"
+                    height="1199"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <a
+                  href="https://www.amazon.com/dp/B087SJ2Y48"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sohbet-promo-amazon-link"
+                >
+                  <ExternalLink size={14} />
+                  বইটি অ্যামাজন থেকে দেখুন
+                </a>
+              </div>
+            )}
+          </React.Fragment>
         );
 
       default:
@@ -700,7 +735,7 @@ export default function App() {
   const renderedBlocks = useMemo(() => {
     if (!currentBlocks) return null;
     return currentBlocks.map((block, idx) => renderBlock(block, idx));
-  }, [currentBlocks, openFaqIndex, currentChapter?.sourceUrl]);
+  }, [currentBlocks, openFaqIndex, currentChapter?.sourceUrl, currentChapter?.id]);
 
   const audioPreloadMode = shouldPreloadAudioAuto(autoPlayAudio) ? 'auto' : 'metadata';
 

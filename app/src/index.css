@@ -1950,3 +1950,62 @@ body {
   color: var(--text-primary);
   box-shadow: var(--shadow);
 }
+
+/* Sohbet Book Promo Card after FAQ on Sohbet chapter */
+.sohbet-promo-card {
+  margin: 22px 0 16px;
+  padding: 20px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.sohbet-promo-cover-link {
+  display: block;
+  width: min(72%, 260px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sohbet-promo-cover-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+}
+
+.sohbet-promo-cover-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sohbet-promo-amazon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.sohbet-promo-amazon-link:hover {
+  filter: brightness(1.08);
+}
+
+.sohbet-promo-amazon-link:active {
+  transform: scale(0.98);
+}
