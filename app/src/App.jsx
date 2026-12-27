@@ -1231,7 +1231,17 @@ export default function App() {
                   onClick={() => openChapter(idx)}
                 >
                   <div className="toc-num">
-                    {ch.kind === 'preface' ? 'ভূ' : ch.kind === 'essay' ? 'শ্র' : ch.kind === 'appendix' ? 'প' : ch.kind === 'dialogue' ? 'সো' : toBnNum(ch.number)}
+                    {ch.kind === 'preface' ? (
+                      <BookOpen size={16} strokeWidth={1.8} aria-hidden="true" />
+                    ) : ch.kind === 'essay' ? (
+                      <Headphones size={16} strokeWidth={1.8} aria-hidden="true" />
+                    ) : ch.kind === 'appendix' ? (
+                      <ScrollText size={16} strokeWidth={1.8} aria-hidden="true" />
+                    ) : ch.kind === 'dialogue' ? (
+                      <HeartHandshake size={16} strokeWidth={1.8} aria-hidden="true" />
+                    ) : (
+                      toBnNum(ch.number)
+                    )}
                   </div>
                   <div className="toc-body">
                     <div className="toc-title">{ch.title}</div>
