@@ -929,6 +929,10 @@ body {
   margin-top: 4px;
 }
 
+.sources-item .source-link {
+  font-size: calc(1em - 2px);
+}
+
 /* Spiritual Counseling CTA Card */
 .counseling-cta-card {
   margin-top: 26px;
