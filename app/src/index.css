@@ -1772,4 +1772,181 @@ body {
   .toc-title {
     font-size: 16.5px;
   }
+
+  .sohbet-book-hero {
+    padding: 26px 28px;
+    gap: 24px;
+  }
+
+  .sohbet-book-cover-wrap {
+    width: 210px;
+  }
+
+  .sohbet-book-title {
+    font-size: 28px;
+  }
+
+  .sohbet-name-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Sohbet Book Feature View (#sohbet-book) */
+.sohbet-book-view {
+  font-family: var(--font-ui);
+  padding-bottom: 12px;
+}
+
+.sohbet-book-hero {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background: linear-gradient(145deg, #1b2845 0%, #2d3e5e 52%, #5c4b3b 100%);
+  color: #fbf0d9;
+  box-shadow: var(--shadow);
+}
+
+.sohbet-book-cover-wrap {
+  width: 156px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(246, 224, 165, 0.45);
+}
+
+.sohbet-book-cover-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sohbet-book-hero-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.sohbet-book-title {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff8e8;
+  margin-bottom: 6px;
+}
+
+.sohbet-book-author {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f6e0a5;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.sohbet-book-tagline {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(251, 240, 217, 0.9);
+}
+
+@media (max-width: 480px) {
+  .sohbet-book-hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .sohbet-book-cover-wrap {
+    width: 190px;
+  }
+}
+
+.sohbet-book-card {
+  margin-bottom: 16px;
+}
+
+.sohbet-book-questions {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sohbet-book-questions li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  padding: 10px 14px;
+  background: var(--orig-bg);
+  border-left: 3px solid var(--accent-secondary);
+  border-radius: 0 10px 10px 0;
+}
+
+.sohbet-book-prose {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  text-align: justify;
+}
+
+.sohbet-book-prose:last-child {
+  margin-bottom: 0;
+}
+
+.sohbet-name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 420px) {
+  .sohbet-name-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sohbet-name-pill {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.sohbet-lineage-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sohbet-lineage-chip {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sohbet-book-closing {
+  margin: 18px 0 20px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--accent-secondary);
+  background: var(--verse-bg);
+  border-radius: 0 14px 14px 0;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
 }

@@ -159,7 +159,13 @@ const THEMES = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home'); // home | reader | toc | profile
+  const isSohbetBookUrl = () => {
+    if (typeof window === 'undefined') return false;
+    const h = window.location.hash.toLowerCase();
+    const p = window.location.pathname.toLowerCase();
+    return h === '#sohbet-book' || p === '/sohbet-book';
+  };
+  const [activeTab, setActiveTab] = useState(() => (isSohbetBookUrl() ? 'sohbetBook' : 'home')); // home | reader | toc | profile | sohbetBook
   const [theme, setTheme] = useState(() => getStorage('ts-reader-theme', 'sepia'));
   const [fontSize, setFontSize] = useState(() => Number(getStorage('ts-reader-font-size', 19)) || 19);
   const [fontFamily, setFontFamily] = useState(() => getStorage('ts-reader-font-family', 'serif'));
@@ -271,6 +277,24 @@ export default function App() {
     const timer = setTimeout(run, 2500);
     return () => clearTimeout(timer);
   }, []);
+
+  // Keep view synced with #sohbet-book hash for direct linking
+  useEffect(() => {
+    const onHashChange = () => {
+      if (isSohbetBookUrl()) {
+        setActiveTab('sohbetBook');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    if (activeTab !== 'sohbetBook' && window.location.hash.toLowerCase() === '#sohbet-book') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, [activeTab]);
 
   // Load current chapter JSON on demand (+ prefetch next chapter quietly)
   useEffect(() => {
@@ -719,6 +743,7 @@ export default function App() {
           {activeTab === 'reader' && currentChapter.title}
           {activeTab === 'toc' && 'সূচিপত্র'}
           {activeTab === 'profile' && 'পাঠকের পাতা ও সেটিংস'}
+          {activeTab === 'sohbetBook' && 'Sohbet: Conversation with Contemporary Sufis'}
         </div>
         <div className="header-actions">
           {activeTab === 'reader' && (
@@ -1370,6 +1395,136 @@ export default function App() {
               </div>
             </div>
           </section>
+        )}
+
+        {/* SOHBET BOOK VIEW (#sohbet-book) */}
+        {activeTab === 'sohbetBook' && (
+          <article className="sohbet-book-view" lang="en">
+            <section className="sohbet-book-hero">
+              <div className="sohbet-book-cover-wrap">
+                <img
+                  src="/sohbet-book-cover.webp"
+                  alt="Sohbet: Conversation with Contemporary Sufis by Sadiq M Alam"
+                  width="800"
+                  height="1199"
+                  decoding="async"
+                />
+              </div>
+              <div className="sohbet-book-hero-meta">
+                <span className="cover-badge">Featured Book</span>
+                <h1 className="sohbet-book-title">Sohbet: Conversation with Contemporary Sufis</h1>
+                <div className="sohbet-book-author">Sadiq M Alam</div>
+                <p className="sohbet-book-tagline">
+                  In Sufi Path, <em>Sohbet</em> signifies spiritual conversation or discourse between the master and disciple, or between seekers of God through association, conversation, or simply by the presence.
+                </p>
+              </div>
+            </section>
+
+            <section className="surface-card sohbet-book-card">
+              <div className="card-heading">
+                <Sparkles size={15} />
+                Questions Explored
+              </div>
+              <ul className="sohbet-book-questions">
+                <li>What role Sufism and Islam play among contemporary spiritual seekers?</li>
+                <li>What are the circumstances that led them to come to Sufism?</li>
+                <li>What teachings of the Sufi Path are the most attractive to a seeker of truth?</li>
+                <li>How does surrender to the Spiritual Teacher, a core component of Sufi teaching applies to Western disciples who are more oriented towards reasons and intellect?</li>
+              </ul>
+            </section>
+
+            <section className="surface-card sohbet-book-card">
+              <div className="card-heading">
+                <BookOpen size={15} />
+                About the Book
+              </div>
+              <p className="sohbet-book-prose">
+                The book explores these and many other questions with fifteen contemporary Sufis. The featured spiritual seekers the majority of whom are from West are engaged in conversations uncovering their unique spiritual journey, their attraction to the Sufi Path and how they met their Spiritual Mentors and Teachers. Through these conversations, invaluable life lessons and timeless wisdom is distilled for those who are interested in spiritual life.
+              </p>
+              <p className="sohbet-book-prose">
+                In Sufi Path Sohbet signifies spiritual conversation or discourse between the master and disciple, or between seekers of God through association, conversation, or simply by the presence.
+              </p>
+            </section>
+
+            <section className="surface-card sohbet-book-card">
+              <div className="card-heading">
+                <User size={15} />
+                Featured Personalities (15)
+              </div>
+              <div className="sohbet-name-grid">
+                {[
+                  'Amatullah Armstrong Chishti',
+                  'Daniel Abdal-Hayy Moore',
+                  'Carol Sill',
+                  'Noor-Malika Chishti',
+                  'Mansur Johnson',
+                  'Maryam Kabeer Faye',
+                  'Denise Sati',
+                  'Dr. Stewart Bitkoff',
+                  'Barbara Flaherty',
+                  'Asher Quinn',
+                  'Hilary Hart',
+                  'Dominique Dubrule',
+                  'Brenda Wentworth',
+                  'Naila Amat-un-Nur',
+                  'Dana Hayne',
+                ].map((person) => (
+                  <div key={person} className="sohbet-name-pill">
+                    {person}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="surface-card sohbet-book-card">
+              <div className="card-heading">
+                <Feather size={15} />
+                Visions &amp; Spiritual Lineage
+              </div>
+              <p className="sohbet-book-prose">
+                Many of these seekers of truth came to the Sufi Path through veridical dreams including that of Prophet Muhammad. You will come to know, for example, how a seeker born in a British Jewish family started to have visions of Jesus from the age of five who eventually in his 20s discovered the Sufi Path and for more than last 30 years, the sacred formula <em>La ilaha Ill&apos;Allah</em> became etched in his heart as a refuge and sanctuary.
+              </p>
+              <p className="sohbet-book-prose">
+                Through association and spiritual lineage the book features memory and teachings of some of the most important Sufi Masters of both East and West namely:
+              </p>
+              <div className="sohbet-lineage-wrap">
+                {[
+                  'Inayat Khan',
+                  'Samuel L. Lewis',
+                  'Vilayat Khan',
+                  'Zia Inayat Khan',
+                  'Bawa Muhaiyaddeen',
+                  'Muhammad ibn al-Habib',
+                  'Abdalqadir as-Sufi',
+                  'Dr. Javad Nurbakhsh',
+                ].map((master) => (
+                  <span key={master} className="sohbet-lineage-chip">
+                    {master}
+                  </span>
+                ))}
+              </div>
+            </section>
+
+            <blockquote className="sohbet-book-closing">
+              May these spiritual chronicles inspire and encourage you to take your journey towards the One.
+            </blockquote>
+
+            <button
+              type="button"
+              className="counseling-cta-btn"
+              onClick={() => {
+                if (window.location.hash) {
+                  window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+                const sohbetIdx = chapters.findIndex((c) => c.id === 'sohbet');
+                if (sohbetIdx >= 0) openChapter(sohbetIdx);
+                else setActiveTab('home');
+              }}
+            >
+              <ChevronLeft size={17} />
+              আধ্যাত্মিক সংলাপ (সোহবত) পাতায় ফিরে যান
+            </button>
+          </article>
         )}
       </main>
 
