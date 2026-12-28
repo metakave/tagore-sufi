@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'robi-sufi-v25'
+const CACHE_VERSION = 'robi-sufi-v26'
 const SHELL_ASSETS = [
   '/',
   '/index.html',
