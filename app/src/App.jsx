@@ -606,8 +606,11 @@ export default function App() {
     switch (block.kind) {
       case 'image':
         return (
-          <figure key={idx} className="chapter-image-card">
-            <img src={block.src} alt={block.alt || ''} loading="lazy" />
+          <figure
+            key={idx}
+            className={`chapter-image-card${block.src === '/intro-hero.webp' ? ' chapter-image-card-full' : ''}`}
+          >
+            <img src={block.src} alt={block.alt || ''} loading={block.src === '/intro-hero.webp' ? 'eager' : 'lazy'} />
             {block.caption && <figcaption>{block.caption}</figcaption>}
           </figure>
         );

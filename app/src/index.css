@@ -780,6 +780,11 @@ body {
   box-shadow: var(--shadow);
 }
 
+.chapter-image-card.chapter-image-card-full {
+  width: 100%;
+  max-width: 100%;
+}
+
 .chapter-image-card img {
   width: 100%;
   height: auto;
@@ -1754,6 +1759,10 @@ body {
 
   .chapter-image-card {
     max-width: 560px;
+  }
+
+  .chapter-image-card.chapter-image-card-full {
+    max-width: 100%;
   }
 
   .counseling-cta-card {
