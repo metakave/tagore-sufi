@@ -10,7 +10,7 @@
   "span": "২০০৫–২০২০",
   "totalSongs": 40,
   "totalPages": 196,
-  "totalWords": 31463,
+  "totalWords": 32923,
   "totalChapters": 44,
   "description": "২০০৫ থেকে ২০২০ পর্যন্ত পনেরো বছরে সংকলিত রবীন্দ্রনাথ ঠাকুরের বেশ কিছু গান এবং পরে যুক্ত আরও কিছু; সব মিলিয়ে চল্লিশটি গান, তার ভাবানুবাদ এবং কুরআন, হাদিস ও সুফি ঐতিহ্যের আলোকে সাদিক মোহাম্মদ আলমের অন্তরঙ্গ পাঠ।",
   "chapters": [
@@ -309,8 +309,8 @@
       "sourceUrl": "http://www.techofheart.one/2008/02/my-polar-star-tagore.html",
       "startPage": 14,
       "endPage": 15,
-      "wordCount": 884,
-      "readTimeMinutes": 5,
+      "wordCount": 967,
+      "readTimeMinutes": 6,
       "blocks": [
         {
           "kind": "label",
@@ -388,6 +388,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Ever since I knew Your love, I knew what love is;",
+            "I closed the door of my heart to all except You.\"",
+            "",
             "\"তোমার প্রেম যেদিন চিনেছি, সেদিনই প্রেমকে চিনেছি।",
             "তুমি ছাড়া আর সবার জন্য হৃদয়ের দরজা বন্ধ করেছি।\"",
             "— হযরত রাবেয়া বসরি"
@@ -408,6 +411,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"In this dark night I have lost the path to my destination;",
+            "step out from some corner, O guiding star!\"",
+            "",
             "\"এই কালো রাতে হারিয়ে ফেলেছি আমার গন্তব্যের পথ।",
             "কোনো এক কোণ থেকে বেরিয়ে এসো, হে পথের তারা।\"",
             "— হাফিজ"
@@ -448,6 +454,11 @@
         {
           "kind": "verse",
           "lines": [
+            "\"By God, the sun has neither risen nor set",
+            "without Your love being mingled with my breath.",
+            "Whenever I drank water in thirst,",
+            "I beheld Your reflection in the cup.\"",
+            "",
             "\"আল্লাহর কসম, সূর্য কখনো ওঠেনি, কখনো ডোবেনি,",
             "আমার নিঃশ্বাসে তোমার প্রেম মিশে না থেকে।",
             "তৃষ্ণায় যখনই জল পান করতে গিয়েছি,",
@@ -478,6 +489,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"O Guide of lost hearts, for God's sake, lend a hand.\"",
+            "",
             "\"হে পথহারা হৃদয়ের পথপ্রদর্শক, খোদার দোহাই, হাত বাড়াও।\"",
             "— হাফিজ"
           ]
@@ -534,8 +547,8 @@
       "sourceUrl": "http://www.techofheart.one/2010/01/dure-kothai-dure-dure-to-what-enchanted.html",
       "startPage": 16,
       "endPage": 17,
-      "wordCount": 700,
-      "readTimeMinutes": 4,
+      "wordCount": 740,
+      "readTimeMinutes": 5,
       "blocks": [
         {
           "kind": "label",
@@ -644,6 +657,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Whoever is left far from his source",
+            "seeks again the day of his return to union.\"",
+            "",
             "\"যে তার উৎস থেকে দূরে পড়ে আছে,",
             "সে আবার খোঁজে সেই মিলনের দিন।\"",
             "— মাওলানা রুমি"
@@ -656,6 +672,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"This cry of the reed flute is fire, not mere wind.\"",
+            "",
             "\"বাঁশির এই ডাক আগুন, এ শুধু বাতাস নয়।\"",
             "— মাওলানা রুমি"
           ]
@@ -675,6 +693,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Longing (shawq) is the fruit of love; whoever loves God longs for Him.\"",
+            "",
             "\"শওক প্রেমেরই ফল। যে আল্লাহকে ভালোবাসে, সে তাঁর জন্য আকুল হবেই।\"",
             "— হযরত আবু উসমান আল-হিরি"
           ]
@@ -767,8 +787,8 @@
       "sourceUrl": "http://www.techofheart.one/2011/03/ananda-dhara-bohiche-bhubone-song-of.html",
       "startPage": 18,
       "endPage": 21,
-      "wordCount": 1125,
-      "readTimeMinutes": 6,
+      "wordCount": 1206,
+      "readTimeMinutes": 7,
       "blocks": [
         {
           "kind": "label",
@@ -881,6 +901,10 @@
         {
           "kind": "verse",
           "lines": [
+            "\"In remembrance of the Beloved we drank a wine",
+            "that intoxicated us before the vine was ever created.",
+            "The full moon is its goblet, and it is itself a sun.\"",
+            "",
             "\"প্রিয়তমের স্মরণে আমরা এক শরাব পান করেছি,",
             "তাতে মাতাল হয়েছি আঙুরলতা সৃষ্টি হওয়ারও আগে।",
             "পূর্ণিমার চাঁদ তার পেয়ালা, আর সে নিজে এক সূর্য।\"",
@@ -936,6 +960,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"I am joyful with the world, for the world's joy is from Him;",
+            "I am in love with the whole world, for the whole world is His.\"",
+            "",
             "\"জগৎ নিয়ে আমি আনন্দিত, কারণ জগতের আনন্দ তাঁরই থেকে।",
             "সমস্ত জগতের প্রেমে পড়েছি, কারণ সমস্ত জগৎ তাঁরই।\"",
             "— শেখ সাদি"
@@ -960,6 +987,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"For the one who knows, what difference is there between sorrow and joy?",
+            "Pour the wine, glad that even this sorrow comes from Him.\"",
+            "",
             "\"যে চিনেছে, তার কাছে দুঃখ আর আনন্দে কী তফাত?",
             "ঢালো শরাব, এই আনন্দে যে, এ দুঃখও তাঁরই থেকে এসেছে।\"",
             "— শেখ সাদি"
@@ -1048,8 +1078,8 @@
       "sourceUrl": "http://www.techofheart.one/2012/06/prayerful-song-rabindranath-tagore-jodi.html",
       "startPage": 22,
       "endPage": 25,
-      "wordCount": 877,
-      "readTimeMinutes": 5,
+      "wordCount": 966,
+      "readTimeMinutes": 6,
       "blocks": [
         {
           "kind": "label",
@@ -1148,6 +1178,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"How long will you keep asking when He will open the door? When did He ever close it?\"",
+            "",
             "\"আর কতকাল বলবে, তিনি দরজা খুলবেন? তিনি তা বন্ধ করেছিলেন কবে?\"",
             "— হযরত রাবেয়া বসরি"
           ]
@@ -1182,6 +1214,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Do not abandon remembrance (dhikr) because your heart is not present in it;",
+            "to be heedless of remembrance is worse than to be heedless while remembering.\"",
+            "",
             "\"হৃদয় হাজির নেই বলে জিকির ছেড়ো না। জিকিরের ভেতরে উদাসীন থাকার চেয়ে জিকির থেকেই উদাসীন হয়ে যাওয়া আরও মন্দ।\"",
             "— ইবনে আতাউল্লাহ ইস্কান্দারি"
           ]
@@ -1205,6 +1240,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"I am not boiling you because I dislike you,",
+            "but so that you may gain flavor and become sweet.\"",
+            "",
             "\"তুমি আমার অপ্রিয় বলে তোমাকে সেদ্ধ করছি না। করছি, যাতে তোমার মধ্যে স্বাদ আসে।\"",
             "— মাওলানা রুমি"
           ]
@@ -1251,6 +1289,10 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Come, come, whoever you are, come back!",
+            "Ours is not a caravan of despair;",
+            "even if you have broken your vow a hundred times, come back.\"",
+            "",
             "\"ফিরে এসো, ফিরে এসো, যা-ই হও, ফিরে এসো।",
             "আমাদের এ দরবার নিরাশার দরবার নয়।",
             "শতবার তওবা ভেঙে থাকলেও ফিরে এসো।\"",
@@ -1316,8 +1358,8 @@
       "sourceUrl": "http://www.techofheart.one/2012/10/shokol-bhalobasha-song-of-tagore-in.html",
       "startPage": 26,
       "endPage": 28,
-      "wordCount": 798,
-      "readTimeMinutes": 4,
+      "wordCount": 858,
+      "readTimeMinutes": 5,
       "blocks": [
         {
           "kind": "label",
@@ -1446,6 +1488,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"I follow the religion of Love:",
+            "whatever way Love's camels take, that is my religion and my faith.\"",
+            "",
             "\"আমি প্রেমের ধর্ম মেনে চলি।",
             "প্রেমের কাফেলা যেদিকেই যায়, সেদিকেই আমার দ্বীন, আমার ঈমান।\"",
             "— ইবনে আরাবি"
@@ -1470,6 +1515,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"A single pull from the Merciful outweighs the worship of all humankind and jinn.\"",
+            "",
             "\"দয়াময়ের একটিমাত্র টান, সমস্ত মানুষ আর জিনের ইবাদতের সমান।\""
           ]
         },
@@ -1499,6 +1546,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"If you wish gifts to come to you, make your poverty genuine—",
+            "for charity is only for the poor.\"",
+            "",
             "\"যদি চাও তোমার কাছে দান আসুক, তবে নিজের দারিদ্র্যকে খাঁটি করো। দান তো কেবল গরিবদেরই জন্য।\"",
             "— ইবনে আতাউল্লাহ ইস্কান্দারি"
           ]
@@ -1522,6 +1572,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"There is an 'I' within me, deeper than myself.\"",
+            "",
             "\"আমার ভেতরে এক আমি আছে, আমার চেয়েও ভেতরে।\"",
             "— ইউনুস এমরে"
           ]
@@ -2615,7 +2667,7 @@
       "sourceUrl": "http://www.techofheart.one/2015/07/amar-ja-ache-ami-shokol-ditey-pari-ni.html",
       "startPage": 69,
       "endPage": 72,
-      "wordCount": 609,
+      "wordCount": 637,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -2703,6 +2755,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"How can light shine in a heart whose mirror is stamped with images of created things?",
+            "How can it journey to God while chained by its own desires?\"",
+            "",
             "\"হৃদয়ের আয়নায় যদি সৃষ্ট জিনিসের ছবি ছাপা থাকে, তবে তাতে আলো পড়বে কী করে?",
             "নিজের বাসনায় শিকল-বাঁধা থাকলে, সে আল্লাহর পথে চলবে কী করে?\""
           ]
@@ -3147,8 +3202,8 @@
       "sourceUrl": "http://www.techofheart.one/2005/08/blog-post.html",
       "startPage": 86,
       "endPage": 88,
-      "wordCount": 843,
-      "readTimeMinutes": 5,
+      "wordCount": 932,
+      "readTimeMinutes": 6,
       "blocks": [
         {
           "kind": "label",
@@ -3268,6 +3323,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"If you understand, this blackness is the very light of Being;",
+            "within the darkness lies the Water of Life.\"",
+            "",
             "\"যদি বোঝো, এই কালো আসলে সত্তারই আলো।",
             "অন্ধকারের ভেতরেই আছে জীবনের জল।\"",
             "— মাহমুদ শাবিস্তারি"
@@ -3292,6 +3350,11 @@
         {
           "kind": "verse",
           "lines": [
+            "\"O my Lord, the stars are shining and the eyes of men are closed.",
+            "Kings have shut their doors;",
+            "every lover is alone with his beloved,",
+            "and here I am alone with You.\"",
+            "",
             "\"হে আমার প্রভু, তারারা জ্বলছে, মানুষের চোখ বুজে এসেছে।",
             "রাজারা তাঁদের দরজা বন্ধ করেছেন।",
             "প্রত্যেক প্রেমিক এখন তার প্রিয়জনের সঙ্গে একা,",
@@ -3317,6 +3380,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Truth is the Night of Power, hidden among other nights,",
+            "so that the soul may test and keep watch through every night.\"",
+            "",
             "\"সত্য হলো শবে কদর, অন্য রাতের ভিড়ে লুকানো,",
             "যাতে প্রাণ প্রতিটি রাতকে পরখ করে দেখে।\"",
             "— মাওলানা রুমি"
@@ -3341,6 +3407,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Sama is a divine influence from the Real that stirs the heart toward the Real.\"",
+            "",
             "\"সামা হলো সত্যের দিক থেকে আসা এক প্রবাহ, যা হৃদয়কে সত্যের দিকেই জাগিয়ে তোলে।\"",
             "— জুননুন মিসরি"
           ]
@@ -3638,8 +3706,8 @@
       "sourceUrl": "http://www.techofheart.one/2018/01/knocking-at-closed-door.html",
       "startPage": 97,
       "endPage": 98,
-      "wordCount": 761,
-      "readTimeMinutes": 4,
+      "wordCount": 844,
+      "readTimeMinutes": 5,
       "blocks": [
         {
           "kind": "label",
@@ -3710,6 +3778,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Had I seen another path, perhaps I would have turned away in despair;",
+            "but I have no other door.\"",
+            "",
             "\"আরেকটি পথ দেখতে পেলে হয়তো নিরাশ হয়ে এ পথ ছাড়তাম। কিন্তু আমার যে আর কোনো দরজা নেই।\"",
             "— শেখ সাদি (বোস্তান)"
           ]
@@ -3733,6 +3804,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"It is not because he is cheap to Me—this very delay is My help to him.",
+            "I love his voice; I love his cry, 'O God!'\"",
+            "",
             "\"সে আমার কাছে তুচ্ছ বলে নয়। এই দেরিটুকুই তার প্রতি আমার সাহায্য।",
             "তার গলার স্বর আমার ভালো লাগে, ভালো লাগে তার 'হে খোদা' ডাক।\"",
             "— মাওলানা রুমি (মসনবি)"
@@ -3761,6 +3835,10 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Do not despair if a gift is delayed despite your earnest prayer.",
+            "He has guaranteed an answer—but in what He chooses for you, not what you choose,",
+            "and at the time He wills, not the time you will.\"",
+            "",
             "\"কাতর হয়ে চেয়েও দান আসতে দেরি হলে নিরাশ হয়ো না। তিনি সাড়া দেওয়ার কথা দিয়েছেন, তবে তিনি তোমার জন্য যা বেছে নেন তাতে, তুমি যা বেছে নাও তাতে নয়। আর তাঁর চাওয়া সময়ে, তোমার চাওয়া সময়ে নয়।\"",
             "— ইবনে আতাউল্লাহ ইস্কান্দারি"
           ]
@@ -3847,8 +3925,8 @@
       "sourceUrl": "http://www.techofheart.one/2018/11/lyrics-tumi-ebar-amay-laho-hey-nath-laho-english-translation.html",
       "startPage": 99,
       "endPage": 101,
-      "wordCount": 777,
-      "readTimeMinutes": 4,
+      "wordCount": 813,
+      "readTimeMinutes": 5,
       "blocks": [
         {
           "kind": "label",
@@ -3980,6 +4058,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"O companion, the Sufi is the child of the present moment;",
+            "to say 'tomorrow' is not the way of this Path.\"",
+            "",
             "\"হে সঙ্গী, সুফি হলো বর্তমান মুহূর্তের সন্তান।",
             "'কাল করব' বলা এই পথের নিয়ম নয়।\"",
             "— মাওলানা রুমি"
@@ -4020,6 +4101,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Love is that flame which, when it blazes up,",
+            "burns away everything except the Beloved.\"",
+            "",
             "\"প্রেম সেই শিখা, যা জ্বলে উঠলে",
             "মাশুক ছাড়া আর সবকিছু পুড়িয়ে দেয়।\"",
             "— মাওলানা রুমি"
@@ -4422,8 +4506,8 @@
       },
       "startPage": 110,
       "endPage": 113,
-      "wordCount": 714,
-      "readTimeMinutes": 4,
+      "wordCount": 777,
+      "readTimeMinutes": 5,
       "blocks": [
         {
           "kind": "label",
@@ -4524,6 +4608,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"The entire universe is darkness; it is illumined only by the manifestation of God within it.\"",
+            "",
             "\"সমগ্র সৃষ্টি অন্ধকার। তাকে আলোকিত করেছে কেবল তার মাঝে আল্লাহর প্রকাশ।\"",
             "— ইবনে আতাউল্লাহ ইস্কান্দারি"
           ]
@@ -4539,6 +4625,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"I have never seen anything without seeing God in it.\"",
+            "",
             "\"আমি এমন কিছুই দেখিনি, যার মাঝে আল্লাহকে দেখিনি।\"",
             "— মুহাম্মদ ইবনে ওয়াসি"
           ]
@@ -4585,6 +4673,11 @@
         {
           "kind": "verse",
           "lines": [
+            "\"I look to the desert and see You in the desert;",
+            "I look to the sea and see You in the sea.",
+            "Wherever I turn—to mountain, valley, or plain—",
+            "I behold the trace of Your lovely face.\"",
+            "",
             "\"মরুর দিকে তাকাই, মরুতে তোমাকে দেখি।",
             "সাগরের দিকে তাকাই, সাগরে তোমাকে দেখি।",
             "যেদিকে তাকাই, পাহাড়ে, উপত্যকায়, প্রান্তরে,",
@@ -4639,8 +4732,8 @@
       },
       "startPage": 114,
       "endPage": 117,
-      "wordCount": 687,
-      "readTimeMinutes": 4,
+      "wordCount": 753,
+      "readTimeMinutes": 5,
       "blocks": [
         {
           "kind": "label",
@@ -4689,6 +4782,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Friend, do not leave me thus friendless;",
+            "do not pass me by—do not leave me, do not leave me.\"",
+            "",
             "\"বন্ধু, আমাকে এমন বন্ধুহীন করে রেখো না।",
             "আমাকে পেরিয়ে যেয়ো না, ছেড়ো না, ছেড়ো না।\"",
             "— মাওলানা রুমি"
@@ -4743,6 +4839,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"My friend, my cave, my heart-burning love—",
+            "You are my friend, You are my cave, You are my protector.\"",
+            "",
             "\"বন্ধু আমার, গুহা আমার, হৃদয়-পোড়ানো প্রেম আমার।",
             "বন্ধু তুমি, গুহা তুমি, রক্ষক তুমিই আমার।\"",
             "— মাওলানা রুমি"
@@ -4820,6 +4919,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Verify your own weakness, and He will aid you with His strength.\"",
+            "",
             "\"নিজের দুর্বলতাকে সত্য করে জানো, তিনি তাঁর শক্তি দিয়ে তোমাকে সাহায্য করবেন।\"",
             "— ইবনে আতাউল্লাহ ইস্কান্দারি"
           ]
@@ -4843,6 +4944,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Though I am old, weary-hearted, and spent,",
+            "whenever I recall Your face, I grow young again.\"",
+            "",
             "\"যদিও আমি বৃদ্ধ, ক্লান্তহৃদয়, শক্তিহীন,",
             "যখনই তোমার মুখ মনে করেছি, তরুণ হয়ে উঠেছি।\"",
             "— হাফিজ"
@@ -4876,7 +4980,7 @@
       },
       "startPage": 118,
       "endPage": 121,
-      "wordCount": 661,
+      "wordCount": 702,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -4923,6 +5027,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"A true faqir owns nothing, and nothing owns him.\"",
+            "",
             "\"সত্যিকারের ফকির কোনো কিছুর মালিক নয়, কোনো কিছুও তার মালিক নয়।\""
           ]
         },
@@ -4956,6 +5062,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Let what gladdens you decrease, so that what saddens you will decrease as well.\"",
+            "",
             "\"যা নিয়ে তোমার উল্লাস, তা কমুক। তবে যা নিয়ে তোমার দুঃখ, তা-ও কমবে।\"",
             "— ইবনে আতাউল্লাহ ইস্কান্দারি"
           ]
@@ -4998,6 +5106,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"What seed ever fell to the earth and did not grow?",
+            "Why then doubt the seed called human?\"",
+            "",
             "\"কোন বীজ মাটিতে নেমে গেছে, যা আবার গজায়নি?",
             "তবে মানুষ নামের বীজটি নিয়ে তোমার এই সন্দেহ কেন?\"",
             "— মাওলানা রুমি"
@@ -5073,7 +5184,7 @@
       },
       "startPage": 122,
       "endPage": 125,
-      "wordCount": 692,
+      "wordCount": 716,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -5195,6 +5306,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"His remembrance preceded my remembrance; His love is older than my love.",
+            "He sought me first, so that I might begin to seek Him.\"",
+            "",
             "\"তাঁর স্মরণ আমার স্মরণের আগে, তাঁর ভালোবাসা আমার ভালোবাসার চেয়ে পুরোনো। তিনিই আমাকে খুঁজেছিলেন, যাতে আমি তাঁকে খুঁজতে শুরু করি।\"",
             "— হযরত বায়েজিদ বোস্তামি"
           ]
@@ -5405,7 +5519,7 @@
       "sourceUrl": "",
       "startPage": 130,
       "endPage": 133,
-      "wordCount": 607,
+      "wordCount": 660,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -5472,6 +5586,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"I am joyful in the world because the world is joyful through Him;",
+            "I am in love with the whole world because the whole world is His.\"",
+            "",
             "\"জগতে আমি আনন্দিত, কারণ জগৎ তাঁর কারণেই আনন্দময়।",
             "সারা জগতের আমি প্রেমিক, কারণ সারা জগৎ তাঁরই।\""
           ]
@@ -5491,6 +5608,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"There is nothing possible more wondrous than what already exists.\"",
+            "",
             "\"যা আছে, তার চেয়ে বিস্ময়কর কিছু সম্ভবই নয়।\""
           ]
         },
@@ -5540,6 +5659,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"For His sake, upon the crest of every dome,",
+            "I am clapping my hands and dancing.\"",
+            "",
             "\"তাঁর জন্য আমি প্রতিটি গম্বুজের চূড়ায়",
             "হাততালি দিয়ে নাচছি।\""
           ]
@@ -5603,7 +5725,7 @@
       "sourceUrl": "",
       "startPage": 134,
       "endPage": 137,
-      "wordCount": 641,
+      "wordCount": 694,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -5692,6 +5814,11 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Does a stone turn green when spring arrives?",
+            "Become soil, and flowers of many colors will bloom.",
+            "For years you have been a heart-rending stone—",
+            "try it once: become soil!\"",
+            "",
             "\"বসন্ত এলেও পাথর কি সবুজ হয়?",
             "মাটি হও, তবেই নানা রঙের ফুল ফুটবে।",
             "বহু বছর তো বুক চেরা পাথর হয়ে ছিলে,",
@@ -5721,6 +5848,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Leave yourself behind, and come.\"",
+            "",
             "\"নিজেকে রেখে এসো।\""
           ]
         },
@@ -5739,6 +5868,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Bury your existence in the earth of obscurity;",
+            "whatever sprouts without being buried will not bear full fruit.\"",
+            "",
             "\"নিজের অস্তিত্বকে অখ্যাতির মাটিতে পুঁতে দাও। যা না পুঁতেই গজায়, তার ফল পূর্ণ হয় না।\""
           ]
         },
@@ -5810,7 +5942,7 @@
       },
       "startPage": 138,
       "endPage": 141,
-      "wordCount": 600,
+      "wordCount": 651,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -5918,6 +6050,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Were the Beloved to touch His lips to mine just once,",
+            "I too would burst into melody like a reed flute.\"",
+            "",
             "\"প্রিয়তম যদি একবার আমায় ঠোঁট ছোঁয়াতেন,",
             "আমিও বাঁশির মতো সুরে ফেটে পড়তাম।\""
           ]
@@ -5964,6 +6099,10 @@
         {
           "kind": "verse",
           "lines": [
+            "\"The more I gaze on Your face, the more my eyes incline toward You—",
+            "like one dying of thirst by the seashore,",
+            "lips in the waves, yet thirst ever growing.\"",
+            "",
             "\"যত তোমার মুখ দেখি, চোখ তত তোমারই দিকে ঝোঁকে।",
             "যেন সাগরতীরে তৃষ্ণায় মরছে কেউ,",
             "ঢেউয়ে ঠোঁট, তবু তৃষ্ণা বেড়েই চলে।\""
@@ -6005,7 +6144,7 @@
       },
       "startPage": 142,
       "endPage": 145,
-      "wordCount": 590,
+      "wordCount": 625,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -6071,6 +6210,10 @@
         {
           "kind": "verse",
           "lines": [
+            "\"O my Joy, my Desire, my Refuge,",
+            "my Friend, my Sustainer, my Goal—",
+            "You are my Intimate, and longing for You keeps me alive.\"",
+            "",
             "\"হে আমার আনন্দ, আমার আকাঙ্ক্ষা, আমার আশ্রয়,",
             "আমার বন্ধু, আমার পালনকর্তা, আমার গন্তব্য,",
             "তুমিই আমার অন্তরঙ্গ, তোমার বিরহই আমায় বাঁচিয়ে রাখে।\""
@@ -6125,6 +6268,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"I am the slave of Love, and free from both worlds.\"",
+            "",
             "\"আমি প্রেমের দাস, আর দুই জগৎ থেকেই মুক্ত।\""
           ]
         },
@@ -6206,7 +6351,7 @@
       },
       "startPage": 146,
       "endPage": 149,
-      "wordCount": 557,
+      "wordCount": 605,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -6290,6 +6435,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"That breeze does to your soul",
+            "what spring does to the trees.\"",
+            "",
             "\"সে হাওয়া তোমার প্রাণের সঙ্গে তা-ই করে,",
             "বসন্ত যা করে গাছের সঙ্গে।\""
           ]
@@ -6313,6 +6461,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"The true mark is within the heart;",
+            "what lies outside is only the trace of a trace.\"",
+            "",
             "\"সে চিহ্ন তো হৃদয়ের ভেতরে।",
             "বাইরে যা আছে, তা শুধু চিহ্নের চিহ্ন।\""
           ]
@@ -6328,6 +6479,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"To the watchful eye, every leaf on a green tree",
+            "is a page in the book of knowing God.\"",
+            "",
             "\"সজাগ চোখের কাছে সবুজ গাছের প্রতিটি পাতা",
             "স্রষ্টাকে চেনার একেকটি খাতা।\""
           ]
@@ -6403,7 +6557,7 @@
       },
       "startPage": 150,
       "endPage": 153,
-      "wordCount": 607,
+      "wordCount": 654,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -6490,6 +6644,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"You have spoken the Name; now go and seek the Named—",
+            "the moon is in the sky, not in the river water.\"",
+            "",
             "\"নাম তো উচ্চারণ করলে, এবার যাও, যাঁর নাম তাঁকে খোঁজো।",
             "চাঁদ আকাশে, নদীর জলে নয়।\""
           ]
@@ -6540,6 +6697,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Do not abandon remembrance because you do not feel God's presence in it;",
+            "to be away from remembrance is worse than being distracted within it.\"",
+            "",
             "\"জিকিরে আল্লাহর উপস্থিতি টের পাচ্ছ না বলে জিকির ছেড়ো না। জিকিরের ভেতরে অমনোযোগী থাকার চেয়ে জিকির থেকেই দূরে থাকা বেশি খারাপ।\""
           ]
         },
@@ -6602,7 +6762,7 @@
       },
       "startPage": 154,
       "endPage": 157,
-      "wordCount": 549,
+      "wordCount": 613,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -6671,6 +6831,10 @@
         {
           "kind": "verse",
           "lines": [
+            "\"For years my heart sought Jamshid's cup from me;",
+            "what it already possessed itself,",
+            "it begged from strangers.\"",
+            "",
             "\"বহু বছর আমার হৃদয় জমশিদের পেয়ালা চেয়ে ফিরেছে।",
             "যা তার নিজের কাছেই ছিল,",
             "তা-ই সে চেয়েছে অচেনা মানুষের কাছে।\""
@@ -6683,6 +6847,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"You carry a basket full of bread on your head,",
+            "yet knock from door to door begging for a crust.\"",
+            "",
             "\"তোমার মাথায় রুটিভরা ঝুড়ি,",
             "আর তুমি দ্বারে দ্বারে চাইছ এক টুকরো রুটি।\""
           ]
@@ -6706,6 +6873,10 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Do not move from one creature to another,",
+            "lest you be like the mill-donkey returning to where it began;",
+            "go instead from creation to the Creator.\"",
+            "",
             "\"এক সৃষ্টি থেকে আরেক সৃষ্টিতে ঘুরে বেড়িয়ো না। তাহলে হবে ঘানির গাধার মতো, যেখান থেকে চলা শুরু, সেখানেই ফিরে আসা। সৃষ্টি থেকে স্রষ্টার দিকে যাও।\""
           ]
         },
@@ -6791,7 +6962,7 @@
       },
       "startPage": 158,
       "endPage": 161,
-      "wordCount": 624,
+      "wordCount": 672,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -6878,6 +7049,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Every word that emerges comes dressed in the garment of the heart from which it sprang.",
+            "Whomsoever God gives permission to speak, people understand his words and grasp his signs.\"",
+            "",
             "\"প্রতিটি কথা যে হৃদয় থেকে বের হয়, সেই হৃদয়েরই পোশাক পরে আসে। আল্লাহ যাকে বলার অনুমতি দেন, মানুষ তার কথা বোঝে, তার ইশারাও ধরতে পারে।\""
           ]
         },
@@ -6926,6 +7100,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Like a parrot placed before a mirror,",
+            "I say only what the Teacher of Eternity bids me speak.\"",
+            "",
             "\"আয়নার সামনে আমাকে রেখেছে তোতার মতো।",
             "অনাদির গুরু যা বলতে বলেছেন, আমি তা-ই বলি।\""
           ]
@@ -6984,7 +7161,7 @@
       "sourceUrl": "",
       "startPage": 162,
       "endPage": 165,
-      "wordCount": 622,
+      "wordCount": 673,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -7074,6 +7251,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"From the pinnacle of the Throne they are whistling for you;",
+            "I know not what befell you in this place of snares!\"",
+            "",
             "\"আরশের চূড়া থেকে তোমাকে শিস দিয়ে ডাকা হচ্ছে।",
             "জানি না, এই ফাঁদের জায়গায় তোমার কী হলো!\""
           ]
@@ -7093,6 +7273,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"He is close to us; it is we who are far from Him.\"",
+            "",
             "\"তিনি আমাদের কাছেই, আমরাই তাঁর থেকে দূরে।\""
           ]
         },
@@ -7146,6 +7328,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"You know where the door is; even if it is shut, go and sit beside it.\"",
+            "",
             "\"দরজাটা কোথায়, তা তো জানো। বন্ধ থাকলেও তার কাছে গিয়ে বসো।\""
           ]
         },
@@ -7190,7 +7374,7 @@
       },
       "startPage": 166,
       "endPage": 169,
-      "wordCount": 572,
+      "wordCount": 645,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -7262,6 +7446,10 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Arise, O day! The atoms are dancing;",
+            "happy or sorrowful, every atom",
+            "is bewildered in love for that Sun.\"",
+            "",
             "\"ওঠো, হে দিন! কণারা নাচছে।",
             "সুখী হোক বা দুঃখী, প্রতিটি কণা",
             "সেই সূর্যের প্রেমে দিশাহারা।\""
@@ -7282,6 +7470,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Every breath drawn in extends life, and when released brings joy to the soul;",
+            "so in each breath are two blessings, and for each blessing a debt of gratitude.\"",
+            "",
             "\"যে নিশ্বাস ভেতরে যায়, তা জীবন বাড়ায়। যে নিশ্বাস বেরিয়ে আসে, তা প্রাণ জুড়ায়। তাই প্রতি নিশ্বাসে দুটি নেয়ামত, আর প্রতিটির জন্য একটি শুকরিয়া।\""
           ]
         },
@@ -7308,6 +7499,11 @@
         {
           "kind": "verse",
           "lines": [
+            "\"With the mountains, with the stones,",
+            "I call upon You, O my Lord;",
+            "with the birds at dawn,",
+            "I call upon You, O my Lord.\"",
+            "",
             "\"পাহাড়ের সঙ্গে, পাথরের সঙ্গে",
             "ডাকি তোমায়, মাওলা আমার।",
             "ভোরবেলা পাখিদের সঙ্গে",
@@ -7377,7 +7573,7 @@
       },
       "startPage": 170,
       "endPage": 173,
-      "wordCount": 571,
+      "wordCount": 594,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -7433,6 +7629,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"The notebook is finished, yet the story still remains unfinished.\"",
+            "",
             "\"খাতা ফুরিয়ে গেল, কাহিনি তবু রয়ে গেল বাকি।\""
           ]
         },
@@ -7512,6 +7710,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"We have all been parts of Adam;",
+            "in Paradise we heard those melodies.\"",
+            "",
             "\"আমরা সবাই আদমের অংশ ছিলাম,",
             "জান্নাতে সেই সুরগুলো শুনেছি।\""
           ]
@@ -7556,7 +7757,7 @@
       },
       "startPage": 174,
       "endPage": 177,
-      "wordCount": 541,
+      "wordCount": 577,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -7611,6 +7812,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Choose the love of that Living One who remains forever,",
+            "who offers you the life-giving nectar.\"",
+            "",
             "\"সেই চিরঞ্জীবের প্রেম বেছে নাও, যিনি চিরকাল থাকেন।",
             "যিনি তোমাকে প্রাণ বাড়ানো সুধা পান করান।\""
           ]
@@ -7682,6 +7886,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"Never dies the one whose heart is alive with love;",
+            "our eternity is written in the ledger of the world.\"",
+            "",
             "\"যার হৃদয় প্রেমে বেঁচে উঠেছে, সে কখনো মরে না।",
             "জগতের খাতায় আমাদের চিরকাল লেখা হয়ে গেছে।\""
           ]
@@ -7740,7 +7947,7 @@
       "sourceUrl": "",
       "startPage": 178,
       "endPage": 181,
-      "wordCount": 571,
+      "wordCount": 611,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -7821,6 +8028,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"We are like a flute, and our melody comes from You;",
+            "we are like a mountain, and our echo comes from You.\"",
+            "",
             "\"আমরা যেন বাঁশি, আমাদের সুর আসে তোমার কাছ থেকে।",
             "আমরা যেন পাহাড়, আমাদের প্রতিধ্বনি আসে তোমার কাছ থেকে।\""
           ]
@@ -7856,6 +8066,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"If you pour the ocean into a pitcher, how much will it hold?",
+            "At most, one day's supply.\"",
+            "",
             "\"সমুদ্রটাকে যদি কলসিতে ঢালো, কতটুকু ধরবে?",
             "বড়জোর এক দিনের পানি।\""
           ]
@@ -7924,7 +8137,7 @@
       },
       "startPage": 182,
       "endPage": 185,
-      "wordCount": 564,
+      "wordCount": 619,
       "readTimeMinutes": 4,
       "blocks": [
         {
@@ -7982,6 +8195,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"My heart is slipping from my hands—O people of heart, for God's sake!",
+            "Alas, the hidden secret is about to be revealed.\"",
+            "",
             "\"মন আমার হাত থেকে চলে যাচ্ছে, হৃদয়বানেরা, খোদার দোহাই!",
             "হায়, গোপন কথাটি এবার জানাজানি হয়ে যাবে।\""
           ]
@@ -8001,6 +8217,9 @@
         {
           "kind": "verse",
           "lines": [
+            "\"We are passengers of a broken ship—arise, O favorable wind!",
+            "Perhaps once more we shall behold that familiar face.\"",
+            "",
             "\"আমরা ভাঙা নৌকার যাত্রী। হে অনুকূল হাওয়া, ওঠো!",
             "হয়তো আবার সেই চেনা মুখটি দেখতে পাব।\""
           ]
@@ -8054,6 +8273,8 @@
         {
           "kind": "verse",
           "lines": [
+            "\"There are as many paths to God as there are breaths of human beings.\"",
+            "",
             "\"আল্লাহর দিকে পথ তত, যত মানুষের নিশ্বাস।\""
           ]
         },
