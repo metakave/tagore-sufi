@@ -1244,7 +1244,9 @@ export default function App() {
                     )}
                   </div>
                   <div className="toc-body">
-                    <div className="toc-title">{ch.title}</div>
+                    <div className="toc-title">
+                      {ch.kind === 'song' ? ch.title.split(':')[0].split('—')[0].trim() : ch.title}
+                    </div>
                     <div className="toc-sub">
                       <span>{toBnNum(ch.readTimeMinutes)} মিনিট</span>
                       {ch.publishedDate && <span>· {formatDateBn(ch.publishedDate)}</span>}
@@ -1306,7 +1308,9 @@ export default function App() {
                           {ch.kind === 'preface' ? 'ভূ' : ch.kind === 'essay' ? 'শ্র' : ch.kind === 'appendix' ? 'প' : ch.kind === 'dialogue' ? 'সো' : toBnNum(ch.number)}
                         </div>
                         <div className="toc-body">
-                          <div className="toc-title">{ch.title}</div>
+                          <div className="toc-title">
+                      {ch.kind === 'song' ? ch.title.split(':')[0].split('—')[0].trim() : ch.title}
+                    </div>
                         </div>
                         <ChevronRight size={16} color="var(--text-muted)" />
                       </button>
