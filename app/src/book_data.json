@@ -9046,7 +9046,12 @@
           "kind": "prose",
           "text": "মেঘ সরলে তিনি আবার দেখা দেবেন। ততক্ষণ জানালাটা খোলা থাক।"
         }
-      ]
+      ],
+      "audio": {
+        "src": "/audio/majhe-majhe-tobo-dekha-pai.mp3",
+        "title": "মাঝে মাঝে তব দেখা পাই",
+        "label": "অডিও শুনুন · মাঝে মাঝে তব দেখা পাই"
+      }
     },
     {
       "id": "bibliography",
