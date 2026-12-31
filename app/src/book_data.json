@@ -10,7 +10,7 @@
   "span": "২০০৫–২০২০",
   "totalSongs": 47,
   "totalPages": 226,
-  "totalWords": 38328,
+  "totalWords": 38348,
   "totalChapters": 51,
   "description": "২০০৫ থেকে ২০২০ পর্যন্ত পনেরো বছরে সংকলিত রবীন্দ্রনাথ ঠাকুরের বেশ কিছু গান এবং পরে যুক্ত আরও কিছু; সব মিলিয়ে সাতচল্লিশটি গান, তার ভাবানুবাদ এবং কুরআন, হাদিস ও সুফি ঐতিহ্যের আলোকে সাদিক মোহাম্মদ আলমের অন্তরঙ্গ পাঠ।",
   "chapters": [
@@ -9275,7 +9275,7 @@
       "sourceUrl": "",
       "startPage": 204,
       "endPage": 207,
-      "wordCount": 811,
+      "wordCount": 831,
       "readTimeMinutes": 5,
       "blocks": [
         {
@@ -9331,6 +9331,13 @@
         {
           "kind": "prose",
           "text": "চোখ সবকিছু দেখে, শুধু নিজেকে দেখে না। দূরে বলে নয়, বড় বেশি কাছে বলে।"
+        },
+        {
+          "kind": "verse",
+          "lines": [
+            "\"Vision perceives Him not, but He perceives [all] vision; and He is the Subtle, the Acquainted.\"",
+            "— The Quran, 6:103"
+          ]
         },
         {
           "kind": "prose",
