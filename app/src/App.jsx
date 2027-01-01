@@ -1236,6 +1236,8 @@ export default function App() {
                   <div className="toc-num">
                     {ch.kind === 'preface' ? (
                       <BookOpen size={16} strokeWidth={1.8} aria-hidden="true" />
+                    ) : ch.id === 'tagore_sufi_thought' ? (
+                      <Feather size={16} strokeWidth={1.8} aria-hidden="true" />
                     ) : ch.kind === 'essay' ? (
                       <Headphones size={16} strokeWidth={1.8} aria-hidden="true" />
                     ) : ch.kind === 'appendix' ? (
