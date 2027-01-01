@@ -215,19 +215,82 @@ const THEMES = [
   { id: 'dark', label: 'ডার্ক', bg: '#000000', fg: '#eff2f1' },
 ];
 
+function isSohbetBookUrl() {
+  if (typeof window === 'undefined') return false;
+  const h = window.location.hash.toLowerCase();
+  const p = window.location.pathname.toLowerCase();
+  return h === '#sohbet-book' || p === '/sohbet-book' || p === '/sohbet-book/';
+}
+
+function getDirectChapterKey() {
+  if (typeof window === 'undefined') return '';
+  if (isSohbetBookUrl()) return '';
+
+  const rawHash = window.location.hash.replace(/^#/, '').trim();
+  if (rawHash) {
+    const hashParams = new URLSearchParams(rawHash.startsWith('?') ? rawHash.slice(1) : rawHash);
+    const paramVal = hashParams.get('ch') || hashParams.get('chapter');
+    if (paramVal) return paramVal.trim().toLowerCase();
+
+    const slashMatch = rawHash.match(/^(?:ch|chapter)\/([^/?#]+)/i);
+    if (slashMatch) {
+      try { return decodeURIComponent(slashMatch[1]).trim().toLowerCase(); } catch { return slashMatch[1].trim().toLowerCase(); }
+    }
+
+    if (!rawHash.includes('=')) {
+      try { return decodeURIComponent(rawHash).trim().toLowerCase(); } catch { return rawHash.toLowerCase(); }
+    }
+  }
+
+  const searchParams = new URLSearchParams(window.location.search);
+  const queryVal = searchParams.get('ch') || searchParams.get('chapter');
+  if (queryVal) return queryVal.trim().toLowerCase();
+
+  const pathMatch = window.location.pathname.match(/^\/(?:ch|chapter)\/([^/?#]+)\/?$/i);
+  if (pathMatch) {
+    try { return decodeURIComponent(pathMatch[1]).trim().toLowerCase(); } catch { return pathMatch[1].trim().toLowerCase(); }
+  }
+
+  return '';
+}
+
+function resolveDirectChapterIndex(chapters) {
+  const key = getDirectChapterKey();
+  if (!key || !Array.isArray(chapters)) return -1;
+
+  const byId = chapters.findIndex((c) => (c.id || '').toLowerCase() === key);
+  if (byId >= 0) return byId;
+
+  if (/^\d+$/.test(key)) {
+    const bySongNum = chapters.findIndex((c) => c.kind === 'song' && String(c.number) === key);
+    if (bySongNum >= 0) return bySongNum;
+
+    const byChapterId = chapters.findIndex((c) => (c.id || '').toLowerCase() === `chapter_${key}`);
+    if (byChapterId >= 0) return byChapterId;
+
+    const byAnyNum = chapters.findIndex((c) => String(c.number) === key);
+    if (byAnyNum >= 0) return byAnyNum;
+  }
+
+  return -1;
+}
+
 export default function App() {
-  const isSohbetBookUrl = () => {
-    if (typeof window === 'undefined') return false;
-    const h = window.location.hash.toLowerCase();
-    const p = window.location.pathname.toLowerCase();
-    return h === '#sohbet-book' || p === '/sohbet-book';
-  };
-  const [activeTab, setActiveTab] = useState(() => (isSohbetBookUrl() ? 'sohbetBook' : 'home')); // home | reader | toc | profile | sohbetBook
+  const initialDirectChapterIndex = useMemo(
+    () => (isSohbetBookUrl() ? -1 : resolveDirectChapterIndex(bookData.chapters)),
+    []
+  );
+  const [activeTab, setActiveTab] = useState(() => {
+    if (isSohbetBookUrl()) return 'sohbetBook';
+    if (initialDirectChapterIndex >= 0) return 'reader';
+    return 'home';
+  }); // home | reader | toc | profile | sohbetBook
   const [theme, setTheme] = useState(() => getStorage('ts-reader-theme', 'sepia'));
   const [fontSize, setFontSize] = useState(() => Number(getStorage('ts-reader-font-size', 19)) || 19);
   const [fontFamily, setFontFamily] = useState(() => getStorage('ts-reader-font-family', 'serif'));
   const [autoPlayAudio, setAutoPlayAudio] = useState(() => getStorage('ts-reader-autoplay', 'true') !== 'false');
   const [currentChapterIndex, setCurrentChapterIndex] = useState(() => {
+    if (initialDirectChapterIndex >= 0) return initialDirectChapterIndex;
     const saved = Number(getStorage('ts-reader-last-chapter', 0));
     return Number.isNaN(saved) ? 0 : Math.min(saved, bookData.chapters.length - 1);
   });
@@ -335,17 +398,25 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Keep view synced with #sohbet-book hash for direct linking
+  // Keep view synced with #sohbet-book and hidden direct chapter URLs without mutating URL on normal clicks
   useEffect(() => {
     const onHashChange = () => {
       if (isSohbetBookUrl()) {
         setActiveTab('sohbetBook');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const idx = resolveDirectChapterIndex(chapters);
+      if (idx >= 0) {
+        setCurrentChapterIndex(idx);
+        setActiveTab('reader');
+        setActiveAudioTrack(0);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  }, [chapters]);
 
   useEffect(() => {
     if (activeTab !== 'sohbetBook' && window.location.hash.toLowerCase() === '#sohbet-book') {
