@@ -968,13 +968,13 @@ export default function App() {
               </p>
               <p
                 style={{
-                  fontSize: 13,
+                  fontSize: 15,
                   color: 'var(--text-secondary)',
                   marginTop: 10,
                   lineHeight: 1.6,
                 }}
               >
-                প্রতিটি অধ্যায়ে তিনটি স্তর: <strong>মূল গান</strong>, <strong>ভাবানুবাদ</strong> এবং ইসলামী ঐতিহ্য, কুরআন ও সুফি সাধকদের উদ্ধৃতিতে সমৃদ্ধ <strong>সুফি দৃষ্টিপাত</strong>।
+                প্রতিটি অধ্যায়ে তিনটি স্তর: <strong>মূল গান</strong>, <strong>ভাবানুবাদ</strong> এবং কুরআন-ইসলামী ঐতিহ্য ও সুফি সাধকদের উদ্ধৃতিতে সমৃদ্ধ <strong>টীকা</strong>।
               </p>
             </section>
 
