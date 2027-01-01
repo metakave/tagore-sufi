@@ -974,7 +974,7 @@ export default function App() {
                   lineHeight: 1.6,
                 }}
               >
-                প্রতিটি অধ্যায়ে তিনটি স্তর: <strong>মূল গান</strong>, <strong>ভাবানুবাদ</strong> এবং কুরআন-হাদিস ও সুফি সাধকদের উদ্ধৃতিতে সমৃদ্ধ <strong>টীকা</strong>।
+                প্রতিটি অধ্যায়ে তিনটি স্তর: <strong>মূল গান</strong>, <strong>ভাবানুবাদ</strong> এবং ইসলামী ঐতিহ্য, কুরআন ও সুফি সাধকদের উদ্ধৃতিতে সমৃদ্ধ <strong>সুফি দৃষ্টিপাত</strong>।
               </p>
             </section>
 
